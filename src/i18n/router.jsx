@@ -10,12 +10,39 @@ import {
 } from 'react-router-dom';
 import { useLang } from './LanguageContext';
 import { localizeTo } from './localize.js';
+import { resolvePath } from '../routes.js';
+import { pageKeyFor, preloadPage } from '../pageLoaders.jsx';
+import { ensureGuides } from '../data/countryGuides.jsx';
 
 export { useLocation };
 
-export const Link = React.forwardRef(function Link({ to, ...rest }, ref) {
+// Start fetching the code (and, for guide/country pages, the guide text) for a link the moment a visitor shows
+// intent (finger down, pointer over, keyboard focus). By the time the click lands the page is usually ready,
+// so navigation does not sit on a blank screen waiting for a chunk.
+function warm(href) {
+  if (typeof href !== 'string' || !href.startsWith('/')) return;
+  try {
+    const { lang, route, status } = resolvePath(href.split('#')[0].split('?')[0]);
+    if (status !== 'ok') return;
+    preloadPage(pageKeyFor(route, lang));
+    if (route.type === 'guide' || route.type === 'country') ensureGuides();
+  } catch { /* warming is optional */ }
+}
+
+export const Link = React.forwardRef(function Link({ to, onPointerEnter, onTouchStart, onFocus, ...rest }, ref) {
   const { urlLang } = useLang();
-  return <RRLink ref={ref} to={localizeTo(to, urlLang)} {...rest} />;
+  const href = localizeTo(to, urlLang);
+  const wrap = (handler) => (e) => { warm(href); if (handler) handler(e); };
+  return (
+    <RRLink
+      ref={ref}
+      to={href}
+      onPointerEnter={wrap(onPointerEnter)}
+      onTouchStart={wrap(onTouchStart)}
+      onFocus={wrap(onFocus)}
+      {...rest}
+    />
+  );
 });
 
 export function Navigate({ to, ...rest }) {
