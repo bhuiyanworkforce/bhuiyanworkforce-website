@@ -45,7 +45,7 @@ export default function ServicePage() {
                     width={service.imageDetailW}
                     height={service.imageDetailH}
                     alt={tr('sv.workers_alt', { name: service.name })}
-                    fetchPriority="high"
+                    fetchpriority="high"
                     decoding="async"
                   />
                 </div>

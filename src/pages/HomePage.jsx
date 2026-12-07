@@ -62,12 +62,13 @@ function ParticleField() {
           0%, 100% { transform: translateY(0); }
           50%       { transform: translateY(-10px); }
         }
-        .hero-left-item { opacity: 0; animation: heroStagger 0.7s ease forwards; }
-        .hero-left-item:nth-child(1) { animation-delay: 0.1s; }
-        .hero-left-item:nth-child(2) { animation-delay: 0.25s; }
-        .hero-left-item:nth-child(3) { animation-delay: 0.4s; }
-        .hero-left-item:nth-child(4) { animation-delay: 0.55s; }
-        .hero-left-item:nth-child(5) { animation-delay: 0.7s; }
+        /* Slide-in only, never opacity 0: the headline/paragraph is the LCP element on phones (the photo is hidden there),
+           and hiding it for ~1s delayed LCP by the same amount. */
+        .hero-left-item { animation: heroSlideIn 0.6s ease both; }
+        .hero-left-item:nth-child(2) { animation-delay: 0.04s; }
+        .hero-left-item:nth-child(3) { animation-delay: 0.08s; }
+        .hero-left-item:nth-child(4) { animation-delay: 0.12s; }
+        .hero-left-item:nth-child(5) { animation-delay: 0.16s; }
         /* Slide-in only (no opacity fade or delay): the hero photo is the LCP element, and hiding it for 1.3s delayed LCP by exactly that long */
         .hero-right-anim { animation: heroSlideIn 0.6s ease both; }
         @keyframes heroSlideIn { from { transform: translateY(18px); } to { transform: none; } }
