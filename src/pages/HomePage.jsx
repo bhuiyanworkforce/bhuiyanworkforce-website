@@ -68,7 +68,9 @@ function ParticleField() {
         .hero-left-item:nth-child(3) { animation-delay: 0.4s; }
         .hero-left-item:nth-child(4) { animation-delay: 0.55s; }
         .hero-left-item:nth-child(5) { animation-delay: 0.7s; }
-        .hero-right-anim { opacity: 0; animation: heroStagger 0.8s 0.5s ease forwards; }
+        /* Slide-in only (no opacity fade or delay): the hero photo is the LCP element, and hiding it for 1.3s delayed LCP by exactly that long */
+        .hero-right-anim { animation: heroSlideIn 0.6s ease both; }
+        @keyframes heroSlideIn { from { transform: translateY(18px); } to { transform: none; } }
         .hero-streak-line {
           position: absolute; top: 28%; left: 0; right: 0; height: 1.5px;
           background: linear-gradient(90deg, transparent, rgba(201,168,76,0.6) 40%, rgba(232,201,122,0.9) 65%, transparent);
