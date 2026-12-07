@@ -5,7 +5,7 @@ import './styles.css';
 import App from './App';
 import { parsePath } from './i18n/slugs.js';
 import { ensureGuides } from './data/countryGuides.jsx';
-import { pageKeyFor, preloadPage } from './pageLoaders.jsx';
+import { pageKeyFor, preloadPage, warmCommonPages } from './pageLoaders.jsx';
 import { initAnalytics } from './lib/analytics.js';
 
 const container = document.getElementById('root');
@@ -57,6 +57,7 @@ async function start() {
     container.textContent = '';
     ReactDOM.createRoot(container).render(tree);
   }
+  warmCommonPages();
 }
 
 start();

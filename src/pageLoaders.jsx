@@ -60,3 +60,14 @@ export function LazyPage({ pageKey }) {
   useEffect(() => { if (!Component) preloadPage(pageKey); }, [Component, pageKey]);
   return Component ? <Component /> : null;
 }
+
+// After the page is interactive and the browser is idle, fetch the two pages reached from the main navigation.
+// Skipped on Data Saver and 2G/3G-class connections so it never costs a visitor data they did not ask to spend.
+export function warmCommonPages() {
+  if (typeof window === 'undefined') return;
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /(^|-)[23]g$/.test(conn.effectiveType || ''))) return;
+  const run = () => { preloadPage('page:apply'); preloadPage('page:capabilities'); };
+  if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 6000 });
+  else window.setTimeout(run, 3000);
+}
