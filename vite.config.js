@@ -17,9 +17,19 @@ export default defineConfig(({ isSsrBuild }) => ({
       ? {}
       : {
           output: {
-            manualChunks: {
-              vendor: ['react', 'react-dom', 'react-router-dom'],
-              map: ['react-simple-maps'],
+            // Function form on purpose. With the object form, `prop-types` (used by the app AND by
+            // react-simple-maps) was placed in the map chunk, so the entry bundle imported the map
+            // chunk and every page downloaded and ran it. Shared helpers must live in `vendor`.
+            // Everything else under node_modules that only the map uses falls into the `map` chunk.
+            manualChunks(id) {
+              if (!id.includes('node_modules')) return undefined;
+              if (/[\\/]node_modules[\\/](react|react-dom|react-router|react-router-dom|@remix-run|scheduler|prop-types|react-is|object-assign)[\\/]/.test(id)) {
+                return 'vendor';
+              }
+              if (/[\\/]node_modules[\\/](react-simple-maps|d3-[^\\/]+|topojson-client|topojson-[^\\/]+|internmap)[\\/]/.test(id)) {
+                return 'map';
+              }
+              return undefined;
             },
           },
         },
