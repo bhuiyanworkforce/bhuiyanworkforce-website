@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link } from '../i18n/router';
 import ContactTabs from '../components/ContactTabs';
 import HeroGlobe from '../components/HeroGlobe';
@@ -9,6 +9,9 @@ import { useLang } from '../i18n/LanguageContext';
 import { countryName, localizeService } from '../content';
 import { t } from '../i18n/translations';
 import { capabilitiesPdf, capabilitiesPdfName } from '../i18n/capabilitiesSheet';
+
+// 1x1 transparent GIF. Allowed by the CSP (img-src includes data:).
+const BLANK_GIF = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
 const go = (id) => {
   const el = document.getElementById(id);
@@ -180,11 +183,23 @@ function ParticleField() {
 export default function HomePage() {
   const { lang, urlLang, arrow } = useLang();
   // The map needs the browser (topojson fetch, react-simple-maps), so the server and the first
-  // client render both show the same placeholder and the map mounts after hydration.
+  // client render both show the same placeholder. After hydration the map mounts only when the
+  // placeholder is about to scroll into view, so the map chunk, the topojson fetch and the SVG
+  // render stay off the main thread during the first seconds of the page load.
   const [mapReady, setMapReady] = useState(false);
+  const mapBoxRef = useRef(null);
   // True once the hero globe has faded in; the photo then shrinks into a small inset.
   const [globeOn, setGlobeOn] = useState(false);
-  useEffect(() => { setMapReady(true); }, []);
+  useEffect(() => {
+    const node = mapBoxRef.current;
+    // No IntersectionObserver (very old browsers): keep the old behaviour and mount right away.
+    if (!node || typeof IntersectionObserver === 'undefined') { setMapReady(true); return undefined; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { setMapReady(true); io.disconnect(); }
+    }, { rootMargin: '600px 0px' });
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
   const tr = (key, vars) => t(key, lang, vars);
 
   return (
@@ -233,16 +248,29 @@ export default function HomePage() {
             <div className="bw-hero-right hero-right-anim" style={{ position: 'relative' }}>
               <div className="bw-hero-img-card" style={{ position: 'relative' }}>
                 <div className={`bw-hero-img-clip${globeOn ? ' is-globe' : ''}`}>
-                <img
-                  src="/hero-photo.jpg"
-                  onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/hero-image.svg'; }}
-                  alt={tr('h.hero_alt')}
-                  style={{ width: '100%', height: 380, objectFit: 'cover', display: 'block' }}
-                  fetchpriority="high"
-                  decoding="async"
-                  width="800"
-                  height="380"
-                />
+                {/* Phones (<=900px) never see this column (display:none), but an <img> in a hidden
+                    parent is still downloaded. The first <source> hands those screens a 1px inline
+                    GIF instead, so no photo bytes are requested. Desktop gets the WebP (preloaded in
+                    index.html), with the JPEG as a fallback. */}
+                <picture style={{ display: 'block' }}>
+                  <source media="(max-width: 900px)" srcSet={BLANK_GIF} />
+                  <source type="image/webp" srcSet="/hero-photo.webp" />
+                  <img
+                    src="/hero-photo.jpg"
+                    onError={(e) => {
+                      const img = e.currentTarget;
+                      img.onerror = null;
+                      img.parentNode.querySelectorAll('source').forEach((el) => el.remove());
+                      img.src = '/hero-image.svg';
+                    }}
+                    alt={tr('h.hero_alt')}
+                    style={{ width: '100%', height: 380, objectFit: 'cover', display: 'block' }}
+                    fetchpriority="high"
+                    decoding="async"
+                    width="800"
+                    height="380"
+                  />
+                </picture>
                 <HeroGlobe onActive={setGlobeOn} />
                 </div>
                 <div className="bw-badge-tr">
@@ -369,7 +397,7 @@ export default function HomePage() {
             <h2 className="section-title">{t('home_countries_title', lang)}</h2>
             <p className="section-subtitle">{t('home_countries_sub', lang)}</p>
           </div>
-          <div className="countries-map-visual">
+          <div className="countries-map-visual" ref={mapBoxRef}>
             {mapReady ? (
               <Suspense fallback={<div style={mapPlaceholderStyle}>{tr('h.map_loading')}</div>}>
                 <WorldMap countries={COUNTRIES} />
