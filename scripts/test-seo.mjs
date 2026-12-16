@@ -269,7 +269,7 @@ test('routes.js lists match src/data', () => {
 console.log('head');
 const homeEn = getPageHead({ type: 'page', id: 'home' }, 'en', data || {});
 test('English homepage matches existing index.html wording', () => {
-  assert.equal(homeEn.title, 'Bhuiyan Workforce Ltd. — Ethical Global Recruitment from Bangladesh');
+  assert.equal(homeEn.title, 'Hire Workers from Bangladesh | Bhuiyan Workforce');
   assert.equal(homeEn.canonical, 'https://bhuiyanworkforce.com/');
   assert.equal(homeEn.og.locale, 'en_GB');
   assert.equal(homeEn.jsonld.length, 2);
