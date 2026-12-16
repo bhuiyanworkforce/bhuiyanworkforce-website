@@ -58,10 +58,12 @@ const GUARD_CONFIG = {
   maxMessageChars: 20000,
   // Fallback limiter only (used when there is no RATE_LIMITER binding).
   fallbackRateLimit: { max: 5, windowMs: 10 * 60 * 1000 },
-  formTypes: ['contact', 'worker_application', 'employer_guide', 'country_guide'],
+  formTypes: ['contact', 'worker_application', 'employer_guide', 'country_guide', 'employer_request'],
 };
 
 // extension -> content type and the byte signature the file must start with
+const NO_REPLY_ADDRESS = 'no-reply@bhuiyanworkforce.com'; // old site versions sent this when an applicant gave no email; never shown or saved
+
 const GUARD_FILE_TYPES = {
   pdf: { type: 'application/pdf', magic: [[0x25, 0x50, 0x44, 0x46]] },
   jpg: { type: 'image/jpeg', magic: [[0xff, 0xd8, 0xff]] },
@@ -209,17 +211,23 @@ async function validateSubmission(request, env) {
 
   // 7. Fields
   const name = guardLine(body.name, 120);
-  const email = guardLine(body.email, 254);
   const company = body.company === undefined ? '' : guardLine(body.company, 200);
   const service = body.service === undefined ? '' : guardLine(body.service, 200);
   const message = guardText(body.message, GUARD_CONFIG.maxMessageChars);
   if (!name) return guardFail(400, 'Please enter your name');
-  if (!email || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) return guardFail(400, 'Please enter a valid email address');
   if (company === null || service === null) return guardFail(400, 'A field is too long');
   if (!message) return guardFail(400, 'Please enter a message');
 
   const formType = GUARD_CONFIG.formTypes.includes(body.formType) ? body.formType : 'contact';
   const looksLikeApplication = formType === 'worker_application' || company.startsWith('Worker Application');
+
+  // Email: required on the other forms. A candidate may leave it blank. Old site versions sent the
+  // no-reply address as a stand-in; that counts as "no email" and is never shown or saved.
+  let email = guardLine(body.email === undefined ? '' : body.email, 254);
+  if (email !== null && email.toLowerCase() === NO_REPLY_ADDRESS) email = '';
+  if (email === null) return guardFail(400, 'Please enter a valid email address');
+  const emailShapeOk = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email);
+  if (email === '' ? !looksLikeApplication : !emailShapeOk) return guardFail(400, 'Please enter a valid email address');
   if (looksLikeApplication && body.consent !== true) return guardFail(400, 'Consent is required to submit an application');
 
   // 8. Attachments
@@ -249,6 +257,7 @@ function guardCandidate(formType, candidate) {
     if (typeof value === 'string') out[key] = value.slice(0, 4000);
     else if (Array.isArray(value)) out[key] = value.filter((v) => typeof v === 'string').slice(0, 40).map((v) => v.slice(0, 60));
   }
+  if (out.email && out.email.trim().toLowerCase() === NO_REPLY_ADDRESS) delete out.email;
   const phoneDigits = (out.phone || '').replace(/\D/g, '');
   return out.fullName && phoneDigits.length >= 8 ? out : null;
 }

@@ -200,6 +200,10 @@ await test('handler: worker application gets its own subject; no-reply fallback 
   assert.equal(calls[0].body.subject, '[NOT SAVED] Candidate Registration: Rahim Uddin (Drivers & Transport)');
   assert.equal('reply_to' in calls[0].body, false);
 });
+await test('handler: other forms still need a real email', async () => {
+  await fail(req({ ...good, email: '' }), 400, /email/i);
+  await fail(req({ ...good, email: 'no-reply@bhuiyanworkforce.com' }), 400, /email/i);
+});
 await test('handler: Resend failure gives a failure status and leaks nothing', async () => {
   const { worker } = handlerWith(() => new Response('{"message":"secret internal detail","name":"validation_error"}', { status: 422 }));
   const res = await worker.fetch(req(good), ENV);
@@ -321,6 +325,47 @@ await test('registration: contact form and spam never reach the app', async () =
   await worker.fetch(req({ ...good, candidate: reg.candidate }), APP_ENV);
   await worker.fetch(req({ ...reg, hp: 'bot' }), APP_ENV);
   assert.equal(calls.filter((c) => c.url.includes('registrations')).length, 0);
+});
+
+await test('handler: application with no email shows Not provided, no reply_to, nothing saved as email', async () => {
+  for (const blank of ['', 'no-reply@bhuiyanworkforce.com', undefined]) {
+    const { worker, calls } = appHandler({ app: saved() });
+    const body = { ...reg, email: blank, candidate: { ...reg.candidate, email: blank ?? '' } };
+    assert.equal((await worker.fetch(req(body), APP_ENV)).status, 200);
+    assert.match(calls[1].body.text, /\nEmail: Not provided\n/);
+    assert.ok(!calls[1].body.text.includes('no-reply@'));
+    assert.equal('reply_to' in calls[1].body, false);
+    assert.ok(!calls[0].body.email);
+  }
+  const { worker, calls } = appHandler({ app: saved() });
+  await worker.fetch(req({ ...reg, email: 'no-reply@bhuiyanworkforce.com', candidate: { ...reg.candidate, email: 'no-reply@bhuiyanworkforce.com' } }), APP_ENV);
+  assert.equal('email' in calls[0].body, false);
+});
+
+await test('recipients: registrations go to careers@, other forms to info@, Gmail backup on both', async () => {
+  const a = appHandler({ app: saved() });
+  await a.worker.fetch(req(reg), APP_ENV);
+  assert.equal(a.calls[1].body.to.join(), 'bhuiyanworkforce@gmail.com,careers@bhuiyanworkforce.com');
+  const c = appHandler({ app: saved() });
+  await c.worker.fetch(req(good), APP_ENV);
+  assert.equal(c.calls[0].body.to.join(), 'bhuiyanworkforce@gmail.com,info@bhuiyanworkforce.com');
+});
+
+await test('recipients: Request workers go to partnerships@ (new and cached pages), general enquiry to info@', async () => {
+  for (const body of [
+    { ...good, service: 'Employer request: Welders', formType: 'employer_request' },
+    { ...good, service: 'Employer request: Welders', formType: 'contact' }, // page cached before the change
+  ]) {
+    const h = appHandler({ app: saved() });
+    assert.equal((await h.worker.fetch(req(body), APP_ENV)).status, 200);
+    assert.equal(h.calls[0].body.to.join(), 'bhuiyanworkforce@gmail.com,partnerships@bhuiyanworkforce.com');
+    assert.match(h.calls[0].body.subject, /^Worker Request from Rahim Uddin/);
+    assert.equal(h.calls.filter((c) => c.url.includes('registrations')).length, 0);
+  }
+  const g = appHandler({ app: saved() });
+  await g.worker.fetch(req({ ...good, service: 'Other: welders' }), APP_ENV);
+  assert.equal(g.calls[0].body.to.join(), 'bhuiyanworkforce@gmail.com,info@bhuiyanworkforce.com');
+  assert.equal(g.calls[0].body.subject, 'New Enquiry from Rahim Uddin');
 });
 
 console.log(`\n${passed} passed${process.exitCode ? ', with failures' : ''}`);

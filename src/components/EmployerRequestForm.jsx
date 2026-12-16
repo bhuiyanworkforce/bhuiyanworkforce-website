@@ -84,7 +84,7 @@ export default function EmployerRequestForm() {
           company: fields.company || 'Not provided',
           service: `Employer request: ${fields.trade}`,
           message,
-          formType: 'contact',
+          formType: 'employer_request',
         }),
       });
       const data = await res.json();

@@ -287,7 +287,7 @@ The applicant accepted the Privacy Policy and consented to processing of their d
 
       const payload = {
         name:    fields.fullName,
-        email:   fields.email || 'no-reply@bhuiyanworkforce.com',
+        email:   fields.email || '',
         company: `Worker Application — ${fields.tradeCategory}`,
         service: fields.tradeCategory,
         message: messageBody,

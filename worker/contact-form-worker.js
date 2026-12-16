@@ -53,10 +53,12 @@ const GUARD_CONFIG = {
   maxMessageChars: 20000,
   // Fallback limiter only (used when there is no RATE_LIMITER binding).
   fallbackRateLimit: { max: 5, windowMs: 10 * 60 * 1000 },
-  formTypes: ['contact', 'worker_application', 'employer_guide', 'country_guide'],
+  formTypes: ['contact', 'worker_application', 'employer_guide', 'country_guide', 'employer_request'],
 };
 
 // extension -> content type and the byte signature the file must start with
+const NO_REPLY_ADDRESS = 'no-reply@bhuiyanworkforce.com'; // old site versions sent this when an applicant gave no email; never shown or saved
+
 const GUARD_FILE_TYPES = {
   pdf: { type: 'application/pdf', magic: [[0x25, 0x50, 0x44, 0x46]] },
   jpg: { type: 'image/jpeg', magic: [[0xff, 0xd8, 0xff]] },
@@ -204,17 +206,23 @@ async function validateSubmission(request, env) {
 
   // 7. Fields
   const name = guardLine(body.name, 120);
-  const email = guardLine(body.email, 254);
   const company = body.company === undefined ? '' : guardLine(body.company, 200);
   const service = body.service === undefined ? '' : guardLine(body.service, 200);
   const message = guardText(body.message, GUARD_CONFIG.maxMessageChars);
   if (!name) return guardFail(400, 'Please enter your name');
-  if (!email || !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email)) return guardFail(400, 'Please enter a valid email address');
   if (company === null || service === null) return guardFail(400, 'A field is too long');
   if (!message) return guardFail(400, 'Please enter a message');
 
   const formType = GUARD_CONFIG.formTypes.includes(body.formType) ? body.formType : 'contact';
   const looksLikeApplication = formType === 'worker_application' || company.startsWith('Worker Application');
+
+  // Email: required on the other forms. A candidate may leave it blank. Old site versions sent the
+  // no-reply address as a stand-in; that counts as "no email" and is never shown or saved.
+  let email = guardLine(body.email === undefined ? '' : body.email, 254);
+  if (email !== null && email.toLowerCase() === NO_REPLY_ADDRESS) email = '';
+  if (email === null) return guardFail(400, 'Please enter a valid email address');
+  const emailShapeOk = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(email);
+  if (email === '' ? !looksLikeApplication : !emailShapeOk) return guardFail(400, 'Please enter a valid email address');
   if (looksLikeApplication && body.consent !== true) return guardFail(400, 'Consent is required to submit an application');
 
   // 8. Attachments
@@ -244,6 +252,7 @@ function guardCandidate(formType, candidate) {
     if (typeof value === 'string') out[key] = value.slice(0, 4000);
     else if (Array.isArray(value)) out[key] = value.filter((v) => typeof v === 'string').slice(0, 40).map((v) => v.slice(0, 60));
   }
+  if (out.email && out.email.trim().toLowerCase() === NO_REPLY_ADDRESS) delete out.email;
   const phoneDigits = (out.phone || '').replace(/\D/g, '');
   return out.fullName && phoneDigits.length >= 8 ? out : null;
 }
@@ -251,9 +260,27 @@ function guardCandidate(formType, candidate) {
 // ---- Worker entry point -------------------------------------------------------------
 
 const MAIL_FROM = 'Bhuiyan Workforce <info@bhuiyanworkforce.com>';
-const MAIL_TO = ['bhuiyanworkforce@gmail.com', 'info@bhuiyanworkforce.com'];
+// Who gets which form. The Gmail backup copy goes with every one.
+//   Candidate registrations          -> careers@
+//   Request workers (employers)      -> partnerships@
+//   General enquiry and the guides   -> info@
+const BACKUP_MAIL = 'bhuiyanworkforce@gmail.com';
+const MAIL_TO = [BACKUP_MAIL, 'info@bhuiyanworkforce.com'];
+const MAIL_TO_CANDIDATES = [BACKUP_MAIL, 'careers@bhuiyanworkforce.com'];
+const MAIL_TO_EMPLOYERS = [BACKUP_MAIL, 'partnerships@bhuiyanworkforce.com'];
+
+// Pages cached from before 'employer_request' existed send 'contact' with a service that
+// starts with "Employer request:", so that is recognised too.
+function isEmployerRequest(formType, service) {
+  return formType === 'employer_request' || (formType === 'contact' && service.startsWith('Employer request:'));
+}
+
+function recipientsFor(formType, service) {
+  if (formType === 'worker_application') return MAIL_TO_CANDIDATES;
+  if (isEmployerRequest(formType, service)) return MAIL_TO_EMPLOYERS;
+  return MAIL_TO;
+}
 const DEFAULT_APP_API_URL = 'https://api.bhuiyanworkforce.com';
-const NO_REPLY_ADDRESS = 'no-reply@bhuiyanworkforce.com'; // the site uses this when an applicant gave no email
 
 function corsHeaders(origin) {
   const headers = { Vary: 'Origin' };
@@ -339,7 +366,7 @@ export default {
 New enquiry from Bhuiyan Workforce website
 
 Name: ${name}
-Email: ${email}
+Email: ${email || 'Not provided'}
 Company: ${company || 'Not provided'}
 Service: ${service || 'Not specified'}
 ${app ? `\n${app.note}\n` : ''}
@@ -349,10 +376,12 @@ ${message}
 
       const subject = formType === 'worker_application'
         ? `${app?.saved ? '' : '[NOT SAVED] '}Candidate Registration: ${name}${service ? ` (${service})` : ''}`
-        : `New Enquiry from ${name}`;
+        : isEmployerRequest(formType, service)
+          ? `Worker Request from ${name}${company && company !== 'Not provided' ? ` (${company})` : ''}`
+          : `New Enquiry from ${name}`;
 
-      const payload = { from: MAIL_FROM, to: MAIL_TO, subject, text };
-      if (email.toLowerCase() !== NO_REPLY_ADDRESS) payload.reply_to = email;
+      const payload = { from: MAIL_FROM, to: recipientsFor(formType, service), subject, text };
+      if (email) payload.reply_to = email;
       if (attachments.length > 0) payload.attachments = attachments;
 
       let res;
