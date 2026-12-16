@@ -5,6 +5,9 @@
 
 const NAME = 'Bhuiyan Workforce Ltd.';
 
+// Some service names already end in a job noun; don't print "Workers Workers".
+const workerName = (name) => (/(Workers|Staff|Guards|Operators|Pullers)$/.test(name) ? name : `${name} Workers`);
+
 export default {
   code: 'en',
   // Pages that have an English URL. English has everything, so this is the
@@ -31,7 +34,7 @@ export default {
         "description": "MD Rezaul Kabir Bhuiyan, founder and CEO of Bhuiyan Workforce Ltd.: his background, why he started the company and the principles it works by."
       },
       home: {
-        title: 'Bhuiyan Workforce Ltd. — Ethical Global Recruitment from Bangladesh',
+        title: 'Hire Workers from Bangladesh | Bhuiyan Workforce',
         description:
           'Bhuiyan Workforce Ltd. connects skilled Bangladeshi workers with employers across 25+ countries. Ethical, BMET-compliant, transparent global recruitment.',
         ogDescription:
@@ -70,7 +73,7 @@ export default {
       },
       'employer-guide': {
         // New in Phase 1a: this page previously inherited the homepage title.
-        title: "Employer's Guide to Hiring Bangladeshi Workers — Bhuiyan Workforce Ltd.",
+        title: "Hire Bangladeshi Workers: Employer Guide | Bhuiyan Workforce",
         description:
           'Employer guides for hiring Bangladeshi workers: BMET clearance, visa requirements by country, compliance, trade testing, contracts and mobilisation timelines.',
       },
@@ -88,16 +91,16 @@ export default {
     // `countries`, `services`, `posts`, `guides` instead of templates.
     templates: {
       country: (c) => ({
-        title: `Hire Workers for ${c.name} — ${NAME}`,
-        description: `Deploy skilled Bangladeshi workers to ${c.name}. BMET-compliant recruitment covering ${(c.topSectors || []).slice(0, 3).join(', ')}. Fast mobilisation, full documentation support.`,
+        title: `Hire Bangladeshi Workers for ${c.name} | Bhuiyan Workforce`,
+        description: `Hire Bangladeshi workers for ${c.name}: ${(c.topSectors || []).slice(0, 3).join(', ')}. BMET-compliant recruitment and documentation support.`,
       }),
       service: (s) => ({
-        title: `${s.name} Workers from Bangladesh — ${NAME}`,
-        description: `Hire skilled Bangladeshi ${s.name.toLowerCase()} workers. ${s.shortDesc} BMET-compliant, fast deployment to ${(s.countries || []).slice(0, 3).join(', ')} and more.`,
+        title: `${workerName(s.name)} from Bangladesh | Bhuiyan Workforce`,
+        description: `Hire ${workerName(s.name)} from Bangladesh. ${s.shortDesc}`,
       }),
       post: (p) => ({ title: `${p.title} — ${NAME}`, description: p.excerpt }),
       guide: (g) => ({
-        title: `Employer's Guide: Recruiting from Bangladesh to ${g.country} — ${NAME}`,
+        title: `Hiring Bangladeshi Workers in ${g.country}: Employer Guide`,
         description: `Complete employer guide for hiring Bangladeshi workers for ${g.country}. Covers recruitment process, visa requirements, documentation, and employer obligations. BMET-compliant.`,
       }),
     },
