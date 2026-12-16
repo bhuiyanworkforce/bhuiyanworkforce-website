@@ -132,7 +132,7 @@ export default {
   "nav_faq": "Perguntas frequentes",
   "nav_blog": "Blogue",
   "nav_get_started": "Começar",
-  "nav_apply": "Candidatar-se a um emprego",
+  "nav_apply": "Registar-se como candidato",
   "home_eyebrow": "O parceiro de recrutamento ético do Bangladeche",
   "home_title1": "Trabalhadores verificados.",
   "home_title2": "Recrutamento ético.",

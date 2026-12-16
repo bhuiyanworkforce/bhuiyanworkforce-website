@@ -132,7 +132,7 @@ export default {
   "nav_faq": "FAQ",
   "nav_blog": "Blog",
   "nav_get_started": "Jetzt starten",
-  "nav_apply": "Für Arbeit bewerben",
+  "nav_apply": "Als Bewerber registrieren",
   "home_eyebrow": "Ihr Partner für ethische Rekrutierung aus Bangladesch",
   "home_title1": "Geprüfte Arbeitskräfte.",
   "home_title2": "Ethische Rekrutierung.",

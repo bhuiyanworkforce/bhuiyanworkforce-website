@@ -24,7 +24,7 @@ export default {
   nav_why_us: 'কেন আমরা?',
   nav_faq: 'সাধারণ জিজ্ঞাসা',
   nav_blog: 'ব্লগ',
-  nav_apply: 'কাজের আবেদন করুন',
+  nav_apply: 'প্রার্থী হিসেবে নিবন্ধন করুন',
   nav_worker_guide: 'শ্রমিক নির্দেশিকা',
   'sv.request': 'যোগাযোগ করুন',
 

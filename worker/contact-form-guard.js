@@ -237,5 +237,18 @@ async function validateSubmission(request, env) {
     }
   }
 
-  return { ok: true, data: { name, email, company, service, message, formType, attachments } };
+  return { ok: true, data: { name, email, company, service, message, formType, attachments, candidate: guardCandidate(formType, body.candidate) } };
+}
+
+// Structured registration for the app database. Returns null when unusable: the email still goes.
+// The app API validates every field again, so this only checks shape and size.
+function guardCandidate(formType, candidate) {
+  if (formType !== 'worker_application' || !candidate || typeof candidate !== 'object' || Array.isArray(candidate)) return null;
+  const out = {};
+  for (const [key, value] of Object.entries(candidate).slice(0, 30)) {
+    if (typeof value === 'string') out[key] = value.slice(0, 4000);
+    else if (Array.isArray(value)) out[key] = value.filter((v) => typeof v === 'string').slice(0, 40).map((v) => v.slice(0, 60));
+  }
+  const phoneDigits = (out.phone || '').replace(/\D/g, '');
+  return out.fullName && phoneDigits.length >= 8 ? out : null;
 }

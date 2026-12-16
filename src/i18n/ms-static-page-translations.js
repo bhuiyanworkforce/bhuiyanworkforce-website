@@ -1002,18 +1002,8 @@ export default [
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "Upload Passport Copy (PDF or image, max 5MB)",
-    "ms": "Muat Naik Salinan Pasport (PDF atau imej, maks. 5MB)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "Upload Trade/Skills Certificate (optional)",
     "ms": "Muat Naik Sijil Kemahiran/Pekerjaan (pilihan)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "All uploaded files (CV, passport copy, certificate) will be sent as email attachments for our team to review.",
-    "ms": "Semua fail yang dimuat naik (CV, salinan pasport, sijil) akan dihantar sebagai lampiran e-mel untuk disemak oleh pasukan kami."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -1054,11 +1044,6 @@ export default [
     "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "Privacy Policy",
     "ms": "Dasar Privasi"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "and I consent to Bhuiyan Workforce Ltd. processing my personal data, including my passport copy and the other documents I upload, to assess my application and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
-    "ms": "dan saya bersetuju Bhuiyan Workforce Ltd. memproses data peribadi saya, termasuk salinan pasport dan dokumen lain yang saya muat naik, untuk menilai permohonan saya dan mengatur perekrutan. Saya faham bahawa profil saya hanya dikongsi dengan majikan selepas saya dimaklumkan dan bersetuju."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -1114,11 +1099,6 @@ export default [
     "file": "src/pages/PrivacyPage.jsx",
     "en": "How Bhuiyan Workforce Ltd. collects, uses, and protects your personal information.",
     "ms": "Cara Bhuiyan Workforce Ltd. mengumpul, menggunakan dan melindungi maklumat peribadi anda."
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Last updated: November 2026",
-    "ms": "Kemas kini terakhir: November 2026"
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -1229,11 +1209,6 @@ export default [
     "file": "src/pages/PrivacyPage.jsx",
     "en": "— IP address, browser type, and pages visited, collected automatically when you use our website",
     "ms": "— alamat IP, jenis pelayar dan halaman yang dilawati, dikumpulkan secara automatik apabila anda menggunakan laman web kami"
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Worker candidates apply through an online form on this website. Documents you upload there, such as your CV, passport copy and certificates, are sent to our team by email and pass through our hosting provider's servers (Cloudflare) and our email delivery provider's servers (Resend) on the way. Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent together with your application.",
-    "ms": "Calon pekerja memohon melalui borang dalam talian di laman web ini. Dokumen yang anda muat naik di sana, seperti CV, salinan pasport dan sijil, dihantar kepada pasukan kami melalui e-mel dan melalui pelayan penyedia pengehosan kami (Cloudflare) dan penyedia penghantaran e-mel kami (Resend) dalam perjalanannya. Sebelum anda boleh menghantar borang, anda diminta mengesahkan bahawa anda telah membaca dasar ini dan bersetuju dengan pemprosesan ini, dan kami menyimpan rekod masa persetujuan itu diberikan bersama permohonan anda."
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -2139,5 +2114,40 @@ export default [
     "file": "src/pages/FounderPage.jsx",
     "en": "See our capabilities",
     "ms": "Lihat keupayaan kami"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Last updated: December 2026",
+    "ms": "Kemas kini terakhir: Disember 2026"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Worker candidates register through an online form on this website. The details you enter, including any passport number and expiry date, are saved in our candidate database (hosted by Supabase) and a copy is emailed to our team. If you attach a CV or certificate, it is sent by email only. We do not ask for a passport copy. Your data passes through the servers of our hosting provider (Cloudflare) and our email delivery provider (Resend). Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent.",
+    "ms": "Calon pekerja mendaftar melalui borang dalam talian di laman web ini. Butiran yang anda isi, termasuk nombor dan tarikh tamat pasport jika diberikan, disimpan dalam pangkalan data calon kami (dihoskan oleh Supabase) dan satu salinan dihantar melalui e-mel kepada pasukan kami. Jika anda melampirkan CV atau sijil, ia dihantar melalui e-mel sahaja. Kami tidak meminta salinan pasport. Data anda melalui pelayan penyedia pengehosan kami (Cloudflare) dan penyedia penghantaran e-mel kami (Resend). Sebelum menghantar borang, anda diminta mengesahkan bahawa anda telah membaca dasar ini dan bersetuju dengan pemprosesan ini, dan kami menyimpan rekod masa persetujuan diberikan."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "and I consent to Bhuiyan Workforce Ltd. storing my personal data, including any passport number I give and the documents I upload, to assess my registration, contact me and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
+    "ms": "dan saya bersetuju Bhuiyan Workforce Ltd. menyimpan data peribadi saya, termasuk nombor pasport jika saya berikan dan dokumen yang saya muat naik, untuk menilai pendaftaran saya, menghubungi saya dan mengatur pengambilan pekerja. Saya faham bahawa profil saya hanya dikongsi dengan majikan selepas saya dimaklumkan dan bersetuju."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Your CV and certificate are emailed to our team. We do not ask for a copy of your passport here.",
+    "ms": "CV dan sijil anda dihantar melalui e-mel kepada pasukan kami. Kami tidak meminta salinan pasport anda di sini."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Registration is free. It is not a job offer, and no job is promised.",
+    "ms": "Pendaftaran adalah percuma. Ia bukan tawaran kerja dan tiada pekerjaan dijanjikan."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Preferred Countries *",
+    "ms": "Negara pilihan *"
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Choose one or more.",
+    "ms": "Pilih satu atau lebih."
   }
 ];

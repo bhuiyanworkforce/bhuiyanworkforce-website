@@ -132,7 +132,7 @@ export default {
   "nav_faq": "GYIK",
   "nav_blog": "Blog",
   "nav_get_started": "Kezdjenek bele",
-  "nav_apply": "Jelentkezés munkára",
+  "nav_apply": "Regisztráljon jelöltként",
   "home_eyebrow": "Banglades etikus munkaerő-toborzási partnere",
   "home_title1": "Ellenőrzött munkavállalók.",
   "home_title2": "Etikus toborzás.",

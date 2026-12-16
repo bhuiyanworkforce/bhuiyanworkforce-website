@@ -132,7 +132,7 @@ export default {
   "nav_faq": "Soalan lazim",
   "nav_blog": "Blog",
   "nav_get_started": "Mulakan sekarang",
-  "nav_apply": "Mohon pekerjaan",
+  "nav_apply": "Daftar sebagai calon",
   "home_eyebrow": "Rakan perekrutan beretika anda dari Bangladesh",
   "home_title1": "Pekerja yang disahkan.",
   "home_title2": "Perekrutan beretika.",

@@ -132,7 +132,7 @@ export default {
   "nav_faq": "Česta pitanja",
   "nav_blog": "Blog",
   "nav_get_started": "Započnite",
-  "nav_apply": "Prijavite se za posao",
+  "nav_apply": "Registrirajte se kao kandidat",
   "home_eyebrow": "Vaš partner za etičnu regrutaciju radnika iz Bangladeša",
   "home_title1": "Provjereni radnici.",
   "home_title2": "Etična regrutacija.",

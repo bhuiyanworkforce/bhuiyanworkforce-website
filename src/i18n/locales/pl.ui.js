@@ -134,7 +134,7 @@ export default {
   "nav_faq": "FAQ",
   "nav_blog": "Blog",
   "nav_get_started": "Zacznij",
-  "nav_apply": "Aplikuj",
+  "nav_apply": "Zarejestruj się jako kandydat",
   "home_eyebrow": "Twój zaufany partner w rekrutacji pracowników z Bangladeszu",
   "home_title1": "Zweryfikowani pracownicy.",
   "home_title2": "Etyczna rekrutacja.",

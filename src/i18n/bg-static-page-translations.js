@@ -1217,18 +1217,8 @@ export default [
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "Upload Passport Copy (PDF or image, max 5MB)",
-    "bg": "Качете копие на паспорта (PDF или изображение, максимум 5MB)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "Upload Trade/Skills Certificate (optional)",
     "bg": "Качете удостоверение за професионални умения (незадължително)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "All uploaded files (CV, passport copy, certificate) will be sent as email attachments for our team to review.",
-    "bg": "Всички качени файлове (CV, копие на паспорта, удостоверение) ще бъдат изпратени като прикачени файлове към имейл, за да бъдат прегледани от нашия екип."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -1299,11 +1289,6 @@ export default [
     "file": "src/pages/PrivacyPage.jsx",
     "en": "How Bhuiyan Workforce Ltd. collects, uses, and protects your personal information.",
     "bg": "Как Bhuiyan Workforce Ltd. събира, използва и защитава Вашата лична информация."
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Last updated: November 2026",
-    "bg": "Последна актуализация: ноември 2026 г."
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -2307,11 +2292,6 @@ export default [
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
-    "en": "Last updated: November 2026",
-    "bg": "Последна актуализация: ноември 2026 г."
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
     "en": "This Privacy Policy is governed by the laws of Bangladesh, including applicable Bangladeshi cyber-security and data protection laws and regulations. Any disputes arising from this policy shall be subject to the jurisdiction of the courts of Bangladesh.",
     "bg": "Тази Политика за поверителност се урежда от законите на Бангладеш, включително приложимото законодателство и нормативните разпоредби на Бангладеш в областта на киберсигурността и защитата на данните. Всички спорове, произтичащи от тази политика, са подсъдни на съдилищата в Бангладеш."
   },
@@ -2319,11 +2299,6 @@ export default [
     "file": "src/pages/TermsPage.jsx",
     "en": "Bhuiyan Workforce Ltd. is a Bangladesh-based international manpower recruitment company. We connect skilled Bangladeshi workers with employers across 25+ countries in the Middle East, Europe, Asia, and Africa. Our recruitment and deployment services are governed by separate written service agreements between Bhuiyan Workforce Ltd. and the engaging employer.",
     "bg": "Bhuiyan Workforce Ltd. е международна компания за набиране на работна сила, базирана в Бангладеш. Свързваме квалифицирани работници от Бангладеш с работодатели в над 25 държави в Близкия изток, Европа, Азия и Африка. Услугите ни по набиране и изпращане на работници се уреждат с отделни писмени споразумения за услуги между Bhuiyan Workforce Ltd. и съответния работодател."
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Worker candidates apply through an online form on this website. Documents you upload there, such as your CV, passport copy and certificates, are sent to our team by email and pass through our hosting provider's servers (Cloudflare) and our email delivery provider's servers (Resend) on the way. Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent together with your application.",
-    "bg": "Кандидатите за работа подават заявления чрез онлайн формуляр на този уебсайт. Документите, които качвате там, например автобиографията, копие от паспорта и сертификатите Ви, се изпращат по имейл до екипа ни и по пътя преминават през сървърите на нашия доставчик на хостинг услуги (Cloudflare) и на нашия доставчик на имейл услуги (Resend). Преди да изпратите формуляра, трябва да потвърдите, че сте прочели настоящата политика и давате съгласието си за тази обработка. Заедно с кандидатурата Ви съхраняваме запис за момента, в който сте дали съгласието си."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -2334,11 +2309,6 @@ export default [
     "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "the Privacy Policy",
     "bg": "Политиката за поверителност"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "and I consent to Bhuiyan Workforce Ltd. processing my personal data, including my passport copy and the other documents I upload, to assess my application and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
-    "bg": "и давам съгласие Bhuiyan Workforce Ltd. да обработва личните ми данни, включително копието на паспорта ми и останалите документи, които качвам, за да оцени кандидатурата ми и да организира подбора. Разбирам, че профилът ми се споделя с работодател едва след предварително уведомяване и получаване на съгласието ми."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -2499,5 +2469,40 @@ export default [
     "file": "src/pages/FounderPage.jsx",
     "en": "See our capabilities",
     "bg": "Вижте нашите възможности"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Last updated: December 2026",
+    "bg": "Последна актуализация: декември 2026 г."
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Worker candidates register through an online form on this website. The details you enter, including any passport number and expiry date, are saved in our candidate database (hosted by Supabase) and a copy is emailed to our team. If you attach a CV or certificate, it is sent by email only. We do not ask for a passport copy. Your data passes through the servers of our hosting provider (Cloudflare) and our email delivery provider (Resend). Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent.",
+    "bg": "Кандидат-работниците се регистрират чрез онлайн формуляр на този уебсайт. Въведените данни, включително номерът и срокът на валидност на паспорта, ако са посочени, се запазват в нашата база данни за кандидати (хоствана от Supabase), а копие се изпраща по имейл на екипа ни. Ако прикачите автобиография или сертификат, те се изпращат само по имейл. Не изискваме копие от паспорта. Данните ви преминават през сървърите на нашия хостинг доставчик (Cloudflare) и на доставчика ни на имейл услуги (Resend). Преди да изпратите формуляра, трябва да потвърдите, че сте прочели тази политика и сте съгласни с тази обработка, като пазим запис за момента, в който сте дали съгласието си."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "and I consent to Bhuiyan Workforce Ltd. storing my personal data, including any passport number I give and the documents I upload, to assess my registration, contact me and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
+    "bg": "и давам съгласие Bhuiyan Workforce Ltd. да съхранява личните ми данни, включително номера на паспорта, ако го посоча, и документите, които кача, за да оцени регистрацията ми, да се свърже с мен и да организира наемането. Разбирам, че профилът ми се споделя с работодател само след като съм уведомен и съм се съгласил."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Your CV and certificate are emailed to our team. We do not ask for a copy of your passport here.",
+    "bg": "Автобиографията и сертификатът ви се изпращат по имейл на нашия екип. Тук не изискваме копие от паспорта ви."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Registration is free. It is not a job offer, and no job is promised.",
+    "bg": "Регистрацията е безплатна. Тя не е предложение за работа и не се обещава работа."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Preferred Countries *",
+    "bg": "Предпочитани държави *"
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Choose one or more.",
+    "bg": "Изберете една или повече."
   }
 ];

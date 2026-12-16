@@ -1156,18 +1156,8 @@
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "Upload Passport Copy (PDF or image, max 5MB)",
-    "el": "Ανεβάστε αντίγραφο διαβατηρίου (PDF ή εικόνα, έως 5MB)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "Upload Trade/Skills Certificate (optional)",
     "el": "Ανεβάστε πιστοποιητικό επαγγελματικής ειδικότητας/δεξιοτήτων (προαιρετικό)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "All uploaded files (CV, passport copy, certificate) will be sent as email attachments for our team to review.",
-    "el": "Όλα τα αρχεία που ανεβάζετε (βιογραφικό, αντίγραφο διαβατηρίου, πιστοποιητικό) θα αποσταλούν ως συνημμένα μέσω ηλεκτρονικού ταχυδρομείου για έλεγχο από την ομάδα μας."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -1203,11 +1193,6 @@
     "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "Privacy Policy",
     "el": "Πολιτική Απορρήτου"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "and I consent to Bhuiyan Workforce Ltd. processing my personal data, including my passport copy and the other documents I upload, to assess my application and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
-    "el": " και συναινώ στην επεξεργασία των προσωπικών μου δεδομένων από την Bhuiyan Workforce Ltd., συμπεριλαμβανομένου του αντιγράφου του διαβατηρίου μου και των άλλων εγγράφων που μεταφορτώνω, για την αξιολόγηση της αίτησής μου και την οργάνωση της στρατολόγησης προσωπικού. Κατανοώ ότι το προφίλ μου κοινοποιείται σε εργοδότη μόνο αφού έχω ενημερωθεί και έχω συμφωνήσει."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -1253,11 +1238,6 @@
     "file": "src/pages/PrivacyPage.jsx",
     "en": "How Bhuiyan Workforce Ltd. collects, uses, and protects your personal information.",
     "el": "Πώς η Bhuiyan Workforce Ltd. συλλέγει, χρησιμοποιεί και προστατεύει τα προσωπικά σας στοιχεία."
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Last updated: November 2026",
-    "el": "Τελευταία ενημέρωση: Νοέμβριος 2026"
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -1363,11 +1343,6 @@
     "file": "src/pages/PrivacyPage.jsx",
     "en": "— IP address, browser type, and pages visited, collected automatically when you use our website",
     "el": "— διεύθυνση IP, τύπος προγράμματος περιήγησης και σελίδες που επισκεφθήκατε, τα οποία συλλέγονται αυτόματα όταν χρησιμοποιείτε τον ιστότοπό μας"
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Worker candidates apply through an online form on this website. Documents you upload there, such as your CV, passport copy and certificates, are sent to our team by email and pass through our hosting provider's servers (Cloudflare) and our email delivery provider's servers (Resend) on the way. Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent together with your application.",
-    "el": "Οι υποψήφιοι εργαζόμενοι υποβάλλουν αίτηση μέσω ηλεκτρονικής φόρμας σε αυτόν τον ιστότοπο. Τα έγγραφα που ανεβάζετε στη φόρμα, όπως το βιογραφικό σας, το αντίγραφο του διαβατηρίου σας και τα πιστοποιητικά σας, αποστέλλονται στην ομάδα μας μέσω ηλεκτρονικού ταχυδρομείου και, κατά τη διαβίβασή τους, περνούν από τους διακομιστές του παρόχου φιλοξενίας μας (Cloudflare) και του παρόχου υπηρεσιών ηλεκτρονικού ταχυδρομείου μας (Resend). Πριν μπορέσετε να υποβάλετε τη φόρμα, σας ζητείται να επιβεβαιώσετε ότι έχετε διαβάσει αυτή την πολιτική και ότι συναινείτε σε αυτή την επεξεργασία. Μαζί με την αίτησή σας τηρούμε αρχείο της χρονικής στιγμής κατά την οποία δώσατε τη συγκατάθεσή σας."
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -2288,5 +2263,40 @@
     "file": "src/pages/FounderPage.jsx",
     "en": "See our capabilities",
     "el": "Δείτε τις δυνατότητές μας"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Last updated: December 2026",
+    "el": "Τελευταία ενημέρωση: Δεκέμβριος 2026"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Worker candidates register through an online form on this website. The details you enter, including any passport number and expiry date, are saved in our candidate database (hosted by Supabase) and a copy is emailed to our team. If you attach a CV or certificate, it is sent by email only. We do not ask for a passport copy. Your data passes through the servers of our hosting provider (Cloudflare) and our email delivery provider (Resend). Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent.",
+    "el": "Οι υποψήφιοι εργαζόμενοι εγγράφονται μέσω ηλεκτρονικής φόρμας σε αυτόν τον ιστότοπο. Τα στοιχεία που καταχωρίζετε, συμπεριλαμβανομένων του αριθμού και της ημερομηνίας λήξης διαβατηρίου εφόσον τα δώσετε, αποθηκεύονται στη βάση δεδομένων υποψηφίων μας (φιλοξενείται από τη Supabase) και αντίγραφο αποστέλλεται με email στην ομάδα μας. Αν επισυνάψετε βιογραφικό ή πιστοποιητικό, αποστέλλονται μόνο με email. Δεν ζητάμε αντίγραφο διαβατηρίου. Τα δεδομένα σας διέρχονται από τους διακομιστές του παρόχου φιλοξενίας (Cloudflare) και του παρόχου αποστολής email (Resend). Πριν υποβάλετε τη φόρμα, πρέπει να επιβεβαιώσετε ότι διαβάσατε την παρούσα πολιτική και συναινείτε στην επεξεργασία, και κρατάμε αρχείο του χρόνου που δώσατε τη συναίνεση."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "and I consent to Bhuiyan Workforce Ltd. storing my personal data, including any passport number I give and the documents I upload, to assess my registration, contact me and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
+    "el": "και συναινώ στην αποθήκευση από την Bhuiyan Workforce Ltd. των προσωπικών μου δεδομένων, συμπεριλαμβανομένου του αριθμού διαβατηρίου εφόσον τον δώσω και των εγγράφων που ανεβάζω, για την αξιολόγηση της εγγραφής μου, την επικοινωνία μαζί μου και την οργάνωση της πρόσληψης. Κατανοώ ότι το προφίλ μου κοινοποιείται σε εργοδότη μόνο αφού ενημερωθώ και συμφωνήσω."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Your CV and certificate are emailed to our team. We do not ask for a copy of your passport here.",
+    "el": "Το βιογραφικό και το πιστοποιητικό σας αποστέλλονται με email στην ομάδα μας. Εδώ δεν ζητάμε αντίγραφο του διαβατηρίου σας."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Registration is free. It is not a job offer, and no job is promised.",
+    "el": "Η εγγραφή είναι δωρεάν. Δεν αποτελεί προσφορά εργασίας και δεν υπόσχεται καμία θέση."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Preferred Countries *",
+    "el": "Προτιμώμενες χώρες *"
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Choose one or more.",
+    "el": "Επιλέξτε μία ή περισσότερες."
   }
 ]

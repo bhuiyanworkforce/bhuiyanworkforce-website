@@ -1391,11 +1391,6 @@
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "Upload Passport Copy (PDF or image, max 5MB)",
-    "hr": "Prenesite presliku putovnice (PDF ili slika, najviše 5 MB)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "Upload Trade/Skills Certificate (optional)",
     "hr": "Prenesite potvrdu o struci/vještinama (nije obavezno)"
   },
@@ -1403,11 +1398,6 @@
     "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "📎",
     "hr": "📎"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "All uploaded files (CV, passport copy, certificate) will be sent as email attachments for our team to review.",
-    "hr": "Sve prenesene datoteke (životopis, preslika putovnice i potvrda) bit će poslane kao privici e-pošte našem timu na pregled."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -1448,11 +1438,6 @@
     "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "Privacy Policy",
     "hr": "Pravila privatnosti"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "and I consent to Bhuiyan Workforce Ltd. processing my personal data, including my passport copy and the other documents I upload, to assess my application and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
-    "hr": "i pristajem da Bhuiyan Workforce Ltd. obrađuje moje osobne podatke, uključujući presliku moje putovnice i ostale dokumente koje prenesem, radi procjene moje prijave i organiziranja regrutacije radnika. Razumijem da se moj profil dijeli s poslodavcem tek nakon što me se o tome obavijesti i nakon što dam svoj pristanak."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -1498,11 +1483,6 @@
     "file": "src/pages/PrivacyPage.jsx",
     "en": "How Bhuiyan Workforce Ltd. collects, uses, and protects your personal information.",
     "hr": "Kako Bhuiyan Workforce Ltd. prikuplja, upotrebljava i štiti Vaše osobne podatke."
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Last updated: November 2026",
-    "hr": "Posljednje ažuriranje: studeni 2026."
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -1608,11 +1588,6 @@
     "file": "src/pages/PrivacyPage.jsx",
     "en": "— IP address, browser type, and pages visited, collected automatically when you use our website",
     "hr": "— IP adresa, vrsta preglednika i posjećene stranice; ti se podaci automatski prikupljaju dok se koristite našom web-stranicom"
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Worker candidates apply through an online form on this website. Documents you upload there, such as your CV, passport copy and certificates, are sent to our team by email and pass through our hosting provider's servers (Cloudflare) and our email delivery provider's servers (Resend) on the way. Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent together with your application.",
-    "hr": "Kandidati za radna mjesta prijavljuju se putem mrežnog obrasca na ovoj web-stranici. Dokumenti koje ondje učitate, kao što su Vaš životopis, preslika putovnice i svjedodžbe, šalju se našem timu e-poštom i pritom prolaze kroz poslužitelje našeg pružatelja usluge hostinga (Cloudflare) i našeg pružatelja usluge isporuke e-pošte (Resend). Prije slanja obrasca od Vas se traži da potvrdite kako ste pročitali ova pravila i pristajete na takvu obradu; uz prijavu bilježimo vrijeme davanja Vaše privole."
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -2553,5 +2528,40 @@
     "file": "src/pages/FounderPage.jsx",
     "en": "See our capabilities",
     "hr": "Pogledajte naše mogućnosti"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Last updated: December 2026",
+    "hr": "Posljednje ažuriranje: prosinac 2026."
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Worker candidates register through an online form on this website. The details you enter, including any passport number and expiry date, are saved in our candidate database (hosted by Supabase) and a copy is emailed to our team. If you attach a CV or certificate, it is sent by email only. We do not ask for a passport copy. Your data passes through the servers of our hosting provider (Cloudflare) and our email delivery provider (Resend). Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent.",
+    "hr": "Kandidati za posao registriraju se putem internetskog obrasca na ovoj web-stranici. Podaci koje unesete, uključujući broj i rok valjanosti putovnice ako ih navedete, spremaju se u našu bazu kandidata (koju hostira Supabase), a kopija se e-poštom šalje našem timu. Ako priložite životopis ili certifikat, šalju se samo e-poštom. Ne tražimo presliku putovnice. Vaši podaci prolaze kroz poslužitelje našeg pružatelja hostinga (Cloudflare) i našeg pružatelja usluge e-pošte (Resend). Prije slanja obrasca morate potvrditi da ste pročitali ovu politiku i da pristajete na ovu obradu, a mi čuvamo zapis o vremenu kada ste dali privolu."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "and I consent to Bhuiyan Workforce Ltd. storing my personal data, including any passport number I give and the documents I upload, to assess my registration, contact me and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
+    "hr": "i pristajem da Bhuiyan Workforce Ltd. pohranjuje moje osobne podatke, uključujući broj putovnice ako ga navedem i dokumente koje učitam, radi procjene moje registracije, kontaktiranja sa mnom i organiziranja zapošljavanja. Razumijem da se moj profil dijeli s poslodavcem tek nakon što budem obaviješten i nakon što pristanem."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Your CV and certificate are emailed to our team. We do not ask for a copy of your passport here.",
+    "hr": "Vaš životopis i certifikat šalju se e-poštom našem timu. Ovdje ne tražimo presliku vaše putovnice."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Registration is free. It is not a job offer, and no job is promised.",
+    "hr": "Registracija je besplatna. Ona nije ponuda za posao i posao se ne obećava."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Preferred Countries *",
+    "hr": "Željene države *"
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Choose one or more.",
+    "hr": "Odaberite jednu ili više."
   }
 ]

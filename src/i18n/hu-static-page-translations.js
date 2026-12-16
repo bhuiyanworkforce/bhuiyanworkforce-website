@@ -1002,18 +1002,8 @@ export default [
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "Upload Passport Copy (PDF or image, max 5MB)",
-    "hu": "Útlevélmásolat feltöltése (PDF vagy kép, legfeljebb 5 MB)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "Upload Trade/Skills Certificate (optional)",
     "hu": "Szakmai/képesítési bizonyítvány feltöltése (nem kötelező)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "All uploaded files (CV, passport copy, certificate) will be sent as email attachments for our team to review.",
-    "hu": "Az összes feltöltött fájlt (önéletrajz, útlevélmásolat, bizonyítvány) e-mail-mellékletként továbbítjuk csapatunknak az átnézéshez."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -1054,11 +1044,6 @@ export default [
     "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "Privacy Policy",
     "hu": "Adatvédelmi irányelveket"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "and I consent to Bhuiyan Workforce Ltd. processing my personal data, including my passport copy and the other documents I upload, to assess my application and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
-    "hu": "és hozzájárulok, hogy a Bhuiyan Workforce Ltd. kezelje a személyes adataimat – beleértve az útlevélmásolatomat és az általam feltöltött egyéb dokumentumokat –, hogy elbírálja a jelentkezésemet és megszervezze a toborzást. Tudomásul veszem, hogy a profilomat csak azután osztják meg egy munkáltatóval, hogy tájékoztattak és beleegyeztem."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -1114,11 +1099,6 @@ export default [
     "file": "src/pages/PrivacyPage.jsx",
     "en": "How Bhuiyan Workforce Ltd. collects, uses, and protects your personal information.",
     "hu": "Hogyan gyűjti, használja és védi a Bhuiyan Workforce Ltd. az Ön személyes adatait."
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Last updated: November 2026",
-    "hu": "Utolsó frissítés: 2026. november"
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -1229,11 +1209,6 @@ export default [
     "file": "src/pages/PrivacyPage.jsx",
     "en": "— IP address, browser type, and pages visited, collected automatically when you use our website",
     "hu": "– IP-cím, böngészőtípus és meglátogatott oldalak, amelyeket a weboldal használata közben automatikusan rögzítünk"
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Worker candidates apply through an online form on this website. Documents you upload there, such as your CV, passport copy and certificates, are sent to our team by email and pass through our hosting provider's servers (Cloudflare) and our email delivery provider's servers (Resend) on the way. Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent together with your application.",
-    "hu": "A munkavállalói jelöltek a weboldalon található online űrlapon keresztül jelentkeznek. Az ott feltöltött dokumentumokat, például az önéletrajzot, az útlevélmásolatot és a bizonyítványokat e-mailben továbbítjuk csapatunknak, és útközben áthaladnak tárhelyszolgáltatónk (Cloudflare) és e-mail-kézbesítési szolgáltatónk (Resend) szerverein. Az űrlap beküldése előtt meg kell erősítenie, hogy elolvasta ezt az irányelvet, és hozzájárul ehhez az adatkezeléshez; a hozzájárulás időpontját a jelentkezésével együtt megőrizzük."
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -2139,5 +2114,40 @@ export default [
     "file": "src/pages/FounderPage.jsx",
     "en": "See our capabilities",
     "hu": "Tekintse meg szakmai kompetenciáinkat"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Last updated: December 2026",
+    "hu": "Utolsó frissítés: 2026. december"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Worker candidates register through an online form on this website. The details you enter, including any passport number and expiry date, are saved in our candidate database (hosted by Supabase) and a copy is emailed to our team. If you attach a CV or certificate, it is sent by email only. We do not ask for a passport copy. Your data passes through the servers of our hosting provider (Cloudflare) and our email delivery provider (Resend). Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent.",
+    "hu": "A munkára jelentkezők a weboldalon található online űrlapon regisztrálnak. A megadott adatokat, beleértve az útlevélszámot és a lejárati dátumot, ha megadja, jelölti adatbázisunkban tároljuk (a tárhelyet a Supabase biztosítja), és egy másolatot e-mailben elküldünk csapatunknak. Ha önéletrajzot vagy bizonyítványt csatol, azt csak e-mailben továbbítjuk. Útlevélmásolatot nem kérünk. Adatai tárhelyszolgáltatónk (Cloudflare) és e-mail-szolgáltatónk (Resend) szerverein haladnak át. Az űrlap elküldése előtt meg kell erősítenie, hogy elolvasta ezt a tájékoztatót és hozzájárul az adatkezeléshez; a hozzájárulás időpontját rögzítjük."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "and I consent to Bhuiyan Workforce Ltd. storing my personal data, including any passport number I give and the documents I upload, to assess my registration, contact me and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
+    "hu": "és hozzájárulok, hogy a Bhuiyan Workforce Ltd. tárolja személyes adataimat, beleértve az általam megadott útlevélszámot és a feltöltött dokumentumokat, a regisztrációm elbírálása, a velem való kapcsolatfelvétel és a toborzás megszervezése céljából. Tudomásul veszem, hogy profilomat csak azután osztják meg munkáltatóval, hogy erről tájékoztattak és beleegyeztem."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Your CV and certificate are emailed to our team. We do not ask for a copy of your passport here.",
+    "hu": "Önéletrajzát és bizonyítványát e-mailben kapja meg csapatunk. Útlevele másolatát itt nem kérjük."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Registration is free. It is not a job offer, and no job is promised.",
+    "hu": "A regisztráció ingyenes. Nem minősül állásajánlatnak, és nem ígérünk állást."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Preferred Countries *",
+    "hu": "Előnyben részesített országok *"
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Choose one or more.",
+    "hu": "Válasszon egyet vagy többet."
   }
 ];

@@ -134,7 +134,7 @@ export default {
   "nav_faq": "FAQ",
   "nav_blog": "Blog",
   "nav_get_started": "Iniziate ora",
-  "nav_apply": "Candidatura di lavoro",
+  "nav_apply": "Registrati come candidato",
   "home_eyebrow": "Il vostro partner per il reclutamento etico dal Bangladesh",
   "home_title1": "Lavoratori verificati.",
   "home_title2": "Reclutamento etico.",

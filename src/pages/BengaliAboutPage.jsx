@@ -110,7 +110,7 @@ export default function BengaliAboutPage() {
         </p>
         <p style={{ lineHeight: 1.8 }}>ঠিকানা: <bdi dir="ltr">Kawtoli, Brahmanbaria, Bangladesh 3400</bdi></p>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 20 }}>
-          <Link to="/apply" className="btn btn-primary">আবেদন করুন</Link>
+          <Link to="/apply" className="btn btn-primary">প্রার্থী হিসেবে নিবন্ধন করুন</Link>
           <a href={WA_WORKERS} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">WhatsApp-এ কথা বলুন</a>
         </div>
         <p style={{ marginTop: 24, fontSize: '0.9rem', lineHeight: 1.7, color: 'var(--gray-500)' }}>

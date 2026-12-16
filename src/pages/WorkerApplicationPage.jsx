@@ -23,7 +23,8 @@ const BN = {
   'Trade Category *': 'পেশার ধরন *',
   'Specific Role / Trade *': 'নির্দিষ্ট পেশা / কাজ *',
   'Years of Experience *': 'কত বছরের অভিজ্ঞতা *',
-  'Preferred Country *': 'পছন্দের দেশ *',
+  'Preferred Countries *': 'পছন্দের দেশ *',
+  'Choose one or more.': 'এক বা একাধিক দেশ বাছাই করুন।',
   'Available From': 'কবে থেকে যেতে পারবেন',
   'Education Level': 'শিক্ষাগত যোগ্যতা',
   'Languages Spoken': 'যেসব ভাষা জানেন',
@@ -33,7 +34,6 @@ const BN = {
   'Upload CV / Resume (PDF or Word, max 5MB)': 'সিভি আপলোড করুন (PDF বা Word, সর্বোচ্চ ৫ এমবি)',
   'Passport Number': 'পাসপোর্ট নম্বর',
   'Passport Expiry Date': 'পাসপোর্টের মেয়াদ শেষের তারিখ',
-  'Upload Passport Copy (PDF or image, max 5MB)': 'পাসপোর্টের কপি আপলোড করুন (PDF বা ছবি, সর্বোচ্চ ৫ এমবি)',
   'Upload Trade/Skills Certificate (optional)': 'পেশাগত/দক্ষতার সনদ আপলোড করুন (ঐচ্ছিক)',
   'Additional Information / Cover Letter': 'অতিরিক্ত তথ্য / আবেদনপত্র',
   'Select category…': 'পেশার ধরন বাছাই করুন…',
@@ -114,11 +114,12 @@ const EMPTY = {
   phone: '', email: '', address: '',
   passportNumber: '', passportExpiry: '',
   tradeCategory: '', specificRole: '', experienceYears: '',
-  preferredCountry: '', availableDate: '',
+  preferredCountries: [], availableDate: '',
   education: '', languages: '',
   hasMedical: '', hasTradeTest: '', hasBMET: '',
   coverLetter: '',
-  cvFile: null, passportFile: null, certFile: null,
+  cvFile: null, certFile: null,
+  hp: '',
 };
 
 // File rules. The worker checks the same limits (worker/contact-form-guard.js).
@@ -126,9 +127,14 @@ const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MAX_TOTAL_BYTES = 12 * 1024 * 1024;
 const FILE_EXTENSIONS = {
   cvFile: ['pdf', 'doc', 'docx'],
-  passportFile: ['pdf', 'jpg', 'jpeg', 'png'],
   certFile: ['pdf', 'jpg', 'jpeg', 'png'],
 };
+
+const ANY_COUNTRY = 'Open to Any Country';
+
+// Workers often type phone numbers with Bengali numerals.
+const latinDigits = (v) => v.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
+const hasPhone = (v) => latinDigits(v).replace(/\D/g, '').length >= 8;
 
 function toBase64(file) {
   return new Promise((resolve, reject) => {
@@ -192,7 +198,7 @@ export default function WorkerApplicationPage() {
       e.target.value = '';
       return;
     }
-    const others = ['cvFile', 'passportFile', 'certFile']
+    const others = ['cvFile', 'certFile']
       .filter(k => k !== field)
       .reduce((sum, k) => sum + (fields[k] ? fields[k].size : 0), 0);
     if (others + file.size > MAX_TOTAL_BYTES) {
@@ -203,8 +209,22 @@ export default function WorkerApplicationPage() {
     setFields(p => ({ ...p, [field]: file }));
   };
 
+  // "Open to Any Country" replaces individual choices, and the other way round.
+  const toggleCountry = (country) => setFields(p => {
+    const has = p.preferredCountries.includes(country);
+    let next = has ? p.preferredCountries.filter(c => c !== country) : [...p.preferredCountries, country];
+    if (!has) next = country === ANY_COUNTRY ? [ANY_COUNTRY] : next.filter(c => c !== ANY_COUNTRY);
+    return { ...p, preferredCountries: next };
+  });
+
+  const step1Done = Boolean(fields.fullName && fields.dateOfBirth && hasPhone(fields.phone) && fields.address);
+  const step2Done = Boolean(fields.tradeCategory && fields.specificRole && fields.experienceYears && fields.preferredCountries.length);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    // The step buttons allow skipping ahead, so check earlier steps here too.
+    if (!step1Done) { setStep(1); return; }
+    if (!step2Done) { setStep(2); return; }
     if (!consent) { setConsentError(true); return; }
     const consentAt = new Date().toISOString();
     setSubmitting(true);
@@ -212,7 +232,7 @@ export default function WorkerApplicationPage() {
 
     try {
       const messageBody = `
-=== WORKER APPLICATION ===
+=== CANDIDATE REGISTRATION ===
 
 PERSONAL DETAILS
 Name: ${fields.fullName}
@@ -230,7 +250,7 @@ PROFESSIONAL DETAILS
 Trade Category: ${fields.tradeCategory}
 Specific Role: ${fields.specificRole}
 Years of Experience: ${fields.experienceYears}
-Preferred Country: ${fields.preferredCountry}
+Preferred Countries: ${fields.preferredCountries.join(', ')}
 Available From: ${fields.availableDate}
 
 QUALIFICATIONS
@@ -247,7 +267,7 @@ CONSENT
 The applicant accepted the Privacy Policy and consented to processing of their data, including uploaded documents, on ${consentAt}.
       `.trim();
 
-      // Build attachments array — all 3 files
+      // CV and certificate go by email only; they are not stored in the app.
       const attachments = [];
 
       if (fields.cvFile) {
@@ -255,13 +275,6 @@ The applicant accepted the Privacy Policy and consented to processing of their d
           filename: fields.cvFile.name,
           content: await toBase64(fields.cvFile),
           type: fields.cvFile.type || 'application/octet-stream',
-        });
-      }
-      if (fields.passportFile) {
-        attachments.push({
-          filename: fields.passportFile.name,
-          content: await toBase64(fields.passportFile),
-          type: fields.passportFile.type || 'application/octet-stream',
         });
       }
       if (fields.certFile) {
@@ -282,6 +295,28 @@ The applicant accepted the Privacy Policy and consented to processing of their d
         formType: 'worker_application',
         consent: true,
         consentAt,
+        hp: fields.hp,
+        candidate: {
+          fullName: fields.fullName,
+          dateOfBirth: fields.dateOfBirth,
+          nationality: fields.nationality,
+          phone: latinDigits(fields.phone),
+          email: fields.email,
+          address: fields.address,
+          passportNumber: fields.passportNumber,
+          passportExpiry: fields.passportExpiry,
+          tradeCategory: fields.tradeCategory,
+          specificRole: fields.specificRole,
+          experienceYears: fields.experienceYears,
+          preferredCountries: fields.preferredCountries,
+          availableDate: fields.availableDate,
+          education: fields.education,
+          languages: fields.languages,
+          hasMedical: fields.hasMedical,
+          hasTradeTest: fields.hasTradeTest,
+          hasBMET: fields.hasBMET,
+          coverLetter: fields.coverLetter,
+        },
       };
 
       const res = await fetch('https://contact-form.bhuiyanrezaul71.workers.dev', {
@@ -377,6 +412,8 @@ The applicant accepted the Privacy Policy and consented to processing of their d
       <section className="section">
         <div className="container">
           <form onSubmit={handleSubmit}>
+            <input type="text" name="hp" value={fields.hp} onChange={handleChange} tabIndex={-1} autoComplete="off" aria-hidden="true"
+              style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }} />
             <div style={{ maxWidth: 720, margin: '0 auto' }}>
 
               {/* Step 1: Personal */}
@@ -411,7 +448,7 @@ The applicant accepted the Privacy Policy and consented to processing of their d
                   </div>
                   <div style={{ marginTop: 32, display: 'flex', justifyContent: 'flex-end' }}>
                     <button type="button" className="btn btn-primary" onClick={() => setStep(2)}
-                      disabled={!fields.fullName || !fields.dateOfBirth || !fields.phone || !fields.address}>
+                      disabled={!step1Done}>
                       {tk('apply_step2')} →
                     </button>
                   </div>
@@ -445,13 +482,18 @@ The applicant accepted the Privacy Policy and consented to processing of their d
                         <option value="10+ years">{bi(lang, "10+ years")}</option>
                       </select>
                     </div>
-                    <div style={groupStyle}>
-                      <label htmlFor="wa-preferredCountry" style={labelStyle}><Bi block>Preferred Country *</Bi></label>
-                      <select id="wa-preferredCountry" style={inputStyle} name="preferredCountry" value={fields.preferredCountry} onChange={handleChange} required>
-                        <option value="">{bi(lang, "Select country…")}</option>
-                        {COUNTRIES.map(c => <option key={c} value={c}>{bi(lang, c)}</option>)}
-                      </select>
-                    </div>
+                    <fieldset style={{ gridColumn: '1 / -1', border: 'none', padding: 0, margin: 0, minWidth: 0 }}>
+                      <legend style={labelStyle}><Bi block>Preferred Countries *</Bi></legend>
+                      <p style={{ fontSize: '0.82rem', color: 'var(--gray-500)', margin: '0 0 8px' }}><Bi>Choose one or more.</Bi></p>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 8, maxHeight: 260, overflowY: 'auto', border: '1px solid var(--gray-100)', borderRadius: 8, padding: 12 }}>
+                        {COUNTRIES.map(c => (
+                          <label key={c} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: '0.88rem', color: 'var(--navy)', cursor: 'pointer' }}>
+                            <input type="checkbox" checked={fields.preferredCountries.includes(c)} onChange={() => toggleCountry(c)} style={{ marginTop: 3, width: 18, height: 18, flexShrink: 0 }} />
+                            <span>{bi(lang, c)}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
                     <div style={groupStyle}>
                       <label htmlFor="wa-availableDate" style={labelStyle}><Bi block>Available From</Bi></label>
                       <input id="wa-availableDate" style={inputStyle} type="date" name="availableDate" value={fields.availableDate} onChange={handleChange} />
@@ -505,7 +547,7 @@ The applicant accepted the Privacy Policy and consented to processing of their d
                   <div style={{ marginTop: 32, display: 'flex', justifyContent: 'space-between' }}>
                     <button type="button" className="btn btn-outline" onClick={() => setStep(1)}>{tk('common_back')}</button>
                     <button type="button" className="btn btn-primary" onClick={() => setStep(3)}
-                      disabled={!fields.tradeCategory || !fields.specificRole || !fields.experienceYears || !fields.preferredCountry}>
+                      disabled={!step2Done}>
                       {tk('apply_step3')} →
                     </button>
                   </div>
@@ -537,13 +579,6 @@ The applicant accepted the Privacy Policy and consented to processing of their d
                     </div>
 
                     <div style={groupStyle}>
-                      <label htmlFor="wa-passportFile" style={labelStyle}><Bi block>Upload Passport Copy (PDF or image, max 5MB)</Bi></label>
-                      <input id="wa-passportFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif" onChange={handleFile('passportFile')}
-                        style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }} />
-                      {fields.passportFile && <span style={{ color: 'var(--gold)', fontSize: '0.8rem' }}>✓ {fields.passportFile.name}</span>}
-                    </div>
-
-                    <div style={groupStyle}>
                       <label htmlFor="wa-certFile" style={labelStyle}><Bi block>Upload Trade/Skills Certificate (optional)</Bi></label>
                       <input id="wa-certFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif" onChange={handleFile('certFile')}
                         style={{ fontSize: '0.875rem', color: 'var(--gray-500)' }} />
@@ -558,7 +593,7 @@ The applicant accepted the Privacy Policy and consented to processing of their d
 
                     <div style={{ background: 'var(--off-white)', border: '1px solid rgba(201,168,76,0.3)', borderRadius: 'var(--radius)', padding: '12px 16px', fontSize: '0.82rem', color: 'var(--gray-500)', display: 'flex', gap: 10 }}>
                       <span><Tx>📎</Tx></span>
-                      <span><Tx>All uploaded files (CV, passport copy, certificate) will be sent as email attachments for our team to review.</Tx><BnNote lang={lang} style={{ margin: '4px 0 0' }}>আপনার আপলোড করা সব ফাইল (সিভি, পাসপোর্টের কপি, সনদ) আমাদের দল দেখার জন্য ইমেইলে পাঠানো হবে।</BnNote></span>
+                      <span><Tx>Your CV and certificate are emailed to our team. We do not ask for a copy of your passport here.</Tx><BnNote lang={lang} style={{ margin: '4px 0 0' }}>আপনার সিভি ও সনদ আমাদের দলের কাছে ইমেইলে যাবে। এখানে পাসপোর্টের কপি চাওয়া হয় না।</BnNote></span>
                     </div>
 
                     <div style={groupStyle}>
@@ -567,6 +602,11 @@ The applicant accepted the Privacy Policy and consented to processing of their d
                         name="coverLetter" value={fields.coverLetter} onChange={handleChange}
                         placeholder={bi(lang, "Tell us about your experience, previous overseas employment, skills, and why you want to work abroad…")} />
                     </div>
+
+                    <p style={{ margin: 0, fontWeight: 600, fontSize: '0.9rem', color: 'var(--navy)' }}>
+                      <Tx>Registration is free. It is not a job offer, and no job is promised.</Tx>
+                      <BnNote lang={lang} style={{ fontSize: '0.88rem' }}>নিবন্ধন বিনামূল্যে। এটি চাকরির প্রস্তাব নয় এবং কোনো চাকরির প্রতিশ্রুতি দেওয়া হয় না।</BnNote>
+                    </p>
 
                     <div style={{ background: 'var(--off-white)', border: '1px solid var(--gray-100)', borderRadius: 'var(--radius)', padding: 20, fontSize: '0.82rem', color: 'var(--gray-500)', lineHeight: 1.65 }}>
                       <strong style={{ color: 'var(--navy)' }}><Tx>Important:</Tx></strong> <Tx>By submitting this application, you confirm that all information provided is accurate. Bhuiyan Workforce Ltd. will contact shortlisted candidates within 3–5 working days. Submission does not guarantee placement. We handle your data in accordance with our</Tx> <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)' }}><Tx>Privacy Policy</Tx></a>.
@@ -582,8 +622,8 @@ The applicant accepted the Privacy Policy and consented to processing of their d
                           style={{ marginTop: 4, width: 20, height: 20, flexShrink: 0 }}
                         />
                         <span>
-                          <Tx>I have read</Tx> <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)', fontWeight: 600 }}><Tx>the Privacy Policy</Tx></a> <Tx>and I consent to Bhuiyan Workforce Ltd. processing my personal data, including my passport copy and the other documents I upload, to assess my application and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.</Tx> <span className="required">*</span>
-                          <BnNote lang={lang} style={{ fontSize: '0.85rem' }}>আমি গোপনীয়তা নীতি পড়েছি এবং আবেদন যাচাই ও নিয়োগের জন্য আমার পাসপোর্টের কপিসহ ব্যক্তিগত তথ্য ও আপলোড করা কাগজপত্র প্রক্রিয়া করতে Bhuiyan Workforce Ltd.-কে সম্মতি দিচ্ছি। আমাকে জানিয়ে আমার সম্মতি নেওয়ার পরই আমার প্রোফাইল কোনো নিয়োগকর্তাকে দেখানো হবে।</BnNote>
+                          <Tx>I have read</Tx> <a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)', fontWeight: 600 }}><Tx>the Privacy Policy</Tx></a> <Tx>and I consent to Bhuiyan Workforce Ltd. storing my personal data, including any passport number I give and the documents I upload, to assess my registration, contact me and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.</Tx> <span className="required">*</span>
+                          <BnNote lang={lang} style={{ fontSize: '0.85rem' }}>আমি গোপনীয়তা নীতি পড়েছি এবং নিবন্ধন যাচাই, যোগাযোগ ও নিয়োগের জন্য আমার দেওয়া পাসপোর্ট নম্বরসহ ব্যক্তিগত তথ্য ও আপলোড করা কাগজপত্র সংরক্ষণ করতে Bhuiyan Workforce Ltd.-কে সম্মতি দিচ্ছি। আমাকে জানিয়ে আমার সম্মতি নেওয়ার পরই আমার প্রোফাইল কোনো নিয়োগকর্তাকে দেখানো হবে।</BnNote>
                         </span>
                       </label>
                       {consentError && (

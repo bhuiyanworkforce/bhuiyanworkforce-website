@@ -132,7 +132,7 @@ export default {
   "nav_faq": "FAQ",
   "nav_blog": "Blog",
   "nav_get_started": "Începeți",
-  "nav_apply": "Aplicați pentru muncă",
+  "nav_apply": "Înscrieți-vă ca și candidat",
   "home_eyebrow": "Partenerul etic al forței de muncă din Bangladesh",
   "home_title1": "Lucrători verificați.",
   "home_title2": "Recrutare etică.",

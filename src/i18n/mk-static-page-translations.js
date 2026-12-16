@@ -1307,11 +1307,6 @@ export default [
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "Upload Passport Copy (PDF or image, max 5MB)",
-    "mk": "Прикачете копија од пасошот (PDF или слика, најмногу 5MB)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "✓ ",
     "mk": "✓ "
   },
@@ -1329,11 +1324,6 @@ export default [
     "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "📎",
     "mk": "📎"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "All uploaded files (CV, passport copy, certificate) will be sent as email attachments for our team to review.",
-    "mk": "Сите прикачени датотеки (CV, копија од пасошот, уверение) ќе бидат испратени како прилози во е-пошта за нашиот тим да ги разгледа."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -1462,11 +1452,6 @@ export default [
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
-    "en": "Last updated: November 2026",
-    "mk": "Последно ажурирање: ноември 2026"
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
     "en": "1. Who We Are",
     "mk": "1. Кои сме ние"
   },
@@ -1579,11 +1564,6 @@ export default [
     "file": "src/pages/PrivacyPage.jsx",
     "en": " — IP address, browser type, and pages visited, collected automatically when you use our website",
     "mk": " — IP-адреса, тип на прелистувач и посетени страници, кои автоматски се собираат кога ја користите нашата веб-страница"
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Worker candidates apply through an online form on this website. Documents you upload there, such as your CV, passport copy and certificates, are sent to our team by email and pass through our hosting provider's servers (Cloudflare) and our email delivery provider's servers (Resend) on the way. Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent together with your application.",
-    "mk": "Кандидатите за работа се пријавуваат преку онлајн-формулар на оваа веб-страница. Документите што ги прикачувате таму, како Вашата биографија, копија од пасошот и уверенијата, се испраќаат по е-пошта до нашиот тим и на пат минуваат низ серверите на нашиот давател на хостинг (Cloudflare) и на нашиот давател на услуги за испорака на е-пошта (Resend). Пред да можете да го поднесете формуларот, од Вас се бара да потврдите дека сте ја прочитале оваа политика и давате согласност за оваа обработка, а ние ја чуваме евиденцијата за времето кога сте ја дале согласноста заедно со Вашата пријава."
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -2534,5 +2514,40 @@ export default [
     "file": "src/pages/FounderPage.jsx",
     "en": "See our capabilities",
     "mk": "Погледнете ги нашите можности"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Last updated: December 2026",
+    "mk": "Последно ажурирање: декември 2026"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Worker candidates register through an online form on this website. The details you enter, including any passport number and expiry date, are saved in our candidate database (hosted by Supabase) and a copy is emailed to our team. If you attach a CV or certificate, it is sent by email only. We do not ask for a passport copy. Your data passes through the servers of our hosting provider (Cloudflare) and our email delivery provider (Resend). Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent.",
+    "mk": "Кандидатите за работа се регистрираат преку онлајн формулар на оваа веб-страница. Податоците што ги внесувате, вклучително и бројот и рокот на важност на пасошот ако ги наведете, се зачувуваат во нашата база на кандидати (хостирана на Supabase), а копија се испраќа по е-пошта до нашиот тим. Ако приложите CV или сертификат, тие се испраќаат само по е-пошта. Не бараме копија од пасошот. Вашите податоци минуваат преку серверите на нашиот давател на хостинг (Cloudflare) и на нашиот давател на услуги за е-пошта (Resend). Пред да го поднесете формуларот треба да потврдите дека сте ја прочитале оваа политика и дека се согласувате со оваа обработка, а ние водиме евиденција за времето кога сте дале согласност."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "and I consent to Bhuiyan Workforce Ltd. storing my personal data, including any passport number I give and the documents I upload, to assess my registration, contact me and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
+    "mk": "и се согласувам Bhuiyan Workforce Ltd. да ги чува моите лични податоци, вклучително и бројот на пасошот ако го наведам и документите што ги прикачувам, за да ја процени мојата регистрација, да ме контактира и да организира вработување. Разбирам дека мојот профил се споделува со работодавач дури откако ќе бидам информиран и ќе се согласам."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Your CV and certificate are emailed to our team. We do not ask for a copy of your passport here.",
+    "mk": "Вашето CV и сертификатот се испраќаат по е-пошта до нашиот тим. Тука не бараме копија од вашиот пасош."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Registration is free. It is not a job offer, and no job is promised.",
+    "mk": "Регистрацијата е бесплатна. Таа не е понуда за работа и не се ветува работа."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Preferred Countries *",
+    "mk": "Претпочитани земји *"
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Choose one or more.",
+    "mk": "Изберете една или повеќе."
   }
 ];

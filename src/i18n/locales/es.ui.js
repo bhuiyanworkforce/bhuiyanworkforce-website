@@ -132,7 +132,7 @@ export default {
   "nav_faq": "Preguntas frecuentes",
   "nav_blog": "Blog",
   "nav_get_started": "Empiece aquí",
-  "nav_apply": "Solicite empleo",
+  "nav_apply": "Regístrese como candidato",
   "home_eyebrow": "Su socio de mano de obra de Bangladés con un enfoque ético",
   "home_title1": "Trabajadores verificados.",
   "home_title2": "Reclutamiento ético.",

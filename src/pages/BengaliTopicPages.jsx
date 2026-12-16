@@ -97,7 +97,7 @@ function Cta({ topic }) {
         টাকা দেওয়ার আগে সবসময় লিখিত চুক্তি ও খরচের তালিকা চেয়ে নিন এবং ব্যক্তিগত বিকাশ, নগদ বা ব্যাংক অ্যাকাউন্টে টাকা পাঠাবেন না।
       </p>
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 16 }}>
-        <Link to="/apply" className="btn btn-primary">আবেদন করুন</Link>
+        <Link to="/apply" className="btn btn-primary">প্রার্থী হিসেবে নিবন্ধন করুন</Link>
         <a href={WA} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">WhatsApp-এ কথা বলুন</a>
         <Link to="/faq" className="btn btn-secondary">প্রশ্ন ও উত্তর</Link>
         <Link to="/worker-guide" className="btn btn-secondary">শ্রমিক নির্দেশিকা</Link>

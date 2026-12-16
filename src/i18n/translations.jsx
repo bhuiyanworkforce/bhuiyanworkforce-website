@@ -28,7 +28,7 @@ export const T = {
   nav_faq: { en: "FAQ", bn: "সাধারণ জিজ্ঞাসা", it: "FAQ" },
   nav_blog: { en: "Blog", bn: "ব্লগ", it: "Blog" },
   nav_get_started: { en: "Get Started", bn: "যোগাযোগ করুন", it: "Inizia ora" },
-  nav_apply: { en: "Apply for Work", bn: "কাজের আবেদন করুন", it: "Candidati" },
+  nav_apply: { en: "Register as a Candidate", bn: "প্রার্থী হিসেবে নিবন্ধন করুন", it: "Registrati come candidato" },
   home_eyebrow: { en: "Bangladesh's Ethical Manpower Partner", bn: "বাংলাদেশের বিশ্বস্ত জনশক্তি সরবরাহকারী প্রতিষ্ঠান", it: "Il vostro partner affidabile per la manodopera dal Bangladesh" },
   home_title1: { en: "Verified Workers.", bn: "যাচাইকৃত কর্মী।", it: "Lavoratori verificati." },
   home_title2: { en: "Ethical Recruitment.", bn: "নৈতিক নিয়োগ।", it: "Reclutamento etico." },

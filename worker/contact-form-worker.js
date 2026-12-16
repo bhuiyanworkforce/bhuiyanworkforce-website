@@ -30,6 +30,10 @@
 //   - Binding   RATE_LIMITER       a Workers Rate Limiting binding; used instead of the
 //                                  built-in counter, which is per worker instance.
 //
+// Needed for candidate registrations to reach the app (Worker > Settings > Variables)
+//   - Secret   REGISTRATION_SECRET  same value as on the app's API worker
+//   - Variable APP_API_URL          optional, defaults to https://api.bhuiyanworkforce.com
+//
 // To allow another website address (for example a test copy of the site), add it to
 // allowedOrigins below.
 //
@@ -228,13 +232,27 @@ async function validateSubmission(request, env) {
     }
   }
 
-  return { ok: true, data: { name, email, company, service, message, formType, attachments } };
+  return { ok: true, data: { name, email, company, service, message, formType, attachments, candidate: guardCandidate(formType, body.candidate) } };
+}
+
+// Structured registration for the app database. Returns null when unusable: the email still goes.
+// The app API validates every field again, so this only checks shape and size.
+function guardCandidate(formType, candidate) {
+  if (formType !== 'worker_application' || !candidate || typeof candidate !== 'object' || Array.isArray(candidate)) return null;
+  const out = {};
+  for (const [key, value] of Object.entries(candidate).slice(0, 30)) {
+    if (typeof value === 'string') out[key] = value.slice(0, 4000);
+    else if (Array.isArray(value)) out[key] = value.filter((v) => typeof v === 'string').slice(0, 40).map((v) => v.slice(0, 60));
+  }
+  const phoneDigits = (out.phone || '').replace(/\D/g, '');
+  return out.fullName && phoneDigits.length >= 8 ? out : null;
 }
 
 // ---- Worker entry point -------------------------------------------------------------
 
 const MAIL_FROM = 'Bhuiyan Workforce <info@bhuiyanworkforce.com>';
 const MAIL_TO = ['bhuiyanworkforce@gmail.com', 'info@bhuiyanworkforce.com'];
+const DEFAULT_APP_API_URL = 'https://api.bhuiyanworkforce.com';
 const NO_REPLY_ADDRESS = 'no-reply@bhuiyanworkforce.com'; // the site uses this when an applicant gave no email
 
 function corsHeaders(origin) {
@@ -248,6 +266,35 @@ function jsonResponse(body, status, origin) {
     status,
     headers: { 'Content-Type': 'application/json', ...corsHeaders(origin) },
   });
+}
+
+// Returns { saved, note }. Never throws: a database problem must not stop the email.
+async function saveToApp(candidate, env) {
+  const notSaved = (why) => ({ saved: false, note: `*** NOT SAVED IN THE APP (${why}). Add this person by hand. ***` });
+  if (!candidate) return notSaved('form details were incomplete or from an old page version');
+  if (!env.REGISTRATION_SECRET) return notSaved('REGISTRATION_SECRET is not set on the form worker');
+  try {
+    const res = await fetch(`${env.APP_API_URL || DEFAULT_APP_API_URL}/api/v1/registrations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${env.REGISTRATION_SECRET}` },
+      body: JSON.stringify({ ...candidate, consent: true }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const data = await res.json().catch(() => null);
+    if (!res.ok || data?.success !== true) {
+      console.error('App API did not save the registration', res.status);
+      return notSaved(`the app answered ${res.status}`);
+    }
+    return {
+      saved: true,
+      note: data.duplicate
+        ? 'Saved in the app. REVIEW: this phone number was already on another record.'
+        : 'Saved in the app.',
+    };
+  } catch (err) {
+    console.error('App API unreachable', err && err.message);
+    return notSaved('the app could not be reached');
+  }
 }
 
 export default {
@@ -274,12 +321,19 @@ export default {
       if (!check.ok) return jsonResponse({ success: false, error: check.error }, check.status, origin);
       if (check.drop) return jsonResponse({ success: true }, 200, origin); // spam: pretend it worked
 
+      const { name, email, company, service, message, formType, attachments, candidate } = check.data;
+
+      // Save first, so the email can say whether it worked.
+      const app = formType === 'worker_application' ? await saveToApp(candidate, env) : null;
+      // A saved registration is a success even if the backup email fails.
+      const emailFailed = (status, error) => (app?.saved
+        ? jsonResponse({ success: true }, 200, origin)
+        : jsonResponse({ success: false, error }, status, origin));
+
       if (!env.RESEND_API_KEY) {
         console.error('RESEND_API_KEY is not set');
-        return jsonResponse({ success: false, error: 'Service unavailable' }, 500, origin);
+        return emailFailed(500, 'Service unavailable');
       }
-
-      const { name, email, company, service, message, formType, attachments } = check.data;
 
       const text = `
 New enquiry from Bhuiyan Workforce website
@@ -288,31 +342,37 @@ Name: ${name}
 Email: ${email}
 Company: ${company || 'Not provided'}
 Service: ${service || 'Not specified'}
-
+${app ? `\n${app.note}\n` : ''}
 Message:
 ${message}
       `.trim();
 
       const subject = formType === 'worker_application'
-        ? `Worker Application: ${name}${service ? ` (${service})` : ''}`
+        ? `${app?.saved ? '' : '[NOT SAVED] '}Candidate Registration: ${name}${service ? ` (${service})` : ''}`
         : `New Enquiry from ${name}`;
 
       const payload = { from: MAIL_FROM, to: MAIL_TO, subject, text };
       if (email.toLowerCase() !== NO_REPLY_ADDRESS) payload.reply_to = email;
       if (attachments.length > 0) payload.attachments = attachments;
 
-      const res = await fetch('https://api.resend.com/emails', {
+      let res;
+      try {
+        res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${env.RESEND_API_KEY}`,
         },
         body: JSON.stringify(payload),
-      });
+        });
+      } catch (err) {
+        console.error('Resend unreachable', err && err.message);
+        return emailFailed(500, 'Something went wrong');
+      }
 
       if (!res.ok) {
         console.error('Resend rejected the email', res.status, await res.text());
-        return jsonResponse({ success: false, error: 'Could not send your message' }, 502, origin);
+        return emailFailed(502, 'Could not send your message');
       }
 
       return jsonResponse({ success: true }, 200, origin);

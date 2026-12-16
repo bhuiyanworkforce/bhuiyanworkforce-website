@@ -947,11 +947,6 @@ export default [
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "Upload Passport Copy (PDF or image, max 5MB)",
-    "ro": "Încărcați o copie a pașaportului (PDF sau imagine, max 5MB)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "Upload Trade/Skills Certificate (optional)",
     "ro": "Încărcați certificatul de comerț/de competențe (opțional)"
   },
@@ -959,11 +954,6 @@ export default [
     "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "📎",
     "ro": "📎"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "All uploaded files (CV, passport copy, certificate) will be sent as email attachments for our team to review.",
-    "ro": "Toate fișierele încărcate (CV, copie a pașaportului, certificat) vor fi trimise ca atașamente la e-mail pentru ca echipa noastră să le examineze."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -997,11 +987,6 @@ export default [
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "and I consent to Bhuiyan Workforce Ltd. processing my personal data, including my passport copy and the other documents I upload, to assess my application and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
-    "ro": "și sunt de acord ca Bhuiyan Workforce Ltd. să-mi prelucreze datele personale, inclusiv copia pașaportului și celelalte documente pe care le încarc, pentru a-mi evalua cererea și a aranja recrutarea. Înțeleg că profilul meu este partajat unui angajator numai după ce am fost informat și am fost de acord."
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "Please tick the box above to submit your application.",
     "ro": "Vă rugăm să bifați caseta de mai sus pentru a vă trimite cererea."
   },
@@ -1024,11 +1009,6 @@ export default [
     "file": "src/pages/PrivacyPage.jsx",
     "en": "How Bhuiyan Workforce Ltd. collects, uses, and protects your personal information.",
     "ro": "Cum Bhuiyan Workforce Ltd. colectează, utilizează și vă protejează informațiile personale."
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Last updated: November 2026",
-    "ro": "Ultima actualizare: noiembrie 2026"
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -1129,11 +1109,6 @@ export default [
     "file": "src/pages/PrivacyPage.jsx",
     "en": "— IP address, browser type, and pages visited, collected automatically when you use our website",
     "ro": "— Adresa IP, tipul de browser și paginile vizitate, colectate automat atunci când utilizați site-ul nostru web"
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Worker candidates apply through an online form on this website. Documents you upload there, such as your CV, passport copy and certificates, are sent to our team by email and pass through our hosting provider's servers (Cloudflare) and our email delivery provider's servers (Resend) on the way. Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent together with your application.",
-    "ro": "Candidații lucrători aplică printr-un formular online de pe acest site web. Documentele pe care le încărcați acolo, cum ar fi CV-ul, copia pașaportului și certificatele, sunt trimise echipei noastre prin e-mail și trec prin serverele furnizorului nostru de găzduire (Cloudflare) și ale furnizorului nostru de livrare a e-mailurilor (Resend) pe drum. Înainte de a putea trimite formularul, vi se cere să confirmați că ați citit această politică și sunteți de acord cu această prelucrare, iar noi păstrăm o evidență a timpului în care ați dat acel consimțământ împreună cu cererea dumneavoastră."
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -2004,5 +1979,40 @@ export default [
     "file": "src/pages/FounderPage.jsx",
     "en": "See our capabilities",
     "ro": "Descoperiți capabilitățile noastre"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Last updated: December 2026",
+    "ro": "Ultima actualizare: decembrie 2026"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Worker candidates register through an online form on this website. The details you enter, including any passport number and expiry date, are saved in our candidate database (hosted by Supabase) and a copy is emailed to our team. If you attach a CV or certificate, it is sent by email only. We do not ask for a passport copy. Your data passes through the servers of our hosting provider (Cloudflare) and our email delivery provider (Resend). Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent.",
+    "ro": "Candidații se înregistrează printr-un formular online pe acest site. Datele introduse, inclusiv numărul și data de expirare a pașaportului, dacă le furnizați, sunt salvate în baza noastră de date cu candidați (găzduită de Supabase), iar o copie este trimisă prin e-mail echipei noastre. Dacă atașați un CV sau un certificat, acestea sunt trimise doar prin e-mail. Nu solicităm copia pașaportului. Datele dumneavoastră trec prin serverele furnizorului nostru de găzduire (Cloudflare) și ale furnizorului de e-mail (Resend). Înainte de a trimite formularul trebuie să confirmați că ați citit această politică și că sunteți de acord cu prelucrarea, iar noi păstrăm evidența momentului în care ați consimțit."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "and I consent to Bhuiyan Workforce Ltd. storing my personal data, including any passport number I give and the documents I upload, to assess my registration, contact me and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
+    "ro": "și sunt de acord ca Bhuiyan Workforce Ltd. să stocheze datele mele personale, inclusiv numărul pașaportului, dacă îl ofer, și documentele pe care le încarc, pentru a evalua înregistrarea mea, a mă contacta și a organiza recrutarea. Înțeleg că profilul meu este transmis unui angajator numai după ce am fost informat și am fost de acord."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Your CV and certificate are emailed to our team. We do not ask for a copy of your passport here.",
+    "ro": "CV-ul și certificatul dumneavoastră sunt trimise prin e-mail echipei noastre. Aici nu solicităm copia pașaportului."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Registration is free. It is not a job offer, and no job is promised.",
+    "ro": "Înregistrarea este gratuită. Nu este o ofertă de muncă și nu se promite niciun loc de muncă."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Preferred Countries *",
+    "ro": "Țări preferate *"
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Choose one or more.",
+    "ro": "Alegeți una sau mai multe."
   }
 ];

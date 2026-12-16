@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const src = fs.readFileSync(fileURLToPath(new URL('./contact-form-worker.js', import.meta.url)), 'utf8');
 function load(fetchImpl = async () => { throw new Error('no network in tests'); }) {
-  const ctx = { atob, FormData, fetch: fetchImpl, Date, console: { error() {}, log() {} }, Response, Request };
+  const ctx = { atob, FormData, AbortSignal, fetch: fetchImpl, Date, console: { error() {}, log() {} }, Response, Request };
   vm.createContext(ctx);
   vm.runInContext(src.replace('export default {', 'const worker = {') + '\nthis.validateSubmission = validateSubmission; this.worker = worker;', ctx);
   return ctx;
@@ -197,7 +197,7 @@ await test('handler: valid submission is emailed once with the right content', a
 await test('handler: worker application gets its own subject; no-reply fallback is not used as reply-to', async () => {
   const { worker, calls } = handlerWith(ok200);
   await worker.fetch(req({ ...good, email: 'no-reply@bhuiyanworkforce.com', service: 'Drivers & Transport', formType: 'worker_application', consent: true }), ENV);
-  assert.equal(calls[0].body.subject, 'Worker Application: Rahim Uddin (Drivers & Transport)');
+  assert.equal(calls[0].body.subject, '[NOT SAVED] Candidate Registration: Rahim Uddin (Drivers & Transport)');
   assert.equal('reply_to' in calls[0].body, false);
 });
 await test('handler: Resend failure gives a failure status and leaks nothing', async () => {
@@ -271,6 +271,56 @@ await test('the four website forms: payloads shaped like the real ones are accep
     formType: 'worker_application', consent: true, consentAt: '2026-11-14T10:00:00.000Z' }), 200);
   assert.equal(calls.length, 4);
   assert.equal(calls[3].body.attachments.length, 3);
+});
+
+// --- saving registrations into the app ------------------------------------------------
+const reg = { ...good, formType: 'worker_application', consent: true,
+  candidate: { fullName: 'Rahim Uddin', phone: '01712345678', preferredCountries: ['Poland', 'Serbia'] } };
+const APP_ENV = { ...ENV, REGISTRATION_SECRET: 's3cret' };
+function appHandler({ app, mail = () => new Response('{}', { status: 200 }) }) {
+  const calls = [];
+  const { worker } = load(async (url, init) => {
+    calls.push({ url, headers: init.headers, body: JSON.parse(init.body) });
+    return url.includes('/api/v1/registrations') ? app() : mail();
+  });
+  return { worker, calls };
+}
+const saved = (duplicate = false) => () => new Response(JSON.stringify({ success: true, duplicate }), { status: 201 });
+
+await test('registration: saved to the app first, then emailed', async () => {
+  const { worker, calls } = appHandler({ app: saved() });
+  assert.equal((await worker.fetch(req(reg), APP_ENV)).status, 200);
+  assert.equal(calls[0].url, 'https://api.bhuiyanworkforce.com/api/v1/registrations');
+  assert.equal(calls[0].headers.Authorization, 'Bearer s3cret');
+  assert.equal(calls[0].body.preferredCountries.join(), 'Poland,Serbia');
+  assert.match(calls[1].body.text, /Saved in the app\./);
+  assert.ok(!calls[1].body.subject.includes('NOT SAVED'));
+});
+await test('registration: duplicate phone is mentioned in the email, not to the visitor', async () => {
+  const { worker, calls } = appHandler({ app: saved(true) });
+  const res = await worker.fetch(req(reg), APP_ENV);
+  assert.equal(await res.text(), '{"success":true}');
+  assert.match(calls[1].body.text, /REVIEW/);
+});
+await test('registration: failed save still sends the email and says so', async () => {
+  for (const app of [() => new Response('{"error":"x"}', { status: 500 }), () => { throw new Error('down'); }]) {
+    const { worker, calls } = appHandler({ app });
+    assert.equal((await worker.fetch(req(reg), APP_ENV)).status, 200);
+    assert.match(calls[1].body.text, /NOT SAVED IN THE APP/);
+    assert.match(calls[1].body.subject, /^\[NOT SAVED\]/);
+  }
+});
+await test('registration: saved but email fails is success; both failing is an error', async () => {
+  const mail = () => new Response('{}', { status: 422 });
+  assert.equal((await appHandler({ app: saved(), mail }).worker.fetch(req(reg), APP_ENV)).status, 200);
+  const down = () => new Response('{}', { status: 500 });
+  assert.equal((await appHandler({ app: down, mail }).worker.fetch(req(reg), APP_ENV)).status, 502);
+});
+await test('registration: contact form and spam never reach the app', async () => {
+  const { worker, calls } = appHandler({ app: saved() });
+  await worker.fetch(req({ ...good, candidate: reg.candidate }), APP_ENV);
+  await worker.fetch(req({ ...reg, hp: 'bot' }), APP_ENV);
+  assert.equal(calls.filter((c) => c.url.includes('registrations')).length, 0);
 });
 
 console.log(`\n${passed} passed${process.exitCode ? ', with failures' : ''}`);

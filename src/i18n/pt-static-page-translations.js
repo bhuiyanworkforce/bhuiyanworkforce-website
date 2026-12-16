@@ -1002,18 +1002,8 @@ export default [
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "Upload Passport Copy (PDF or image, max 5MB)",
-    "pt": "Carregar cópia do passaporte (PDF ou imagem, máx. 5 MB)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "Upload Trade/Skills Certificate (optional)",
     "pt": "Carregar certificado profissional / de competências (opcional)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "All uploaded files (CV, passport copy, certificate) will be sent as email attachments for our team to review.",
-    "pt": "Todos os ficheiros carregados (CV, cópia do passaporte, certificado) serão enviados como anexos de correio eletrónico para análise da nossa equipa."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -1054,11 +1044,6 @@ export default [
     "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "Privacy Policy",
     "pt": "Política de Privacidade"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "and I consent to Bhuiyan Workforce Ltd. processing my personal data, including my passport copy and the other documents I upload, to assess my application and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
-    "pt": "e consinto que a Bhuiyan Workforce Ltd. trate os meus dados pessoais, incluindo a cópia do meu passaporte e os restantes documentos que carrego, para avaliar a minha candidatura e organizar o recrutamento. Compreendo que o meu perfil só é partilhado com um empregador depois de ter sido informado e de ter dado o meu acordo."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -1114,11 +1099,6 @@ export default [
     "file": "src/pages/PrivacyPage.jsx",
     "en": "How Bhuiyan Workforce Ltd. collects, uses, and protects your personal information.",
     "pt": "Como a Bhuiyan Workforce Ltd. recolhe, utiliza e protege as suas informações pessoais."
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Last updated: November 2026",
-    "pt": "Última atualização: novembro de 2026"
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -1229,11 +1209,6 @@ export default [
     "file": "src/pages/PrivacyPage.jsx",
     "en": "— IP address, browser type, and pages visited, collected automatically when you use our website",
     "pt": "— endereço IP, tipo de navegador e páginas visitadas, recolhidos automaticamente quando utiliza o nosso sítio Web"
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Worker candidates apply through an online form on this website. Documents you upload there, such as your CV, passport copy and certificates, are sent to our team by email and pass through our hosting provider's servers (Cloudflare) and our email delivery provider's servers (Resend) on the way. Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent together with your application.",
-    "pt": "Os candidatos a trabalhador candidatam-se através de um formulário em linha neste sítio Web. Os documentos que aí carregar, como o CV, a cópia do passaporte e os certificados, são enviados por correio eletrónico à nossa equipa e passam, no percurso, pelos servidores do nosso fornecedor de alojamento (Cloudflare) e do nosso fornecedor de entrega de correio eletrónico (Resend). Antes de poder enviar o formulário, é-lhe pedido que confirme que leu esta política e que consente neste tratamento, e guardamos o registo do momento em que deu esse consentimento juntamente com a sua candidatura."
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -2139,5 +2114,40 @@ export default [
     "file": "src/pages/FounderPage.jsx",
     "en": "See our capabilities",
     "pt": "Conheça as nossas capacidades"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Last updated: December 2026",
+    "pt": "Última atualização: dezembro de 2026"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Worker candidates register through an online form on this website. The details you enter, including any passport number and expiry date, are saved in our candidate database (hosted by Supabase) and a copy is emailed to our team. If you attach a CV or certificate, it is sent by email only. We do not ask for a passport copy. Your data passes through the servers of our hosting provider (Cloudflare) and our email delivery provider (Resend). Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent.",
+    "pt": "Os candidatos registam-se através de um formulário online neste site. Os dados introduzidos, incluindo o número e a validade do passaporte, se os indicar, são guardados na nossa base de dados de candidatos (alojada na Supabase) e uma cópia é enviada por e-mail à nossa equipa. Se anexar um CV ou certificado, estes são enviados apenas por e-mail. Não pedimos cópia do passaporte. Os seus dados passam pelos servidores do nosso fornecedor de alojamento (Cloudflare) e do nosso fornecedor de e-mail (Resend). Antes de enviar o formulário tem de confirmar que leu esta política e que consente este tratamento, e guardamos o registo do momento em que deu o consentimento."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "and I consent to Bhuiyan Workforce Ltd. storing my personal data, including any passport number I give and the documents I upload, to assess my registration, contact me and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
+    "pt": "e consinto que a Bhuiyan Workforce Ltd. conserve os meus dados pessoais, incluindo o número do passaporte, se o indicar, e os documentos que carregar, para avaliar o meu registo, contactar-me e organizar o recrutamento. Compreendo que o meu perfil só é partilhado com um empregador depois de eu ser informado e concordar."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Your CV and certificate are emailed to our team. We do not ask for a copy of your passport here.",
+    "pt": "O seu CV e certificado são enviados por e-mail à nossa equipa. Aqui não pedimos cópia do seu passaporte."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Registration is free. It is not a job offer, and no job is promised.",
+    "pt": "O registo é gratuito. Não é uma oferta de emprego e nenhum emprego é prometido."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Preferred Countries *",
+    "pt": "Países preferidos *"
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Choose one or more.",
+    "pt": "Escolha um ou vários."
   }
 ];

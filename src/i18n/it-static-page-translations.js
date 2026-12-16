@@ -1502,11 +1502,6 @@ export default [
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "Upload Passport Copy (PDF or image, max 5MB)",
-    "it": "Caricate una copia del passaporto (PDF o immagine, max 5 MB)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "✓ ",
     "it": "✓ "
   },
@@ -1539,11 +1534,6 @@ export default [
     "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "Your files together are over 12 MB. Please choose smaller files or compress the images.",
     "it": "I vostri file superano complessivamente 12 MB. Scegliete file più piccoli o comprimete le immagini."
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "All uploaded files (CV, passport copy, certificate) will be sent as email attachments for our team to review.",
-    "it": "Tutti i file caricati (CV, copia del passaporto, certificato) saranno inviati come allegati e-mail al nostro team per la revisione."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -1634,11 +1624,6 @@ export default [
     "file": "src/pages/PrivacyPage.jsx",
     "en": "How Bhuiyan Workforce Ltd. collects, uses, and protects your personal information.",
     "it": "Come Bhuiyan Workforce Ltd. raccoglie, utilizza e protegge i vostri dati personali."
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Last updated: November 2026",
-    "it": "Ultimo aggiornamento: novembre 2026"
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -1754,11 +1739,6 @@ export default [
     "file": "src/pages/PrivacyPage.jsx",
     "en": " — IP address, browser type, and pages visited, collected automatically when you use our website",
     "it": " — indirizzo IP, tipo di browser e pagine visitate, raccolti automaticamente durante l’uso del nostro sito web"
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Worker candidates apply through an online form on this website. Documents you upload there, such as your CV, passport copy and certificates, are sent to our team by email and pass through our hosting provider's servers (Cloudflare) and our email delivery provider's servers (Resend) on the way. Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent together with your application.",
-    "it": "I candidati lavoratori presentano la propria candidatura tramite un modulo online su questo sito web. I documenti caricati, come il CV, la copia del passaporto e i certificati, vengono inviati via e-mail al nostro team e transitano sui server del nostro fornitore di hosting (Cloudflare) e del nostro fornitore del servizio di invio e-mail (Resend). Prima di inviare il modulo, vi viene chiesto di confermare di aver letto questa informativa e di acconsentire a tale trattamento; conserviamo, insieme alla candidatura, la registrazione dell’ora in cui avete prestato il consenso."
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -2874,5 +2854,40 @@ export default [
     "file": "src/pages/FounderPage.jsx",
     "en": "See our capabilities",
     "it": "Scoprite le nostre competenze"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Last updated: December 2026",
+    "it": "Ultimo aggiornamento: dicembre 2026"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Worker candidates register through an online form on this website. The details you enter, including any passport number and expiry date, are saved in our candidate database (hosted by Supabase) and a copy is emailed to our team. If you attach a CV or certificate, it is sent by email only. We do not ask for a passport copy. Your data passes through the servers of our hosting provider (Cloudflare) and our email delivery provider (Resend). Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent.",
+    "it": "I candidati si registrano tramite un modulo online su questo sito. I dati inseriti, compresi il numero e la scadenza del passaporto se forniti, vengono salvati nel nostro database dei candidati (ospitato da Supabase) e una copia viene inviata via email al nostro team. Se allega un CV o un certificato, questi vengono inviati solo via email. Non chiediamo copia del passaporto. I suoi dati transitano sui server del nostro fornitore di hosting (Cloudflare) e del nostro fornitore di posta (Resend). Prima di inviare il modulo deve confermare di aver letto questa informativa e di acconsentire al trattamento; conserviamo la registrazione del momento in cui ha dato il consenso."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "and I consent to Bhuiyan Workforce Ltd. storing my personal data, including any passport number I give and the documents I upload, to assess my registration, contact me and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
+    "it": "e acconsento che Bhuiyan Workforce Ltd. conservi i miei dati personali, compresi il numero di passaporto se lo indico e i documenti che carico, per valutare la mia registrazione, contattarmi e organizzare l'assunzione. Sono consapevole che il mio profilo viene condiviso con un datore di lavoro solo dopo che sono stato informato e ho dato il mio accordo."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Your CV and certificate are emailed to our team. We do not ask for a copy of your passport here.",
+    "it": "Il suo CV e il certificato vengono inviati via email al nostro team. Qui non chiediamo copia del passaporto."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Registration is free. It is not a job offer, and no job is promised.",
+    "it": "La registrazione è gratuita. Non è un'offerta di lavoro e non viene promesso alcun impiego."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Preferred Countries *",
+    "it": "Paesi preferiti *"
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Choose one or more.",
+    "it": "Ne scelga uno o più."
   }
 ];

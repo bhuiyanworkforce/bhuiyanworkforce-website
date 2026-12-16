@@ -48,7 +48,7 @@ export default function BengaliHomePage() {
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 24 }}>
               <Link to="/worker-guide" className="btn btn-primary">শ্রমিক নির্দেশিকা পড়ুন</Link>
-              <Link to="/apply" className="btn btn-secondary">আবেদন করুন</Link>
+              <Link to="/apply" className="btn btn-secondary">প্রার্থী হিসেবে নিবন্ধন করুন</Link>
               <a href={WA_WORKERS} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">WhatsApp-এ কথা বলুন</a>
             </div>
           </div>
@@ -145,7 +145,7 @@ export default function BengaliHomePage() {
           টাকা পাঠানোর আগে সবসময় লিখিত চুক্তি ও খরচের তালিকা দেখে নিন। কোনো ব্যক্তির ব্যক্তিগত বিকাশ, নগদ বা ব্যাংক অ্যাকাউন্টে টাকা পাঠাবেন না।
         </p>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 20 }}>
-          <Link to="/apply" className="btn btn-primary">আবেদন করুন</Link>
+          <Link to="/apply" className="btn btn-primary">প্রার্থী হিসেবে নিবন্ধন করুন</Link>
           <a href={WA_WORKERS} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">WhatsApp-এ কথা বলুন</a>
         </div>
       </Section>

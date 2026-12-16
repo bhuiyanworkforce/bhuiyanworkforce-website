@@ -987,18 +987,8 @@ export default [
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "Upload Passport Copy (PDF or image, max 5MB)",
-    "bs": "Otpremite kopiju pasoša (PDF ili slika, najviše 5 MB)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
     "en": "Upload Trade/Skills Certificate (optional)",
     "bs": "Otpremite uvjerenje o zanimanju/vještinama (nije obavezno)"
-  },
-  {
-    "file": "src/pages/WorkerApplicationPage.jsx",
-    "en": "All uploaded files (CV, passport copy, certificate) will be sent as email attachments for our team to review.",
-    "bs": "Sve otpremljene datoteke (CV, kopija pasoša i uvjerenje) bit će poslane kao prilozi e-pošte našem timu na pregled."
   },
   {
     "file": "src/pages/WorkerApplicationPage.jsx",
@@ -1304,11 +1294,6 @@ export default [
     "file": "src/pages/PrivacyPage.jsx",
     "en": "How Bhuiyan Workforce Ltd. collects, uses, and protects your personal information.",
     "bs": "Kako Bhuiyan Workforce Ltd. prikuplja, koristi i štiti Vaše lične podatke."
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Last updated: November 2026",
-    "bs": "Posljednje ažuriranje: novembar 2026"
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
@@ -2182,16 +2167,6 @@ export default [
   },
   {
     "file": "src/pages/PrivacyPage.jsx",
-    "en": "Last updated: November 2026",
-    "bs": "Posljednje ažuriranje: novembar 2026"
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
-    "en": "Worker candidates apply through an online form on this website. Documents you upload there, such as your CV, passport copy and certificates, are sent to our team by email and pass through our hosting provider's servers (Cloudflare) and our email delivery provider's servers (Resend) on the way. Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent together with your application.",
-    "bs": "Kandidati za rad prijavljuju se putem online obrasca na ovoj web-stranici. Dokumenti koje tamo učitate, kao što su Vaš CV, kopija pasoša i certifikati, šalju se našem timu e-poštom i na tom putu prolaze kroz servere našeg pružaoca usluga hostinga (Cloudflare) i našeg pružaoca usluge isporuke e-pošte (Resend). Prije nego što pošaljete obrazac, od Vas se traži da potvrdite da ste pročitali ovu politiku i da pristajete na ovu obradu, a mi zajedno s Vašom prijavom čuvamo evidenciju o vremenu kada ste dali tu saglasnost."
-  },
-  {
-    "file": "src/pages/PrivacyPage.jsx",
     "en": "This Privacy Policy is governed by the laws of Bangladesh, including applicable Bangladeshi cyber-security and data protection laws and regulations. Any disputes arising from this policy shall be subject to the jurisdiction of the courts of Bangladesh.",
     "bs": "Na ovu Politiku privatnosti primjenjuju se zakoni Bangladeša, uključujući primjenjive bangladeške zakone i propise o kibernetičkoj sigurnosti i zaštiti podataka. Svi sporovi koji proizađu iz ove politike podliježu nadležnosti sudova Bangladeša."
   },
@@ -2349,5 +2324,40 @@ export default [
     "file": "src/pages/FounderPage.jsx",
     "en": "See our capabilities",
     "bs": "Pogledajte naše mogućnosti"
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Last updated: December 2026",
+    "bs": "Posljednje ažuriranje: decembar 2026."
+  },
+  {
+    "file": "src/pages/PrivacyPage.jsx",
+    "en": "Worker candidates register through an online form on this website. The details you enter, including any passport number and expiry date, are saved in our candidate database (hosted by Supabase) and a copy is emailed to our team. If you attach a CV or certificate, it is sent by email only. We do not ask for a passport copy. Your data passes through the servers of our hosting provider (Cloudflare) and our email delivery provider (Resend). Before you can submit the form you are asked to confirm that you have read this policy and consent to this processing, and we keep a record of the time you gave that consent.",
+    "bs": "Kandidati za posao registruju se putem online obrasca na ovoj web stranici. Podaci koje unesete, uključujući broj i rok važenja pasoša ako ih navedete, čuvaju se u našoj bazi kandidata (hostovanoj na Supabaseu), a kopija se šalje e-poštom našem timu. Ako priložite CV ili certifikat, oni se šalju samo e-poštom. Ne tražimo kopiju pasoša. Vaši podaci prolaze kroz servere našeg pružaoca hostinga (Cloudflare) i našeg pružaoca usluge e-pošte (Resend). Prije slanja obrasca morate potvrditi da ste pročitali ovu politiku i da pristajete na ovu obradu, a mi čuvamo zapis o vremenu kada ste dali pristanak."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "and I consent to Bhuiyan Workforce Ltd. storing my personal data, including any passport number I give and the documents I upload, to assess my registration, contact me and arrange recruitment. I understand that my profile is shared with an employer only after I have been informed and have agreed.",
+    "bs": "i pristajem da Bhuiyan Workforce Ltd. čuva moje lične podatke, uključujući broj pasoša ako ga navedem i dokumente koje učitam, radi procjene moje registracije, kontaktiranja sa mnom i organizovanja zapošljavanja. Razumijem da se moj profil dijeli s poslodavcem tek nakon što budem obaviješten i nakon što se složim."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Your CV and certificate are emailed to our team. We do not ask for a copy of your passport here.",
+    "bs": "Vaš CV i certifikat šalju se e-poštom našem timu. Ovdje ne tražimo kopiju vašeg pasoša."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Registration is free. It is not a job offer, and no job is promised.",
+    "bs": "Registracija je besplatna. Ona nije ponuda za posao i posao se ne obećava."
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Preferred Countries *",
+    "bs": "Željene države *"
+  },
+  {
+    "file": "src/pages/WorkerApplicationPage.jsx",
+    "en": "Choose one or more.",
+    "bs": "Odaberite jednu ili više."
   }
 ];
