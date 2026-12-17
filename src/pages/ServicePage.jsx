@@ -26,6 +26,12 @@ export default function ServicePage() {
             <div style={{ fontSize: '3rem', marginBottom: 16 }} aria-hidden="true">{service.icon}</div>
             <h1>{service.name}</h1>
             <p>{service.shortDesc}</p>
+            {service.waText && (
+              <a href={`https://wa.me/8801864567912?text=${encodeURIComponent(service.waText)}`}
+                target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ marginTop: 20 }}>
+                {service.waLabel}
+              </a>
+            )}
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from '../i18n/router';
 import Tx from '../i18n/Tx';
+import { track } from '../lib/analytics.js';
 import { useLang } from '../i18n/LanguageContext';
 import { tx } from '../i18n/extra.js';
 import { StaticPageLocalizer } from '../i18n/staticPageText.js';
@@ -41,9 +42,9 @@ export default function EmployerGuidePage() {
           message: `Employer Guide download requested.\nCountry of interest: ${fields.country || 'Not specified'}`,
         }),
       });
-      if (res.ok) setSubmitted(true);
-      else setError(true);
-    } catch { setError(true); }
+      if (res.ok) { track('employer_guide_sent', { country: fields.country }); setSubmitted(true); }
+      else { track('form_failed', { form: 'employer_guide' }); setError(true); }
+    } catch { track('form_failed', { form: 'employer_guide' }); setError(true); }
     finally { setSubmitting(false); }
   };
 

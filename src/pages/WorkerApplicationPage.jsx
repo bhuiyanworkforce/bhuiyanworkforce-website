@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from '../i18n/router';
+import { track } from '../lib/analytics.js';
 import { useLang } from '../i18n/LanguageContext';
 import { t } from '../i18n/translations';
 import Tx from '../i18n/Tx';
@@ -326,9 +327,9 @@ The applicant accepted the Privacy Policy and consented to processing of their d
       });
 
       const data = await res.json();
-      if (res.ok && data.success !== false) setSubmitted(true);
-      else setError(true);
-    } catch { setError(true); }
+      if (res.ok && data.success !== false) { track('worker_application_sent'); setSubmitted(true); }
+      else { track('form_failed', { form: 'worker_application' }); setError(true); }
+    } catch { track('form_failed', { form: 'worker_application' }); setError(true); }
     finally { setSubmitting(false); }
   };
 

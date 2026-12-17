@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useParams, Navigate } from '../i18n/router';
 import { getCountryGuide, COUNTRY_GUIDES, useGuidesReady } from '../data/countryGuides';
 import { getCountry } from '../data/countries';
+import { track } from '../lib/analytics.js';
 import { useLang } from '../i18n/LanguageContext';
 import { t } from '../i18n/translations';
 import { countryName } from '../content/index.js';
@@ -101,9 +102,9 @@ export default function CountryGuidePage() {
           formType: 'country_guide',
         }),
       });
-      if (res.ok) setSubmitted(true);
-      else setError(true);
-    } catch { setError(true); }
+      if (res.ok) { track('country_guide_sent', { country: guide.country }); setSubmitted(true); }
+      else { track('form_failed', { form: 'country_guide' }); setError(true); }
+    } catch { track('form_failed', { form: 'country_guide' }); setError(true); }
     finally { setSubmitting(false); }
   };
 
