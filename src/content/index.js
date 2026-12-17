@@ -55,6 +55,8 @@ export function localizeService(base, lang) {
     if (tr[key] !== undefined) out[key] = tr[key];
     else recordFallback('service', lang, `${base.slug}.${key}`);
   }
+  // Optional WhatsApp button, only on pages that define it.
+  if (tr.waText) Object.assign(out, { waText: tr.waText, waLabel: tr.waLabel });
   return out;
 }
 
