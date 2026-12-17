@@ -91,8 +91,8 @@ export default function ContactForm() {
 
       const data = await res.json();
       if (res.ok && (data.success !== false)) { track('contact_form_sent', { service: serviceLabel.startsWith('Other') ? 'Other' : serviceLabel }); setSubmitted(true); setFields(EMPTY); }
-      else setServerError(true);
-    } catch {
+      else { track('form_failed', { form: 'contact' }); setServerError(true); }
+    } catch { track('form_failed', { form: 'contact' });
       setServerError(true);
     } finally {
       setSubmitting(false);

@@ -90,8 +90,8 @@ export default function EmployerRequestForm() {
       });
       const data = await res.json();
       if (res.ok && data.success !== false) { track('employer_form_sent', { country: fields.country, trade: fields.trade, headcount: Number(fields.headcount) }); setSubmitted(true); setFields(EMPTY); }
-      else setServerError(true);
-    } catch {
+      else { track('form_failed', { form: 'employer_request' }); setServerError(true); }
+    } catch { track('form_failed', { form: 'employer_request' });
       setServerError(true);
     } finally {
       setSubmitting(false);
