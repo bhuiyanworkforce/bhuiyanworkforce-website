@@ -57,6 +57,12 @@ function installStub() {
 export function initAnalytics() {
   if (!shouldRun()) return;
 
+  // Count every WhatsApp link tap, wherever the link sits. No personal data is sent.
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+    if (link) track('whatsapp_click', { number: link.href.split('wa.me/')[1].split('?')[0], page: window.location.pathname });
+  }, true);
+
   const load = () => {
     try {
       const ph = installStub();
