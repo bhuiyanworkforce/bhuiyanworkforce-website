@@ -63,6 +63,12 @@ export function initAnalytics() {
     if (link) track('whatsapp_click', { number: link.href.split('wa.me/')[1].split('?')[0], page: window.location.pathname });
   }, true);
 
+  // Phone and email taps. Only the page and type are sent, never the address or number.
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (link) track(link.protocol === 'tel:' ? 'phone_click' : 'email_click', { page: window.location.pathname });
+  }, true);
+
   const load = () => {
     try {
       const ph = installStub();
