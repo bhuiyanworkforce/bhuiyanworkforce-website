@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { SERVICES } from '../data/services';
+import { track } from '../lib/analytics.js';
 import { useLang } from '../i18n/LanguageContext';
 import { t } from '../i18n/translations';
 import { tx } from '../i18n/extra.js';
@@ -89,7 +90,7 @@ export default function ContactForm() {
       });
 
       const data = await res.json();
-      if (res.ok && (data.success !== false)) { setSubmitted(true); setFields(EMPTY); }
+      if (res.ok && (data.success !== false)) { track('contact_form_sent', { service: serviceLabel.startsWith('Other') ? 'Other' : serviceLabel }); setSubmitted(true); setFields(EMPTY); }
       else setServerError(true);
     } catch {
       setServerError(true);

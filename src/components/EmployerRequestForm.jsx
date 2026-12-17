@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { SERVICES } from '../data/services';
 import { COUNTRIES } from '../data/countries';
+import { track } from '../lib/analytics.js';
 import { useLang } from '../i18n/LanguageContext';
 import { t } from '../i18n/translations';
 import { countryName, localizeService } from '../content';
@@ -88,7 +89,7 @@ export default function EmployerRequestForm() {
         }),
       });
       const data = await res.json();
-      if (res.ok && data.success !== false) { setSubmitted(true); setFields(EMPTY); }
+      if (res.ok && data.success !== false) { track('employer_form_sent', { country: fields.country, trade: fields.trade, headcount: Number(fields.headcount) }); setSubmitted(true); setFields(EMPTY); }
       else setServerError(true);
     } catch {
       setServerError(true);
