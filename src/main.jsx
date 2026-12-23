@@ -7,6 +7,7 @@ import { parsePath } from './i18n/slugs.js';
 import { ensureGuides } from './data/countryGuides.jsx';
 import { pageKeyFor, preloadPage, warmCommonPages } from './pageLoaders.jsx';
 import { initAnalytics } from './lib/analytics.js';
+import { captureAttribution } from './attribution.js';
 
 const container = document.getElementById('root');
 
@@ -60,5 +61,6 @@ async function start() {
   warmCommonPages();
 }
 
+captureAttribution();
 start();
 initAnalytics();
