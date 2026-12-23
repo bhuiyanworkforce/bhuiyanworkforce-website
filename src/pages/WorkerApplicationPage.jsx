@@ -54,7 +54,7 @@ const BN = {
   'Tell us about your experience, previous overseas employment, skills, and why you want to work abroad…': 'আপনার অভিজ্ঞতা, আগে বিদেশে কাজ করে থাকলে তার বিবরণ, দক্ষতা এবং কেন বিদেশে কাজ করতে চান তা লিখুন…',
   'optional': 'ঐচ্ছিক',
   'How did you hear about us?': 'আমাদের সম্পর্কে কীভাবে জানলেন?',
-  'Facebook': 'ফেসবুক', 'Friend or relative': 'বন্ধু বা আত্মীয়', 'Google': 'গুগল',
+  'Facebook': 'ফেসবুক', 'Friend or relative': 'বন্ধু বা আত্মীয়', 'AI (ChatGPT, Gemini etc.)': 'এআই (ChatGPT, Gemini ইত্যাদি)', 'Google': 'গুগল',
   // trade categories
   'Construction & Engineering': 'নির্মাণ ও ইঞ্জিনিয়ারিং', 'Oil & Gas': 'তেল ও গ্যাস', 'Drivers & Transport': 'ড্রাইভার ও পরিবহন',
   'Chefs & Hospitality': 'শেফ ও হসপিটালিটি', 'Security Guards': 'নিরাপত্তা প্রহরী', 'Cleaning & Housekeeping': 'ক্লিনিং ও হাউসকিপিং',
@@ -624,6 +624,7 @@ The applicant accepted the Privacy Policy and consented to processing of their d
                         <option value="Facebook">{bi(lang, "Facebook")}</option>
                         <option value="Friend or relative">{bi(lang, "Friend or relative")}</option>
                         <option value="Google">{bi(lang, "Google")}</option>
+                        <option value="AI assistant">{bi(lang, "AI (ChatGPT, Gemini etc.)")}</option>
                         <option value="Other">{bi(lang, "Other")}</option>
                       </select>
                     </div>
