@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from '../i18n/router';
 import { track } from '../lib/analytics.js';
+import { getAttribution } from '../attribution.js';
 import { useLang } from '../i18n/LanguageContext';
 import { t } from '../i18n/translations';
 import Tx from '../i18n/Tx';
@@ -52,6 +53,8 @@ const BN = {
   'e.g. Bengali, English (basic), Arabic (basic)': 'যেমন: বাংলা, ইংরেজি (প্রাথমিক), আরবি (প্রাথমিক)',
   'Tell us about your experience, previous overseas employment, skills, and why you want to work abroad…': 'আপনার অভিজ্ঞতা, আগে বিদেশে কাজ করে থাকলে তার বিবরণ, দক্ষতা এবং কেন বিদেশে কাজ করতে চান তা লিখুন…',
   'optional': 'ঐচ্ছিক',
+  'How did you hear about us?': 'আমাদের সম্পর্কে কীভাবে জানলেন?',
+  'Facebook': 'ফেসবুক', 'Friend or relative': 'বন্ধু বা আত্মীয়', 'Google': 'গুগল',
   // trade categories
   'Construction & Engineering': 'নির্মাণ ও ইঞ্জিনিয়ারিং', 'Oil & Gas': 'তেল ও গ্যাস', 'Drivers & Transport': 'ড্রাইভার ও পরিবহন',
   'Chefs & Hospitality': 'শেফ ও হসপিটালিটি', 'Security Guards': 'নিরাপত্তা প্রহরী', 'Cleaning & Housekeeping': 'ক্লিনিং ও হাউসকিপিং',
@@ -119,6 +122,7 @@ const EMPTY = {
   education: '', languages: '',
   hasMedical: '', hasTradeTest: '', hasBMET: '',
   coverLetter: '',
+  heardFrom: '',
   cvFile: null, certFile: null,
   hp: '',
 };
@@ -232,6 +236,9 @@ export default function WorkerApplicationPage() {
     setError(false);
 
     try {
+      const attribution = getAttribution();
+      const source = [attribution.utm_source, attribution.utm_medium, attribution.utm_campaign]
+        .filter(Boolean).join(' / ');
       const messageBody = `
 === CANDIDATE REGISTRATION ===
 
@@ -263,6 +270,10 @@ BMET Smart Card: ${fields.hasBMET}
 
 COVER LETTER / ADDITIONAL INFO
 ${fields.coverLetter || 'Not provided'}
+
+SOURCE
+Tagged link: ${source || 'None'}
+Heard about us from: ${fields.heardFrom || 'Not answered'}
 
 CONSENT
 The applicant accepted the Privacy Policy and consented to processing of their data, including uploaded documents, on ${consentAt}.
@@ -317,6 +328,8 @@ The applicant accepted the Privacy Policy and consented to processing of their d
           hasTradeTest: fields.hasTradeTest,
           hasBMET: fields.hasBMET,
           coverLetter: fields.coverLetter,
+          heardFrom: fields.heardFrom,
+          ...attribution,
         },
       };
 
@@ -602,6 +615,17 @@ The applicant accepted the Privacy Policy and consented to processing of their d
                       <textarea id="wa-coverLetter" style={{ ...inputStyle, resize: 'vertical' }} rows={5}
                         name="coverLetter" value={fields.coverLetter} onChange={handleChange}
                         placeholder={bi(lang, "Tell us about your experience, previous overseas employment, skills, and why you want to work abroad…")} />
+                    </div>
+
+                    <div style={groupStyle}>
+                      <label htmlFor="wa-heardFrom" style={labelStyle}><Bi block>How did you hear about us?</Bi></label>
+                      <select id="wa-heardFrom" style={inputStyle} name="heardFrom" value={fields.heardFrom} onChange={handleChange}>
+                        <option value="">{bi(lang, "Select…")}</option>
+                        <option value="Facebook">{bi(lang, "Facebook")}</option>
+                        <option value="Friend or relative">{bi(lang, "Friend or relative")}</option>
+                        <option value="Google">{bi(lang, "Google")}</option>
+                        <option value="Other">{bi(lang, "Other")}</option>
+                      </select>
                     </div>
 
                     <p style={{ margin: 0, fontWeight: 600, fontSize: '0.9rem', color: 'var(--navy)' }}>
