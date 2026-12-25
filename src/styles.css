@@ -52,7 +52,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
 .section    { padding: 96px 0; position: relative; }
 .section-sm { padding: 64px 0; }
 
-.section-title    { font-family: var(--font-display); font-size: clamp(2rem,4vw,2.75rem); font-weight: 700; color: var(--navy); line-height: 1.2; position: relative; display: inline-block; }
+.section-title    { font-family: var(--font-display); font-size: clamp(2rem,4vw,2.75rem); font-weight: 700; color: var(--navy); line-height: 1.2; position: relative; display: block; }
 .section-subtitle { font-size: 1.05rem; color: var(--gray-500); margin-top: 12px; max-width: 560px; }
 .section-header   { margin-bottom: 56px; }
 
@@ -60,7 +60,7 @@ button { font-family: var(--font-body); cursor: pointer; border: none; backgroun
   display: inline-block; font-size: 0.75rem; font-weight: 600;
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold);
   background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25);
-  padding: 5px 14px; border-radius: 100px; margin-bottom: 16px;
+  padding: 5px 14px; border-radius: 100px; margin-bottom: 12px;
 }
 
 /* ---- BUTTONS ---- */
@@ -590,3 +590,41 @@ h1, h2 { text-wrap: balance; }
 @media print, (prefers-reduced-motion: reduce) {
   [data-rv] { opacity: 1 !important; transform: none !important; animation: none !important; }
 }
+
+/* ── 44px minimum touch targets ─────────────────────────────── */
+.header-nav a, .header-nav button,
+.footer-links a, .footer-links button,
+.footer-bottom-links a,
+.contact-item-content a { display: inline-flex; align-items: center; min-height: 44px; }
+.contact-item-content a { display: flex; }
+.btn { min-height: 44px; }
+.hamburger { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+.mobile-menu a, .mobile-menu button, .mobile-close { min-height: 44px; min-width: 44px; }
+.header-lang-mobile button, .header-actions button, .mobile-menu button[aria-haspopup] { min-height: 44px; }
+.social-link { width: 44px; height: 44px; }
+.form-group input, .form-group select, .bw-founding-btn, .header-logo { min-height: 44px; }
+.header-logo { justify-content: center; }
+.hero-left-item > a[download] { min-height: 44px; }
+.footer-links { gap: 0; }
+
+/* ── Sticky contact actions ─────────────────────────────────── */
+.contact-float { position: fixed; bottom: 24px; inset-inline-end: 20px; z-index: 998; display: flex; flex-direction: column; gap: 12px; }
+.contact-float a { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; gap: 8px; transition: transform 0.2s ease; }
+.contact-float a:hover { transform: scale(1.1); }
+.contact-float span { display: none; }
+.contact-float-call { background: var(--navy); color: var(--gold); box-shadow: 0 4px 20px rgba(8,30,63,0.4); }
+.contact-float-wa { background: #25D366; color: #fff; box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+
+@media (max-width: 768px) {
+  .contact-float { left: 0; right: 0; bottom: 0; flex-direction: row; gap: 8px; padding: 8px 12px; padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--white); box-shadow: 0 -2px 12px rgba(8,30,63,0.18); }
+  .contact-float a { flex: 1; width: auto; height: 48px; border-radius: 8px; box-shadow: none; font-weight: 600; font-size: 0.95rem; }
+  .contact-float a:hover { transform: none; }
+  .contact-float svg { width: 20px; height: 20px; }
+  .contact-float span { display: inline; }
+  .contact-float-wa { color: #08192e; }
+  .contact-float-wa svg { fill: #08192e; }
+  /* The bar is 64px tall: keep the end of every page and focused fields clear of it. */
+  .footer { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-bottom: 80px; }
+}
+@media print { .contact-float { display: none !important; } }
