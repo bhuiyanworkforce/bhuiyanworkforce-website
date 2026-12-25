@@ -559,7 +559,7 @@ export default function HomePage() {
         <div className="container">
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64, alignItems: 'center' }}>
             <div>
-              <div className="label-tag" style={{ marginBottom: 16 }}>{t('founding_tag', lang)}</div>
+              <div className="label-tag" style={{ marginBottom: 12 }}>{t('founding_tag', lang)}</div>
               <h2 className="section-title" style={{ marginBottom: 20 }}>{t('founding_title', lang)}</h2>
               <p style={{ color: 'var(--gray-500)', lineHeight: 1.8, fontSize: '1rem', marginBottom: 32 }}>
                 {t('founding_desc', lang)}

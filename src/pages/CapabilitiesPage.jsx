@@ -61,7 +61,7 @@ export default function CapabilitiesPage() {
       <div className="print-cover-header print-only">
         <div className="print-cover-logo"><Tx>BHUIYAN WORKFORCE LTD.</Tx></div>
         <div className="print-cover-tagline"><Tx>Capabilities & Company Overview</Tx></div>
-        <div className="print-cover-meta">bhuiyanworkforce.com · info@bhuiyanworkforce.com · +880 1864 567912</div>
+        <div className="print-cover-meta">bhuiyanworkforce.com · <a href="mailto:info@bhuiyanworkforce.com">info@bhuiyanworkforce.com</a> · +880 1864 567912</div>
       </div>
 
       {/* Printable Content */}

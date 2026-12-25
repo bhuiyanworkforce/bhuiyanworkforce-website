@@ -37,6 +37,7 @@ export default function BlogPage() {
               <input
                 type="text"
                 placeholder={tx(lang, "Search articles… e.g. Saudi visa, construction, BMET")}
+                aria-label={tx(lang, "Search articles… e.g. Saudi visa, construction, BMET")}
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 style={{ width: '100%', padding: '12px 18px', borderRadius: 8, border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.1)', color: 'var(--white)', fontSize: '0.95rem', outline: 'none' }}
