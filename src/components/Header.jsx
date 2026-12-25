@@ -45,6 +45,7 @@ export default function Header() {
               {isBn ? (
                 <>
                   <Link to="/worker-guide">{t('nav_worker_guide', lang)}</Link>
+                  <Link to="/apply">{t('nav_apply', lang)}</Link>
                   <Link to="/faq">{t('nav_faq', lang)}</Link>
                   <button onClick={() => scrollTo('countries')}>{t('nav_countries', lang)}</button>
                   <Link to="/about">{t('nav_about', lang)}</Link>
@@ -64,7 +65,6 @@ export default function Header() {
 
             <div className="header-actions" style={{ alignItems: 'center', gap: 10 }}>
               <LanguageSwitcher />
-              <Link to="/apply" className="btn btn-secondary header-apply">{t('nav_apply', lang)}</Link>
               <button className="btn btn-primary" onClick={() => scrollTo('contact')}>
                 {t('sv.request', lang)}
               </button>
