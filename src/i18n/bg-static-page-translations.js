@@ -502,8 +502,8 @@ export default [
   },
   {
     "file": "src/pages/CapabilitiesPage.jsx",
-    "en": "Serbia · Portugal · Greece · Slovakia · Latvia · Cyprus · Estonia · Lithuania · Poland · Czech Republic · Bulgaria · Bosnia and Herzegovina · Hungary · Croatia · Romania",
-    "bg": "Сърбия · Португалия · Гърция · Словакия · Латвия · Кипър · Естония · Литва · Полша · Чехия · България · Босна и Херцеговина · Унгария · Хърватия · Румъния"
+    "en": "Serbia · Portugal · Greece · Slovakia · Latvia · Cyprus · Estonia · Lithuania · Poland · Czech Republic · Bulgaria · Croatia · Romania",
+    "bg": "Сърбия · Португалия · Гърция · Словакия · Латвия · Кипър · Естония · Литва · Полша · Чехия · България · Хърватия · Румъния"
   },
   {
     "file": "src/pages/CapabilitiesPage.jsx",
@@ -2237,13 +2237,13 @@ export default [
   },
   {
     "file": "src/pages/CapabilitiesPage.jsx",
-    "en": "Europe (19)",
-    "bg": "Европа (19)"
+    "en": "Europe (17)",
+    "bg": "Европа (17)"
   },
   {
     "file": "src/pages/CapabilitiesPage.jsx",
-    "en": "Italy · Serbia · Portugal · Greece · Slovakia · Slovenia · Latvia · Cyprus · Estonia · Lithuania · Poland · Czech Republic · Bulgaria · Bosnia and Herzegovina · Hungary · Croatia · Romania · Montenegro · North Macedonia",
-    "bg": "Италия · Сърбия · Португалия · Гърция · Словакия · Словения · Латвия · Кипър · Естония · Литва · Полша · Чехия · България · Босна и Херцеговина · Унгария · Хърватия · Румъния · Черна гора · Северна Македония"
+    "en": "Italy · Serbia · Portugal · Greece · Slovakia · Slovenia · Latvia · Cyprus · Estonia · Lithuania · Poland · Czech Republic · Bulgaria · Croatia · Romania · Montenegro · North Macedonia",
+    "bg": "Италия · Сърбия · Португалия · Гърция · Словакия · Словения · Латвия · Кипър · Естония · Литва · Полша · Чехия · България · Хърватия · Румъния · Черна гора · Северна Македония"
   },
   {
     "file": "src/pages/CapabilitiesPage.jsx",

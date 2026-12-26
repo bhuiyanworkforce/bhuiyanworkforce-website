@@ -122,13 +122,13 @@ export default [
   },
   {
     "file": "src/pages/CapabilitiesPage.jsx",
-    "en": "Europe (19)",
-    "ms": "Eropah (19)"
+    "en": "Europe (17)",
+    "ms": "Eropah (17)"
   },
   {
     "file": "src/pages/CapabilitiesPage.jsx",
-    "en": "Italy · Serbia · Portugal · Greece · Slovakia · Slovenia · Latvia · Cyprus · Estonia · Lithuania · Poland · Czech Republic · Bulgaria · Bosnia and Herzegovina · Hungary · Croatia · Romania · Montenegro · North Macedonia",
-    "ms": "Itali · Serbia · Portugal · Yunani · Slovakia · Slovenia · Latvia · Cyprus · Estonia · Lithuania · Poland · Republik Czech · Bulgaria · Bosnia dan Herzegovina · Hungary · Croatia · Romania · Montenegro · Macedonia Utara"
+    "en": "Italy · Serbia · Portugal · Greece · Slovakia · Slovenia · Latvia · Cyprus · Estonia · Lithuania · Poland · Czech Republic · Bulgaria · Croatia · Romania · Montenegro · North Macedonia",
+    "ms": "Itali · Serbia · Portugal · Yunani · Slovakia · Slovenia · Latvia · Cyprus · Estonia · Lithuania · Poland · Republik Czech · Bulgaria · Croatia · Romania · Montenegro · Macedonia Utara"
   },
   {
     "file": "src/pages/CapabilitiesPage.jsx",

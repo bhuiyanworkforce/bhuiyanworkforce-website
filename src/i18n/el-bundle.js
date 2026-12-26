@@ -62,7 +62,7 @@ const SUPPLEMENT = {
   "BHUIYAN WORKFORCE LTD.": "BHUIYAN WORKFORCE LTD.",
   "Middle East (7)": "Μέση Ανατολή (7)",
   "Asia Pacific (3)": "Ασία-Ειρηνικός (3)",
-  "Europe (19)": "Ευρώπη (19)",
+  "Europe (17)": "Ευρώπη (17)",
   "Caucasus (2)": "Καύκασος (2)",
   "Armenia · Georgia": "Αρμενία · Γεωργία",
   "Indian Ocean (2)": "Ινδικός Ωκεανός (2)",

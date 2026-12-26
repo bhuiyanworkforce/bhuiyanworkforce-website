@@ -43,7 +43,7 @@ export const PAGE_SLUGS = {
   en: {
     about: 'about', faq: 'faq', blog: 'blog', countries: 'countries',
     capabilities: 'capabilities', 'employer-guide': 'employer-guide',
-    privacy: 'privacy', terms: 'terms', apply: 'apply', 'worker-guide': 'worker-guide', founder: 'founder',
+    privacy: 'privacy', terms: 'terms', apply: 'apply', 'worker-guide': 'worker-guide', founder: 'founder', employers: 'employers',
   },
   ar: {},
   bg: {},

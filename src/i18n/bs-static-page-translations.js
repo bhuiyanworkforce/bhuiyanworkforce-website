@@ -697,8 +697,8 @@ export default [
   },
   {
     "file": "src/pages/CapabilitiesPage.jsx",
-    "en": "Serbia · Portugal · Greece · Slovakia · Latvia · Cyprus · Estonia · Lithuania · Poland · Czech Republic · Bulgaria · Bosnia and Herzegovina · Hungary · Croatia · Romania",
-    "bs": "Srbija · Portugal · Grčka · Slovačka · Latvija · Kipar · Estonija · Litvanija · Poljska · Češka · Bugarska · Bosna i Hercegovina · Mađarska · Hrvatska · Rumunija"
+    "en": "Serbia · Portugal · Greece · Slovakia · Latvia · Cyprus · Estonia · Lithuania · Poland · Czech Republic · Bulgaria · Croatia · Romania",
+    "bs": "Srbija · Portugal · Grčka · Slovačka · Latvija · Kipar · Estonija · Litvanija · Poljska · Češka · Bugarska · Hrvatska · Rumunija"
   },
   {
     "file": "src/pages/CapabilitiesPage.jsx",

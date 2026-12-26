@@ -122,13 +122,13 @@ export default [
   },
   {
     "file": "src/pages/CapabilitiesPage.jsx",
-    "en": "Europe (19)",
-    "pt": "Europa (19)"
+    "en": "Europe (17)",
+    "pt": "Europa (17)"
   },
   {
     "file": "src/pages/CapabilitiesPage.jsx",
-    "en": "Italy · Serbia · Portugal · Greece · Slovakia · Slovenia · Latvia · Cyprus · Estonia · Lithuania · Poland · Czech Republic · Bulgaria · Bosnia and Herzegovina · Hungary · Croatia · Romania · Montenegro · North Macedonia",
-    "pt": "Itália · Sérvia · Portugal · Grécia · Eslováquia · Eslovénia · Letónia · Chipre · Estónia · Lituânia · Polónia · República Checa · Bulgária · Bósnia e Herzegovina · Hungria · Croácia · Roménia · Montenegro · Macedónia do Norte"
+    "en": "Italy · Serbia · Portugal · Greece · Slovakia · Slovenia · Latvia · Cyprus · Estonia · Lithuania · Poland · Czech Republic · Bulgaria · Croatia · Romania · Montenegro · North Macedonia",
+    "pt": "Itália · Sérvia · Portugal · Grécia · Eslováquia · Eslovénia · Letónia · Chipre · Estónia · Lituânia · Polónia · República Checa · Bulgária · Croácia · Roménia · Montenegro · Macedónia do Norte"
   },
   {
     "file": "src/pages/CapabilitiesPage.jsx",

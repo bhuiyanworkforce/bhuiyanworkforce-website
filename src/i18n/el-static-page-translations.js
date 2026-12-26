@@ -422,8 +422,8 @@ export default [
   },
   {
     "file": "src/pages/CapabilitiesPage.jsx",
-    "en": "Italy · Serbia · Portugal · Greece · Slovakia · Slovenia · Latvia · Cyprus · Estonia · Lithuania · Poland · Czech Republic · Bulgaria · Bosnia and Herzegovina · Hungary · Croatia · Romania · Montenegro · North Macedonia",
-    "el": "Ιταλία · Σερβία · Πορτογαλία · Ελλάδα · Σλοβακία · Σλοβενία · Λετονία · Κύπρος · Εσθονία · Λιθουανία · Πολωνία · Τσεχία · Βουλγαρία · Βοσνία-Ερζεγοβίνη · Ουγγαρία · Κροατία · Ρουμανία · Μαυροβούνιο · Βόρεια Μακεδονία"
+    "en": "Italy · Serbia · Portugal · Greece · Slovakia · Slovenia · Latvia · Cyprus · Estonia · Lithuania · Poland · Czech Republic · Bulgaria · Croatia · Romania · Montenegro · North Macedonia",
+    "el": "Ιταλία · Σερβία · Πορτογαλία · Ελλάδα · Σλοβακία · Σλοβενία · Λετονία · Κύπρος · Εσθονία · Λιθουανία · Πολωνία · Τσεχία · Βουλγαρία · Βοσνία-Ερζεγοβίνη · Κροατία · Ρουμανία · Μαυροβούνιο · Βόρεια Μακεδονία"
   },
   {
     "file": "src/pages/CapabilitiesPage.jsx",
