@@ -53,7 +53,7 @@ export default function EmployersPage() {
           <h3>How long does it take?</h3>
           <p>It depends on your permits, the embassy and BMET clearance. We give an estimate once we have seen your requirement.</p>
 
-          <p><a href="https://wa.me/8801864567912" target="_blank" rel="noopener noreferrer">WhatsApp +880 1864 567912</a> · <a href="mailto:info@bhuiyanworkforce.com">info@bhuiyanworkforce.com</a></p>
+          <p><a href="https://wa.me/8801864567912" target="_blank" rel="noopener noreferrer">WhatsApp +880 1864 567912</a> · <a href="mailto:partnerships@bhuiyanworkforce.com">partnerships@bhuiyanworkforce.com</a></p>
         </div>
       </section>
     </>
