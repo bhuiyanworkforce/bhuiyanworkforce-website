@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from '../i18n/router';
 import { COUNTRIES, COUNTRY_REGIONS } from '../data/countries';
+import { isPaused, statusText } from '../data/routeStatus.js';
 import { useLang } from '../i18n/LanguageContext';
 import { t } from '../i18n/translations';
 import { localizeCountry } from '../content';
@@ -88,6 +89,7 @@ export default function CountriesPage() {
                     <div>
                       <div style={{ fontSize: '0.7rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--gold)', marginBottom: 4 }}>{country.region}</div>
                       <h3 style={{ margin: 0, fontSize: '1.15rem', color: 'var(--navy)', fontFamily: 'var(--font-display)' }}>{country.name}</h3>
+                      {isPaused(country.slug) && <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#8a4b08' }}>{statusText(urlLang).badge}</div>}
                     </div>
                   </div>
 

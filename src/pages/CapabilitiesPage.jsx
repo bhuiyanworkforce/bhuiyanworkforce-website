@@ -1,3 +1,4 @@
+import { stripPaused } from '../data/routeStatus.js';
 import React from 'react';
 import { Link } from '../i18n/router';
 import { SERVICES } from '../data/services';
@@ -26,7 +27,7 @@ const WHY_US = [
 const DESTINATIONS = [
   { region: 'Middle East (7)', countries: 'Saudi Arabia · United Arab Emirates · Qatar · Kuwait · Oman · Bahrain · Jordan' },
   { region: 'Asia Pacific (3)', countries: 'Malaysia · Singapore · Maldives' },
-  { region: 'Europe (19)', countries: 'Italy · Serbia · Portugal · Greece · Slovakia · Slovenia · Latvia · Cyprus · Estonia · Lithuania · Poland · Czech Republic · Bulgaria · Bosnia and Herzegovina · Hungary · Croatia · Romania · Montenegro · North Macedonia' },
+  { region: 'Europe (17)', countries: 'Italy · Serbia · Portugal · Greece · Slovakia · Slovenia · Latvia · Cyprus · Estonia · Lithuania · Poland · Czech Republic · Bulgaria · Bosnia and Herzegovina · Hungary · Croatia · Romania · Montenegro · North Macedonia' },
   { region: 'Caucasus (2)', countries: 'Armenia · Georgia' },
   { region: 'Indian Ocean (2)', countries: 'Seychelles · Mauritius' },
 ];
@@ -129,7 +130,7 @@ export default function CapabilitiesPage() {
               {DESTINATIONS.map(d => (
                 <div key={d.region} className="destination-row">
                   <div className="destination-region"><Tx>{d.region}</Tx></div>
-                  <div className="destination-countries"><Tx>{d.countries}</Tx></div>
+                  <div className="destination-countries"><Tx>{stripPaused(d.countries)}</Tx></div>
                 </div>
               ))}
             </div>

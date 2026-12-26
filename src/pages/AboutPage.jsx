@@ -94,29 +94,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Regional Partners */}
-      <section className="section bg-off-white">
-        <div className="container">
-          <div className="section-header text-center" style={{ textAlign: 'center' }}>
-            <div className="label-tag">{c.partnersTag}</div>
-            <h2 className="section-title">{c.partnersTitle}</h2>
-            <p className="section-subtitle" style={{ maxWidth: 680, margin: '12px auto 0' }}>
-              {c.partnersSub}
-            </p>
-          </div>
-          <div className="values-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', marginTop: 40 }}>
-            {c.partners.map(p => (
-              <div className="value-card" key={p.country}>
-                <div className="value-icon" aria-hidden="true" style={{ fontSize: '2rem' }}>{p.flag}</div>
-                <p style={{ fontWeight: 700, fontSize: '0.78rem', color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>{p.region}</p>
-                <h3 style={{ marginBottom: 10 }}>{p.country}</h3>
-                <p>{p.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA */}
       <section className="cta-band">
         <div className="container">

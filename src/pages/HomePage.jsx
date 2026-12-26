@@ -5,6 +5,7 @@ import HeroGlobe from '../components/HeroGlobe';
 const WorldMap = lazy(() => import('../components/WorldMap'));
 import { SERVICES } from '../data/services';
 import { COUNTRIES } from '../data/countries';
+import { isPaused, statusText } from '../data/routeStatus.js';
 import { useLang } from '../i18n/LanguageContext';
 import { countryName, localizeService } from '../content';
 import { t } from '../i18n/translations';
@@ -411,6 +412,7 @@ export default function HomePage() {
                   <div className="country-chip" style={{ cursor: 'pointer' }}>
                     <span className="flag" aria-hidden="true">{c.flag}</span>
                     {countryName(urlLang, c.slug, c.name)}
+                    {isPaused(c.slug) && <span style={{ opacity: 0.7 }}> ({statusText(urlLang).badge})</span>}
                   </div>
                 </Link>
               ))}
@@ -534,7 +536,6 @@ export default function HomePage() {
                   { row: tr('h.r1'), us: tr('h.r1_us'), them: tr('h.r1_them') },
                   { row: tr('h.r2'), us: tr('h.r2_us'), them: tr('h.r2_them') },
                   { row: tr('h.r3'), us: tr('h.r3_us'), them: tr('h.r3_them') },
-                  { row: tr('h.r4'), us: tr('h.r4_us'), them: tr('h.r4_them') },
                   { row: tr('h.r5'), us: tr('h.r5_us'), them: tr('h.r5_them') },
                 ].map((r, i) => (
                   <tr key={r.row} style={{ background: i % 2 === 0 ? 'var(--white)' : 'transparent' }}>

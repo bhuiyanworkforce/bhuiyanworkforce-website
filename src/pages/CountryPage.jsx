@@ -5,6 +5,9 @@ import { useLang } from '../i18n/LanguageContext';
 import { t } from '../i18n/translations';
 import { localizeCountry } from '../content';
 import { getCountryGuide, useGuidesReady } from '../data/countryGuides';
+import { isPaused, routeWarning, statusText } from '../data/routeStatus.js';
+import { LOCALE_DATA } from '../i18n/locales/index.js';
+import RouteNotice from '../components/RouteNotice';
 
 export default function CountryPage() {
   const { slug } = useParams();
@@ -15,6 +18,37 @@ export default function CountryPage() {
 
   if (!country) return <Navigate to="/countries" replace />;
   const guide = getCountryGuide(slug);
+  const status = statusText(urlLang);
+  const warning = routeWarning(slug, urlLang);
+  // Same wording as the page title, so title and H1 agree.
+  const heading = urlLang === 'en'
+    ? `Hire Bangladeshi Workers for ${country.name}`
+    : LOCALE_DATA[urlLang]?.head?.countries?.[slug]?.title?.split(' | ')[0];
+
+  if (isPaused(slug)) {
+    return (
+      <>
+        <div className="page-hero">
+          <div className="container">
+            <div className="page-hero-inner">
+              <div className="breadcrumb">
+                <Link to="/">{tr('common_home')}</Link><span>›</span>
+                <Link to="/countries">{tr('nav_countries')}</Link><span>›</span>
+                <span style={{ color: 'var(--gold)' }}>{country.name}</span>
+              </div>
+              <h1>{country.name}: {status.paused}</h1>
+            </div>
+          </div>
+        </div>
+        <section className="section">
+          <div className="container">
+            <RouteNotice>{status.reason[slug]}</RouteNotice>
+            <Link to="/countries" className="btn btn-navy" style={{ marginTop: 24 }}>{status.other}</Link>
+          </div>
+        </section>
+      </>
+    );
+  }
 
   return (
     <>
@@ -30,12 +64,18 @@ export default function CountryPage() {
             <div className="label-tag" style={{ marginBottom: 12 }}>{country.region}</div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 16 }}>
               <span style={{ fontSize: '3rem', lineHeight: 1 }}>{country.flag}</span>
-              <h1 style={{ margin: 0 }}>{country.h1 || tr('c.working_in', { name: country.name })}</h1>
+              <h1 style={{ margin: 0 }}>{heading || country.h1 || tr('c.working_in', { name: country.name })}</h1>
             </div>
             <p>{country.overview}</p>
           </div>
         </div>
       </div>
+
+      {warning && (
+        <section style={{ padding: '24px 0 0' }}>
+          <div className="container"><RouteNotice>{warning}</RouteNotice></div>
+        </section>
+      )}
 
       {/* Quick Stats */}
       <section style={{ background: 'var(--navy)', padding: '40px 0' }}>
@@ -64,7 +104,7 @@ export default function CountryPage() {
               <div style={{ fontWeight: 700, color: 'var(--navy)', fontSize: '1.05rem' }}>{guide.flag} Employer guide: {guide.country}</div>
               <div style={{ color: 'var(--gray-500)', fontSize: '0.88rem', marginTop: 4 }}>
                 Permits, costs, timelines and what to check before you hire.
-                {guide.lang !== 'en' && ' Written in the local language, with an English summary.'}
+                {guide.lang !== 'en' && (guide.en ? ' Available in English and Arabic.' : ' Written in the local language, with an English summary.')}
               </div>
             </div>
             <Link to={`/employer-guide/${slug}`} className="btn btn-navy">Read the guide {arrow}</Link>

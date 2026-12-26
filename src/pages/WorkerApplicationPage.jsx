@@ -1,3 +1,4 @@
+import { isPausedName } from '../data/routeStatus.js';
 import React, { useState } from 'react';
 import { Link } from '../i18n/router';
 import { track } from '../lib/analytics.js';
@@ -169,7 +170,7 @@ const COUNTRIES = [
   'Czech Republic', 'Lithuania', 'Latvia', 'Estonia', 'Bulgaria', 'Cyprus',
   'Slovakia', 'Bosnia and Herzegovina', 'Montenegro', 'Slovenia', 'North Macedonia', 'Italy',
   'Armenia', 'Georgia', 'Seychelles', 'Mauritius', 'Open to Any Country',
-];
+].filter((c) => !isPausedName(c));
 
 export default function WorkerApplicationPage() {
   const [fields,     setFields]     = useState(EMPTY);

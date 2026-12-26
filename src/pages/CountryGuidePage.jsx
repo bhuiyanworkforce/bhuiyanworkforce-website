@@ -7,6 +7,8 @@ import { useLang } from '../i18n/LanguageContext';
 import { t } from '../i18n/translations';
 import { countryName } from '../content/index.js';
 import { localizeGuide } from '../content/index.js';
+import { isPaused, statusText } from '../data/routeStatus.js';
+import RouteNotice from '../components/RouteNotice';
 
 // Each guide is shown in the language it was written in; this is the label for that language.
 const GUIDE_LANG_NAMES = {
@@ -125,7 +127,7 @@ export default function CountryGuidePage() {
                 <h1 style={{ margin: 0 }}>{tr('gd.h1', { country: guide.country })}</h1>
               </div>
             </div>
-            <p lang={guide.lang} dir={guide.dir}>{guide.intro}</p>
+            <p lang={urlLang === 'en' && guide.en ? 'en' : guide.lang} dir={urlLang === 'en' && guide.en ? 'ltr' : guide.dir}>{urlLang === 'en' && guide.en ? 'How to hire workers from Bangladesh, in plain language. Position as of November 2026.' : guide.intro}</p>
           </div>
         </div>
       </div>
@@ -136,7 +138,13 @@ export default function CountryGuidePage() {
 
             {/* Guide Content */}
             <div>
-              {guide.restricted && (
+              {isPaused(slug) && (
+                <div style={{ marginBottom: 28 }}>
+                  <RouteNotice title={statusText(urlLang).paused}>{statusText(urlLang).reason[slug]}</RouteNotice>
+                </div>
+              )}
+
+              {guide.restricted && !isPaused(slug) && (
                 <div role="note" lang="en" dir="ltr" style={{ background: '#fff7e6', border: '1px solid #f0c36d', borderInlineStart: '4px solid #d9822b', borderRadius: 'var(--radius)', padding: '16px 20px', marginBottom: 28 }}>
                   <div style={{ fontWeight: 700, color: '#8a4b08', marginBottom: 6 }}>Currently restricted: confirm before you spend any money</div>
                   <p style={{ margin: 0, color: '#5c3a0a', lineHeight: 1.6, fontSize: '0.9rem' }}>
@@ -145,7 +153,21 @@ export default function CountryGuidePage() {
                 </div>
               )}
 
-              {guide.lang !== 'en' && guide.summary?.length > 0 && (
+              {urlLang === 'en' && guide.en && (
+                <div lang="en" dir="ltr" style={{ marginBottom: 40 }}>
+                  <p style={{ color: 'var(--text-body)', lineHeight: 1.8 }}>{guide.en.intro}</p>
+                  {guide.en.sections.map((section, i) => (
+                    <div key={`en-${i}`} style={{ marginBottom: 32 }}>
+                      <h2 style={{ fontFamily: 'var(--font-display)', color: 'var(--navy)', fontSize: '1.3rem', marginBottom: 16 }}>{section.title}</h2>
+                      <RichText text={section.content} id={`en${i}`} />
+                    </div>
+                  ))}
+                  <p style={{ color: 'var(--gray-500)', fontSize: '0.85rem', fontStyle: 'italic', lineHeight: 1.7 }}>{guide.en.disclaimer}</p>
+                  <p style={{ color: 'var(--gray-500)', fontSize: '0.85rem' }}>The Arabic version follows.</p>
+                </div>
+              )}
+
+              {guide.lang !== 'en' && guide.summary?.length > 0 && !(urlLang === 'en' && guide.en) && (
                 <details open lang="en" dir="ltr" style={{ background: 'var(--off-white)', border: '1px solid var(--gray-100)', borderRadius: 'var(--radius)', padding: '14px 20px', marginBottom: 32 }}>
                   <summary style={{ cursor: 'pointer', fontWeight: 700, color: 'var(--navy)' }}>English summary</summary>
                   <ul style={{ color: 'var(--text-body)', lineHeight: 1.7, margin: '12px 0 8px', paddingInlineStart: 20, fontSize: '0.92rem' }}>
@@ -197,6 +219,8 @@ export default function CountryGuidePage() {
                       {tr('gd.received_text', { country: guide.country })}
                     </p>
                   </div>
+                ) : isPaused(slug) ? (
+                  <p style={{ color: 'rgba(255,255,255,0.8)', lineHeight: 1.6, margin: 0 }}>{statusText(urlLang).reason[slug]}</p>
                 ) : (
                   <>
                     <div className="label-tag" style={{ marginBottom: 12 }}>{tr('gd.proposal_tag')}</div>

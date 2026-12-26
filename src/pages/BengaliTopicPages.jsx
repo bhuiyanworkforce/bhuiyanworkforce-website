@@ -1,4 +1,5 @@
 import React from 'react';
+import { isPaused, routeWarning, statusText } from '../data/routeStatus.js';
 import { Link, useParams, Navigate } from '../i18n/router';
 import { COUNTRIES_BN, SERVICES_BN, REGION_BN } from '../content/bn/workerTopics.js';
 
@@ -131,6 +132,14 @@ export function BengaliCountryPage() {
   const { slug } = useParams();
   const c = COUNTRIES_BN[slug];
   if (!c) return <Navigate to="/" replace />;
+  if (isPaused(slug)) {
+    const st = statusText('bn');
+    return (
+      <Shell>
+        <Hero crumbs={[['হোম', '/'], ['গন্তব্য দেশ', '/#countries'], [c.name]]} h1={`${c.name}: ${st.paused}`} lead={st.reason[slug]} />
+      </Shell>
+    );
+  }
   const services = Object.entries(SERVICES_BN).filter(([, s]) => s.countries.includes(slug));
   const nearby = Object.entries(COUNTRIES_BN).filter(([k, x]) => k !== slug && x.region === c.region).slice(0, 8);
   const facts = [['রাজধানী', c.capital], ['মুদ্রা', c.currency], ['প্রধান ভাষা', c.language], ['অঞ্চল', REGION_BN[c.region]]];
@@ -141,6 +150,9 @@ export function BengaliCountryPage() {
         h1={`${c.loc} কাজ: যা জানা দরকার`}
         lead={`${c.name}-এ কাজ করতে আগ্রহী বাংলাদেশি কর্মীদের জন্য সাধারণ তথ্য। কোন খাতে কর্মী লাগে, কী কাগজপত্র ও ধাপ থাকে এবং কীভাবে নিরাপদে আবেদন করবেন, এখানে বাংলায় দেওয়া হলো।`}
       />
+      {routeWarning(slug, 'bn') && (
+        <Section title="সতর্কতা"><p style={{ lineHeight: 1.8 }}>{routeWarning(slug, 'bn')}</p></Section>
+      )}
       <Section title={`${c.name} সম্পর্কে এক নজরে`}>
         <dl style={{ margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16 }}>
           {facts.map(([k, v]) => (
@@ -203,7 +215,7 @@ export function BengaliServicePage() {
         </p>
       </Section>
       <Section title="যেসব দেশে এই খাতের নিয়োগকর্তাদের সঙ্গে যোগাযোগ" tint>
-        <Chips items={s.countries.map((k) => [COUNTRIES_BN[k].name, `/countries/${k}`])} />
+        <Chips items={s.countries.filter((k) => !isPaused(k)).map((k) => [COUNTRIES_BN[k].name, `/countries/${k}`])} />
         <p style={{ marginTop: 16, fontSize: '0.9rem', lineHeight: 1.7, color: 'var(--gray-500)' }}>
           কোন দেশে কখন সরকারি অনুমোদন চালু আছে তা বদলায়। আবেদনের সময় সর্বশেষ অবস্থা জানানো হবে।
         </p>

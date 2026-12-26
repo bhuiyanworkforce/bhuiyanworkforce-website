@@ -1,3 +1,4 @@
+import { stripPaused } from '../data/routeStatus.js';
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { Link } from '../i18n/router';
@@ -74,7 +75,7 @@ export default function FAQPage() {
             ) : filtered.map(section => (
               <div key={section.category} style={{ marginBottom: 48 }}>
                 <div className="label-tag" style={{ marginBottom: 24 }}>{section.category}</div>
-                {section.items.map(item => <FAQItem key={item.q} q={item.q} a={item.a} />)}
+                {section.items.map(item => <FAQItem key={item.q} q={item.q} a={stripPaused(item.a)} />)}
               </div>
             ))}
           </div>

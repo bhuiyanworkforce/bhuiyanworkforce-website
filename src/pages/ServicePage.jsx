@@ -4,6 +4,7 @@ import { getService, SERVICES } from '../data/services';
 import { useLang } from '../i18n/LanguageContext';
 import { t } from '../i18n/translations';
 import { localizeService } from '../content/index.js';
+import { isPausedName } from '../data/routeStatus.js';
 
 export default function ServicePage() {
   const { slug } = useParams();
@@ -92,7 +93,7 @@ export default function ServicePage() {
               <h2>{tr('sv.countries')}</h2>
               <p>{tr('sv.countries_intro', { name: service.name.toLowerCase() })}</p>
               <div className="countries-deployed">
-                {service.countries.map(c => <span key={c} className="country-tag">{c}</span>)}
+                {service.countries.filter(c => !isPausedName(c)).map(c => <span key={c} className="country-tag">{c}</span>)}
               </div>
 
               <h2>{tr('sv.process')}</h2>
