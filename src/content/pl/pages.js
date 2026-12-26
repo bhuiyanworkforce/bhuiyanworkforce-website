@@ -68,29 +68,6 @@ export default {
         "body": "Nadzoruje bieżące działania rekrutacyjne, obsługę kandydatów i zapewnia zgodność każdej relokacji pracowników z obowiązującymi standardami."
       }
     ],
-    "partnersTag": "Partnerzy regionalni",
-    "partnersTitle": "Nasza sieć partnerów regionalnych",
-    "partnersSub": "Bhuiyan Workforce Ltd. współpracuje z siecią licencjonowanych agencji rekrutacyjnych i agencji zatrudnienia w regionie Zatoki Perskiej i Europie. Nasi partnerzy posiadają ważne licencje wydane przez organy państwowe w swoich krajach i utrzymują zweryfikowane relacje z pracodawcami w wielu branżach.",
-    "partners": [
-      {
-        "flag": "🇵🇱",
-        "region": "Licencjonowany partner w UE",
-        "country": "Polska",
-        "body": "Agencja zatrudnienia zarejestrowana przez organy państwowe. Uprawniona do pośrednictwa w zatrudnianiu pracowników w całej Polsce i pozostałych krajach Unii Europejskiej."
-      },
-      {
-        "flag": "🇦🇪",
-        "region": "Licencjonowany partner w regionie Zatoki Perskiej",
-        "country": "UAE",
-        "body": "Licencjonowana agencja rekrutacyjna działająca z Dubaju, z aktywną siecią pracodawców w całym regionie GCC."
-      },
-      {
-        "flag": "🇷🇴",
-        "region": "Licencjonowany partner w UE",
-        "country": "Rumunia",
-        "body": "Uprawniona agencja zatrudnienia ze zweryfikowanymi relacjami z pracodawcami w Rumunii i pozostałych krajach Europy Wschodniej."
-      }
-    ],
     "ctaTitle": "Współpracuj z nami",
     "ctaDesc": "Chętnie omówimy Twoje zapotrzebowanie na pracowników — bez zobowiązań.",
     "ctaBtn": "Skontaktuj się z nami →"
