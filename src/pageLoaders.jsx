@@ -4,6 +4,7 @@ import React, { useEffect, useSyncExternalStore } from 'react';
 // on demand. To keep server-rendered HTML hydratable, the browser loads the chunk for the page it is on
 // BEFORE hydrating (main.jsx), and the static build registers every page up front (entry-server.jsx).
 const LOADERS = {
+  'page:employers': () => import('./pages/EmployersPage'),
   'page:apply': () => import('./pages/WorkerApplicationPage'),
   'page:capabilities': () => import('./pages/CapabilitiesPage'),
   'page:worker-guide': () => import('./pages/WorkerGuidePage'),
@@ -17,7 +18,7 @@ const LOADERS = {
   'bn-service': () => import('./pages/BengaliTopicPages').then((m) => ({ default: m.BengaliServicePage })),
 };
 
-const PAGE_IDS = ['apply', 'capabilities', 'worker-guide', 'employer-guide', 'privacy', 'terms'];
+const PAGE_IDS = ['employers', 'apply', 'capabilities', 'worker-guide', 'employer-guide', 'privacy', 'terms'];
 
 // Which on-demand chunk (if any) renders this route. null = the page is in the main bundle.
 export function pageKeyFor(route, urlLang) {

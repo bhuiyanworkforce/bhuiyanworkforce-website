@@ -19,6 +19,7 @@ import './i18n/pt-bundle.js';
 import './i18n/bn-bundle.js';
 import App from './App';
 import { registerPage } from './pageLoaders';
+import EmployersPage from './pages/EmployersPage';
 import WorkerApplicationPage from './pages/WorkerApplicationPage';
 import CapabilitiesPage from './pages/CapabilitiesPage';
 import WorkerGuidePage from './pages/WorkerGuidePage';
@@ -31,6 +32,7 @@ import BengaliAboutPage from './pages/BengaliAboutPage';
 import { BengaliCountryPage, BengaliServicePage } from './pages/BengaliTopicPages';
 
 // Static pages are rendered synchronously, so every on-demand page is registered up front here.
+registerPage('page:employers', EmployersPage);
 registerPage('page:apply', WorkerApplicationPage);
 registerPage('page:capabilities', CapabilitiesPage);
 registerPage('page:worker-guide', WorkerGuidePage);
