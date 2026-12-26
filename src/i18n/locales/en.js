@@ -33,6 +33,10 @@ export default {
         "title": "Founder — Bhuiyan Workforce Ltd.",
         "description": "MD Rezaul Kabir Bhuiyan, founder and CEO of Bhuiyan Workforce Ltd.: his background, why he started the company and the principles it works by."
       },
+      employers: {
+        title: 'Hire Bangladeshi Workers | Manpower Agency in Bangladesh',
+        description: 'How to hire skilled and semi-skilled workers from Bangladesh: the steps, trades, documents and how to send your requirement to Bhuiyan Workforce.',
+      },
       home: {
         title: 'Hire Workers from Bangladesh | Bhuiyan Workforce',
         description:
