@@ -1,3 +1,4 @@
+import { isPausedName } from '../data/routeStatus.js';
 // JSON-LD builders. Pure functions, no DOM.
 
 import { SITE_URL } from '../i18n/config.js';
@@ -83,7 +84,7 @@ export function organizationSchema(locale, lang) {
     email: 'info@bhuiyanworkforce.com',
     telephone: '+880-1864-567912',
     sameAs: ['https://www.linkedin.com/company/bhuiyan-workforce-ltd/', 'https://www.facebook.com/share/1GjrNbPYvf/'],
-    areaServed: h.areaServed.map((name) => ({ '@type': 'Country', name })),
+    areaServed: h.areaServed.filter((name) => !isPausedName(name)).map((name) => ({ '@type': 'Country', name })),
     employee: PEOPLE.map((p) => ({
       '@type': 'Person',
       name: p.name,

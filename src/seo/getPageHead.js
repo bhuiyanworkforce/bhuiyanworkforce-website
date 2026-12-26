@@ -18,6 +18,7 @@ import {
 } from './schema.js';
 import { FAQ_EN } from './faq.en.js';
 import { pageContent, plain } from '../content/pages.js';
+import { isPaused, isPausedName, statusText, stripPaused } from '../data/routeStatus.js';
 
 const ROBOTS_INDEX = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 const ROBOTS_NOINDEX = 'noindex, follow';
@@ -32,6 +33,10 @@ function entityMeta(route, lang, locale, data) {
   const t = locale.head;
   const slug = route.id;
   if (route.type === 'country') {
+    if (isPaused(slug)) {
+      const st = statusText(lang);
+      return { name: st.names[slug], title: `${st.names[slug]}: ${st.paused} | Bhuiyan Workforce`, description: st.reason[slug] };
+    }
     if (lang === 'en') {
       const c = must(data.country(slug), `country "${slug}"`);
       return { ...t.templates.country(c), name: c.name };
@@ -41,9 +46,10 @@ function entityMeta(route, lang, locale, data) {
   if (route.type === 'service') {
     if (lang === 'en') {
       const s = must(data.service(slug), `service "${slug}"`);
-      return { ...t.templates.service(s), name: s.name, shortDesc: s.shortDesc, areaServed: s.countries };
+      return { ...t.templates.service(s), name: s.name, shortDesc: s.shortDesc, areaServed: s.countries.filter((c) => !isPausedName(c)) };
     }
-    return must(t.services[slug], `${lang} service override "${slug}"`);
+    const s = must(t.services[slug], `${lang} service override "${slug}"`);
+    return s.areaServed ? { ...s, areaServed: s.areaServed.filter((c) => !isPausedName(c)) } : s;
   }
   if (route.type === 'post') {
     if (lang === 'en') {
@@ -111,7 +117,7 @@ function jsonLdFor(route, lang, locale, meta, url) {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: items.map((i) => ({
-          '@type': 'Question', name: plain(i.q), acceptedAnswer: { '@type': 'Answer', text: plain(i.a) },
+          '@type': 'Question', name: plain(i.q), acceptedAnswer: { '@type': 'Answer', text: stripPaused(plain(i.a)) },
         })),
       });
     }
