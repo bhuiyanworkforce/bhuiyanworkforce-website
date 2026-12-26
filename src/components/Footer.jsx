@@ -6,7 +6,7 @@ import { t } from '../i18n/translations';
 
 export default function Footer() {
   const navigate = useNavigate();
-  const { lang } = useLang();
+  const { lang, urlLang } = useLang();
   const tr = (key) => t(key, lang);
   const goContact = () => {
     const el = document.getElementById('contact');
@@ -48,6 +48,7 @@ export default function Footer() {
             <ul className="footer-links">
               <li><Link to="/about">{tr('nav_about')}</Link></li>
               <li><Link to="/capabilities">{tr('ft.capdeck')}</Link></li>
+              {urlLang === 'en' && <li><Link to="/employers">For Employers</Link></li>}
               <li><button onClick={goContact}>{tr('ft.contact')}</button></li>
               <li><Link to="/faq">{tr('nav_faq')}</Link></li>
               <li><Link to="/worker-guide"><span lang="bn">শ্রমিক নির্দেশিকা</span> · Worker guide</Link></li>

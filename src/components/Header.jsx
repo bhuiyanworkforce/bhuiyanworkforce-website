@@ -10,7 +10,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
-  const { lang, route, status } = useLang();
+  const { lang, urlLang, route, status } = useLang();
   const isHome = status === 'ok' && route.type === 'page' && route.id === 'home';
   const isBn = lang === 'bn';
 
@@ -53,6 +53,7 @@ export default function Header() {
               ) : (
                 <>
                   <button onClick={() => scrollTo('services')}>{t('nav_services', lang)}</button>
+                  {urlLang === 'en' && <Link to="/employers">For Employers</Link>}
                   <Link to="/countries">{t('nav_countries', lang)}</Link>
                   <Link to="/capabilities">{t('nav_capabilities', lang)}</Link>
                   <Link to="/about">{t('nav_about', lang)}</Link>
@@ -102,6 +103,7 @@ export default function Header() {
         ) : (
           <>
             <button onClick={() => scrollTo('services')}>{t('nav_services', lang)}</button>
+            {urlLang === 'en' && <Link to="/employers">For Employers</Link>}
             <Link to="/countries">{t('nav_countries', lang)}</Link>
             <Link to="/capabilities">{t('nav_capabilities', lang)}</Link>
             <Link to="/apply">{t('nav_apply', lang)}</Link>
