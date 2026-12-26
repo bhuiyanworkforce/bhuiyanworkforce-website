@@ -891,7 +891,7 @@ Eastern European placements come with important differences from Gulf deployment
 - **Cultural adjustment** — European work culture differs from Gulf or South Asian norms
 - **Worker rights** — EU labour law provides strong worker protections; understand your rights before you go
 
-Bhuiyan Workforce Ltd. currently deploys workers to Romania, Poland, Hungary, Croatia, Czech Republic, Lithuania, Latvia, Estonia, Bulgaria, and Cyprus. Contact us to discuss current vacancies and requirements.
+Bhuiyan Workforce Ltd. recruits for employers in Romania, Poland, Croatia, Czech Republic, Lithuania, Latvia, Estonia, Bulgaria, and Cyprus. Contact us to discuss current vacancies and requirements.
     `,
   },
   {

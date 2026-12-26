@@ -64,7 +64,7 @@ export const COUNTRIES = [
     capital: 'Abu Dhabi',
     currency: 'UAE Dirham (AED)',
     language: 'Arabic (English widely used)',
-    overview: `The UAE is considered the most worker-friendly Gulf destination, with strong labour protections introduced under the 2022 labour law reforms. The Wage Protection System (WPS) ensures timely salary payments, and workers enjoy greater job mobility. Dubai and Abu Dhabi offer the widest range of employment across construction, logistics, retail, hospitality, and increasingly, technology and healthcare.`,
+    overview: `The UAE has strong labour protections introduced under the 2022 labour law reforms. The Wage Protection System (WPS) ensures timely salary payments, and workers enjoy greater job mobility. Dubai and Abu Dhabi offer the widest range of employment across construction, logistics, retail, hospitality, and increasingly, technology and healthcare.`,
     topSectors: ['Construction', 'Hospitality & Tourism', 'Logistics & Warehousing', 'Retail & Services', 'Domestic Work', 'Healthcare Support'],
     visaType: 'UAE Work Permit + Residence Visa',
     visaFee: 'AED 300–500 (approx. USD 80–135) — typically employer-paid',

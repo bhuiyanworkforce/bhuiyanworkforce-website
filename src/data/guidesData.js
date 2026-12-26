@@ -1923,6 +1923,52 @@ const GUIDES = {
     ]
   },
   "uae": {
+    "en": {
+      "intro": "How an employer in the United Arab Emirates hires workers from Bangladesh, in plain language. The information comes from official sources unless noted. Anything we could not confirm is marked \"not confirmed\". It reflects the position in November 2026.",
+      "sections": [
+        {
+          "title": "Overview",
+          "content": "Hiring from Bangladesh is **open on selected routes**, with restrictions on low and mid-skilled workers. News reports (not official) say the UAE effectively stopped issuing work visas to low and mid-skilled Bangladeshi workers from July 2024, while a small number of highly skilled cases still go through. The UAE has not formally announced a ban or a lifting. On 24 February 2026 Bangladesh formally asked for visas to reopen. The position after that date is not confirmed. Check with official bodies before paying any money.\n\n**BMET data (2026):** BMET issued emigration clearance to 23,085 Bangladeshi workers for the UAE this year (BMET country clearance report), so recruitment is taking place despite the restrictions above. Ask your agency in Bangladesh which route those workers used.\n\n**Update:** since July 2026 the UAE has cancelled visas of Bangladeshis who were at home on leave. The state minister for foreign affairs reported 626 cases and the state minister for overseas employment about 4,000 (bdnews24, September 2026). Check residence validity before any worker travels on leave."
+        },
+        {
+          "title": "Legal basis",
+          "content": "- **Federal Decree-Law 33 of 2021** on employment relationships, in force since **2 February 2022**.\n- **Federal Decree-Law 9 of 2024** amended it and raised fines (MOHRE announcement of 13 August 2024). Its effective date is not confirmed on the page we reviewed.\n- Implementing regulations were issued by the Cabinet. Number and details are not confirmed here.\n- A UAE and Bangladesh memorandum on recruitment in 19 categories was signed in April 2018 (BSS news agency). Its text and current force are not confirmed.\n- A Comprehensive Economic Partnership Agreement between the two countries is under negotiation. It has no effect on hiring today."
+        },
+        {
+          "title": "Who can hire and for which jobs",
+          "content": "- The establishment must be **licensed**, have an available **electronic quota**, and have no violations that suspend it.\n- The **authorised signatory** of the establishment files the application.\n- The worker must be 18 or older and must not hold a valid work permit.\n- Qualification by skill level: levels 1 and 2 need a bachelor degree or higher; levels 3 and 4 a diploma or higher; level 5 a secondary certificate; levels 6 to 9 need no certificate.\n- A worker paid under **AED 4,000** a month or without a certificate is not counted as skilled.\n- Licensed professions (doctor, nurse, teacher, lawyer, fitness trainer) need a professional licence from the relevant authority.\n- Shortage occupation list, job advertising period, general private sector minimum wage and any cap on foreign staff: not confirmed. Emiratisation quotas apply to larger establishments by sector; details not confirmed."
+        },
+        {
+          "title": "Steps for the employer",
+          "content": "1. **Job offer (employer):** use the official **MOHRE** job offer form, signed by employer and worker.\n2. **Attestation of the demand (employer or recruitment office):** submit the demand letter, power of attorney, contract, guarantee letter, establishment licence and recruitment office licence to the **Consulate General of Bangladesh in Dubai**. A partner, HR manager or representative must attend in person with an authorisation letter. Fee **AED 221**, in cash after the consular officer approves.\n3. **New work permit (employer):** through the MOHRE website, smart app or a service centre. Documents: colour photo on white background, passport valid at least 6 months, signed job offer, academic certificate if required. Stated processing time: **2 working days**. Valid 2 years.\n4. **Permit fees (by category):** AED 50 federal application fee for categories 1 to 3, then AED 250 (first), 1,200 (second) or 3,450 (third) for two years. Business centre commission up to AED 72 per service. Tax not included.\n5. **Entry permit and residence (employer, through ICP):** the entry permit follows the work permit. Fee and duration not confirmed.\n6. **Visa attestation at the consulate:** at the Consulate General in Dubai, **AED 74** in cash. Documents: two copies of the visa, worker passport copy, contract copy, establishment licence, and a Wage Protection System report or bank statement.\n7. **Arrival:** the worker travels with emigration clearance (see Requirements in Bangladesh).\n8. **Medical, Emirates ID and stamping:** medical fitness test with chest X-ray and blood tests, biometrics and photo for the ID, then residence stamping. Typically 5 to 10 working days (law firm source, not government). Exact fees not confirmed.\n9. **Contract and registration:** sign the approved contract form and register the worker in the Wage Protection System. Social security registration is not required for foreigners and there is no personal income tax. Not confirmed from an official source.\n10. **First day:** give the worker a copy of the contract and open the salary account."
+        },
+        {
+          "title": "Where the worker gets the visa",
+          "content": "The confirmed step is attestation at the **Consulate General of Bangladesh in Dubai**. Whether the worker applies at the UAE Embassy in Dhaka or a visa centre is not confirmed. The usual practice is that the employer obtains the entry permit inside the UAE, but we found no official confirmation. The role of the Bangladesh Embassy in Abu Dhabi in these transactions is not confirmed."
+        },
+        {
+          "title": "Requirements in Bangladesh",
+          "content": "- **BMET** (Bureau of Manpower, Employment and Training) registers the worker and issues emigration clearance and the **smart card**.\n- The demand letter, power of attorney and contract are attested through the Dubai consulate, as in step 2.\n- Whether a BMET-licensed recruiting agency is compulsory for the UAE is not confirmed from an official text. The demand file includes a recruitment office licence, which suggests it is needed.\n- In August 2025 BMET confirmed a Dubai Taxi request to hire 400 drivers from Bangladesh. This shows that directed group hiring through BMET is possible. It does not mean the market is open.\n- BMET and smart card fees: not confirmed."
+        },
+        {
+          "title": "Costs and timeline",
+          "content": "- Confirmed government fees: demand attestation AED 221, visa attestation AED 74, permit AED 50 plus AED 250, 1,200 or 3,450.\n- Estimate: total government cost of AED 3,000 to 7,000 for a mainland visa (legal source, not government).\n- Bank deposits and guarantees: not confirmed. Mandatory health insurance differs by emirate; unemployment insurance not confirmed here.\n- Total time from job offer to arrival: not confirmed because of the restrictions. UAE-side processing alone is estimated at 2 to 4 weeks and excludes Bangladesh."
+        },
+        {
+          "title": "Employer obligations",
+          "content": "- **Contract:** two copies, fixed term and renewable, in Arabic. If another language is added, the Arabic text prevails (Article 66).\n- **No fees to the worker:** charging the worker recruitment or employment costs, directly or indirectly, is prohibited (Article 6/4).\n- **Hours:** 8 a day or 48 a week (Article 17). Overtime up to 2 hours a day at basic pay plus at least 25%, and 50% between 10 pm and 4 am (Article 19).\n- **Leave:** 30 days paid a year (Article 29). **End of service:** 21 days per year for the first 5 years, then 30 days (Article 51).\n- **Final pay:** within 14 days of contract end (Article 53). The employer pays the **return ticket** in the cases set out (Article 13/12).\n- **Housing and minimum wage:** not confirmed in the text we reviewed.\n- **Penalties:** AED 100,000 to 1 million, per the 2024 MOHRE announcement, for employing without a permit, recruiting workers with no job or misusing permits, multiplied by number of workers. The original Article 60 set AED 50,000 to 200,000. The newer figure applies."
+        },
+        {
+          "title": "Common mistakes and scams",
+          "content": "1. **Recruiting without checking the market is open:** applications can end in refusal or long delay.\n2. **Turning a visit visa into work:** bringing a worker on a tourist visa and then hiring is outside the legal route.\n3. **Paying for a \"guaranteed visa\":** nobody can guarantee a visa, and the UAE bans charging workers recruitment fees.\n4. **Using unlicensed agents:** ask for the office licence; the consulate requires it.\n5. **Bringing workers with no real job:** fined AED 100,000 to 1 million.\n6. **Using an English-only contract:** the Arabic text governs.\n7. **Sending someone without authorisation to the consulate:** personal attendance with an authorisation letter is required."
+        },
+        {
+          "title": "Official sources",
+          "content": "- https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022\n- https://www.mohre.gov.ae/en/media-centre/news/13/8/2024/uae-government-issues-federal-decree-law-amending-regulation-of-employment-relationship-law.aspx\n- https://uaelegislation.gov.ae/en/legislations/1541/download\n- https://bcgdubai.gov.bd/?p=1071\n- https://bcgdubai.gov.bd/uae-visa-attestation/\n- https://bmet.portal.gov.bd"
+        }
+      ],
+      "disclaimer": "Immigration and labour rules change often. Employers must confirm current requirements with UAE official bodies or a qualified adviser."
+    },
     "slug": "uae",
     "country": "UAE",
     "flag": "🇦🇪",
