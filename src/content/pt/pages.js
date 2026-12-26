@@ -67,29 +67,6 @@ export default {
         "body": "Supraveghează operațiunile de recrutare de zi cu zi, procesarea candidaților și se asigură că fiecare implementare respectă standardele de conformitate."
       }
     ],
-    "partnersTag": "Parteneri regionali",
-    "partnersTitle": "Rețeaua noastră regională de parteneri",
-    "partnersSub": "Bhuiyan Workforce Ltd. lucrează cu o rețea de agenții de recrutare și angajare licențiate din Golf și din Europa. Partenerii noștri dețin licențe valide emise de guvern în țările lor respective și operează relații de angajatori verificate în mai multe industrii.",
-    "partners": [
-      {
-        "flag": "🇵🇱",
-        "region": "Partener cu licență UE",
-        "country": "Polonia",
-        "body": "partener regional pentru recrutare inregistrata de guvern. Autorizat să plaseze lucrători în Polonia și în întreaga Uniune Europeană."
-      },
-      {
-        "flag": "🇦🇪",
-        "region": "Partener licențiat Gulf",
-        "country": "Emiratele Arabe Unite",
-        "body": "Agenție de recrutare autorizată care operează din Dubai cu rețele active de angajatori în regiunea GCC."
-      },
-      {
-        "flag": "🇷🇴",
-        "region": "Partener cu licență UE",
-        "country": "România",
-        "body": "partener regional pentru recrutare autorizata cu relatii de angajator verificate in Romania si in Europa de Est."
-      }
-    ],
     "ctaTitle": "Lucrați cu noi",
     "ctaDesc": "Suntem întotdeauna bucuroși să discutăm despre cerințele dvs. de forță de muncă - fără obligații.",
     "ctaBtn": "Luați legătura →"
