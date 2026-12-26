@@ -67,29 +67,6 @@ export default {
         "body": "Supervisa las operaciones diarias de reclutamiento y la tramitación de candidaturas, y garantiza que cada envío de trabajadores cumpla los estándares de cumplimiento normativo."
       }
     ],
-    "partnersTag": "Socios regionales",
-    "partnersTitle": "Nuestra red de socios regionales",
-    "partnersSub": "Bhuiyan Workforce Ltd. colabora con una red de agencias de reclutamiento y empleo autorizadas en el Golfo y Europa. Nuestros socios cuentan con licencias gubernamentales válidas en sus respectivos países y mantienen relaciones verificadas con empleadores de diversos sectores.",
-    "partners": [
-      {
-        "flag": "🇵🇱",
-        "region": "Socio autorizado en la EU",
-        "country": "Polonia",
-        "body": "Agencia de empleo inscrita en el registro gubernamental. Autorizada para enviar trabajadores a distintos puntos de Polonia y de la Unión Europea."
-      },
-      {
-        "flag": "🇦🇪",
-        "region": "Socio autorizado en el Golfo",
-        "country": "UAE",
-        "body": "Agencia de reclutamiento autorizada que opera desde Dubái y cuenta con una red activa de empleadores en la región GCC."
-      },
-      {
-        "flag": "🇷🇴",
-        "region": "Socio autorizado en la EU",
-        "country": "Rumanía",
-        "body": "Agencia de empleo autorizada con relaciones verificadas con empleadores de Rumanía y de otros países de Europa del Este."
-      }
-    ],
     "ctaTitle": "Colabore con nosotros",
     "ctaDesc": "Estaremos encantados de hablar sobre sus necesidades de mano de obra, sin ningún compromiso.",
     "ctaBtn": "Póngase en contacto →"
