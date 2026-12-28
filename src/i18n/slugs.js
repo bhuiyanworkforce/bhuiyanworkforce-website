@@ -125,6 +125,8 @@ export const ENTITY_SLUGS = {
       italy: 'wlochy',
       seychelles: 'seszele',
       mauritius: 'mauritius',
+      fiji: 'fiji',
+      mongolia: 'mongolia',
     },
     service: {
       construction: 'budownictwo',
@@ -195,6 +197,8 @@ export const ENTITY_SLUGS = {
       italy: 'italia',
       seychelles: 'seychelles',
       mauritius: 'mauritius',
+      fiji: 'fiji',
+      mongolia: 'mongolia',
     },
     service: {
       construction: 'constructii',
@@ -265,6 +269,8 @@ export const ENTITY_SLUGS = {
       italy: 'italia',
       seychelles: 'seychelles',
       mauritius: 'mauritius',
+      fiji: 'fiji',
+      mongolia: 'mongolia',
     },
     service: {
       construction: 'edilizia-e-ingegneria',
