@@ -7,12 +7,15 @@ import { localizeCountry } from '../content';
 import { getCountryGuide, useGuidesReady } from '../data/countryGuides';
 import { isPaused, routeWarning, statusText } from '../data/routeStatus.js';
 import { LOCALE_DATA } from '../i18n/locales/index.js';
+import STR from '../components/hireStrings.js';
+import HireInfo from '../components/HireInfo';
+import { applyCorrections } from '../data/corrections.js';
 import RouteNotice from '../components/RouteNotice';
 
 export default function CountryPage() {
   const { slug } = useParams();
   const { lang, urlLang, arrow } = useLang();
-  const country = localizeCountry(getCountry(slug), urlLang);
+  const country = applyCorrections(localizeCountry(getCountry(slug), urlLang), urlLang);
   const tr = (key, vars) => t(key, lang, vars);
   useGuidesReady(); // re-render when the employer-guide text arrives
 
@@ -22,7 +25,7 @@ export default function CountryPage() {
   const warning = routeWarning(slug, urlLang);
   // Same wording as the page title, so title and H1 agree.
   const heading = urlLang === 'en'
-    ? `Hire Bangladeshi Workers for ${country.name}`
+    ? `Hire Bangladeshi Workers in ${country.name}`
     : LOCALE_DATA[urlLang]?.head?.countries?.[slug]?.title?.split(' | ')[0];
 
   if (isPaused(slug)) {
@@ -76,6 +79,8 @@ export default function CountryPage() {
           <div className="container"><RouteNotice>{warning}</RouteNotice></div>
         </section>
       )}
+
+      {STR[urlLang] && <HireInfo country={country} lang={urlLang} />}
 
       {/* Quick Stats */}
       <section style={{ background: 'var(--navy)', padding: '40px 0' }}>
@@ -162,7 +167,7 @@ export default function CountryPage() {
 
             {/* Right Column */}
             <div>
-              <div style={{ marginBottom: 48 }}>
+              <div style={{ marginBottom: 48, display: STR[urlLang] ? 'none' : undefined }}>
                 <div className="label-tag" style={{ marginBottom: 16 }}>{tr('c.step_by_step')}</div>
                 <h2 className="section-title" style={{ marginBottom: 24 }}>{tr('c.process')}</h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
