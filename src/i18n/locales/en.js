@@ -95,7 +95,7 @@ export default {
     // `countries`, `services`, `posts`, `guides` instead of templates.
     templates: {
       country: (c) => ({
-        title: `Hire Bangladeshi Workers for ${c.name} | Bhuiyan Workforce`,
+        title: `Hire Bangladeshi Workers in ${c.name} | Bhuiyan Workforce`,
         description: `Hire Bangladeshi workers for ${c.name}: ${(c.topSectors || []).slice(0, 3).join(', ')}. BMET-compliant recruitment and documentation support.`,
       }),
       service: (s) => ({
