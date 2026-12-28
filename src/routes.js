@@ -33,7 +33,7 @@ export const COUNTRY_SLUGS = [
   'maldives', 'serbia', 'portugal', 'greece', 'romania', 'poland', 'hungary', 'croatia',
   'czech-republic', 'lithuania', 'latvia', 'estonia', 'bulgaria', 'cyprus', 'slovakia',
   'bosnia-herzegovina', 'armenia', 'montenegro', 'georgia', 'slovenia', 'north-macedonia', 'italy',
-  'seychelles', 'mauritius',
+  'seychelles', 'mauritius', 'fiji', 'mongolia',
 ];
 
 export const POST_SLUGS = [
