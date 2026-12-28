@@ -33,6 +33,8 @@ export const COUNTRY_COORDS = {
   'north-macedonia':    [21.7, 41.6],
   'italy':              [12.5, 42.5],
   'seychelles':         [55.5, -4.7],
+  'fiji': [178, -17.8],
+  'mongolia': [106.9, 47.9],
   'mauritius':          [57.6, -20.3],
 };
 

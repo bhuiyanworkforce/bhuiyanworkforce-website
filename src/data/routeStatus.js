@@ -279,7 +279,12 @@ const TEXT = {
 
 export const statusText = (lang) => TEXT[lang] || TEXT.en;
 export const isPaused = (slug) => PAUSED_SLUGS.includes(slug);
-export const routeWarning = (slug, lang) => statusText(lang).warning[slug] || null;
+// English until translated.
+const EXTRA_WARNINGS = {
+  jordan: 'Jordan suspended foreign recruitment in most sectors from 1 June 2026. Domestic work, garments and textiles, and some scarce skills are among the exceptions.',
+  oman: 'New general work visas for Bangladeshi workers are reported still suspended. Confirm the job category before you request workers.',
+};
+export const routeWarning = (slug, lang) => statusText(lang).warning[slug] || EXTRA_WARNINGS[slug] || null;
 
 const PAUSED_NAMES = [...new Set(Object.values(TEXT).flatMap((t) => PAUSED_SLUGS.map((s) => t.names[s])))];
 

@@ -1082,6 +1082,72 @@ const GUIDES = {
       "Timeline: no official figure; unverified estimate 2 to 4 months."
     ]
   },
+  "fiji": {
+  "slug": "fiji",
+  "country": "Fiji",
+  "flag": "🇫🇯",
+  "lang": "en",
+  "dir": "ltr",
+  "restricted": false,
+  "status": "Work permit required. A tourist entry does not allow employment.",
+  "intro": "How an employer in Fiji can hire a worker from Bangladesh.",
+  "sections": [
+    {
+      "title": "Fiji steps",
+      "content": "1. **Employer:** advertise the vacancy locally and keep the evidence.\n2. **Employer:** apply to the Department of Immigration for a work permit.\n3. Wait for approval before the worker travels."
+    },
+    {
+      "title": "Bangladesh steps",
+      "content": "1. Demand letter and contract through a licensed recruiting agency, attested where required.\n2. Screening, trade test and your selection.\n3. Medical and police clearance.\n4. BMET registration and emigration clearance.\n5. Travel."
+    },
+    {
+      "title": "Who pays what",
+      "content": "**Employer:** recruitment fees and the employer’s own documents, plus any cost the law puts on the employer.\n\n**Worker:** BMET, police clearance, visa fees where the law allows, and medical, insurance and air ticket if the employer does not provide them."
+    },
+    {
+      "title": "Checks",
+      "content": "Fiji immigration officials have reported fraudulent documents in work permit files. Verify every certificate with its issuer."
+    }
+  ],
+  "disclaimer": "Rules change often. Confirm current requirements with the destination authorities and BMET before you hire.",
+  "summary": [
+    "Permit: work permit from the Department of Immigration.",
+    "Fees and processing time: confirm at application."
+  ]
+},
+  "mongolia": {
+  "slug": "mongolia",
+  "country": "Mongolia",
+  "flag": "🇲🇳",
+  "lang": "en",
+  "dir": "ltr",
+  "restricted": false,
+  "status": "Open with permits. A monthly workplace fee applies to foreign workers.",
+  "intro": "How an employer in Mongolia can hire a worker from Bangladesh.",
+  "sections": [
+    {
+      "title": "Mongolia steps",
+      "content": "1. **Employer:** advertise the job to Mongolian candidates first.\n2. Obtain the invitation permit and preliminary employment permit.\n3. Worker obtains the work visa.\n4. After arrival, obtain the work permit and residence permit (apply within 21 days of entry)."
+    },
+    {
+      "title": "Bangladesh steps",
+      "content": "1. Demand letter and contract through a licensed recruiting agency, attested where required.\n2. Screening, trade test and your selection.\n3. Medical and police clearance.\n4. BMET registration and emigration clearance.\n5. Travel."
+    },
+    {
+      "title": "Who pays what",
+      "content": "**Employer:** recruitment fees and the employer’s own documents, plus any cost the law puts on the employer.\n\n**Worker:** BMET, police clearance, visa fees where the law allows, and medical, insurance and air ticket if the employer does not provide them."
+    },
+    {
+      "title": "Workplace fee",
+      "content": "Twice the monthly minimum wage per foreign worker, paid by the employer unless exempt. Budget for it before you request workers."
+    }
+  ],
+  "disclaimer": "Rules change often. Confirm current requirements with the destination authorities and BMET before you hire.",
+  "summary": [
+    "Permits: invitation permit, work visa, work permit, residence permit.",
+    "Key fee: monthly workplace fee of twice the minimum wage, unless exempt."
+  ]
+},
   "mauritius": {
     "slug": "mauritius",
     "country": "Mauritius",

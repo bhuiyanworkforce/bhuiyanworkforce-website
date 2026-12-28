@@ -856,10 +856,38 @@ export const COUNTRIES = [
     notes: 'Mauritius regulates foreign labour closely and has recently created a separate government-to-government channel for recruiting from India, so rules differ by nationality and sector. Permit conditions, quotas, and fees can change. We recommend confirming current requirements with us before committing to a mobilisation timeline.',
     flag_detail: 'Mauritius\' tourism, manufacturing, and construction sectors have long relied on foreign workers, making it an established Indian Ocean destination for Bangladeshi workers in industrial and hospitality trades.',
   },
+  {
+    slug: 'fiji', name: 'Fiji', flag: '🇫🇯', region: 'Pacific', capital: 'Suva', currency: 'Fijian Dollar (FJD)', language: 'English, Fijian, Fiji Hindi',
+    overview: 'Employers in Fiji can request pre-screened Bangladeshi workers. Permit rules are confirmed for each job before recruitment starts.',
+    topSectors: ['Construction', 'Manufacturing', 'Hospitality', 'Fisheries', 'Agriculture'], visaType: 'Fiji work permit, applied for by the employer', visaFee: 'Set by the Fiji authorities; confirmed at application', processingTime: 'Confirmed for each application',
+    process: [
+      { title: 'Request and documents', desc: 'Employer sends the vacancies, contract terms and company documents.' },
+      { title: 'Screening and testing', desc: 'Candidates are screened and tested, then selected by the employer.' },
+      { title: 'Permit and visa', desc: 'Employer applies for the required approvals.' },
+      { title: 'BMET, medical and police clearance', desc: 'Completed in Bangladesh.' },
+      { title: 'Travel', desc: 'Worker travels after all approvals are issued.' },
+    ],
+    documents: ['Valid passport', 'Work permit approval', 'Employment contract', 'Medical certificate', 'Police clearance', 'BMET Smart Card'],
+    salaryRange: 'Confirmed per job offer', notes: 'Every document is checked against its issuer before submission.',
+  },
+  {
+    slug: 'mongolia', name: 'Mongolia', flag: '🇲🇳', region: 'East Asia', capital: 'Ulaanbaatar', currency: 'Tugrik (MNT)', language: 'Mongolian',
+    overview: 'Employers in Mongolia can request pre-screened Bangladeshi workers. Permit rules are confirmed for each job before recruitment starts.',
+    topSectors: ['Construction', 'Mining Support', 'Manufacturing', 'Warehousing'], visaType: 'Mongolian invitation permit, work visa and work permit', visaFee: 'Set by the Mongolia authorities; confirmed at application', processingTime: 'Confirmed for each application',
+    process: [
+      { title: 'Request and documents', desc: 'Employer sends the vacancies, contract terms and company documents.' },
+      { title: 'Screening and testing', desc: 'Candidates are screened and tested, then selected by the employer.' },
+      { title: 'Permit and visa', desc: 'Employer applies for the required approvals.' },
+      { title: 'BMET, medical and police clearance', desc: 'Completed in Bangladesh.' },
+      { title: 'Travel', desc: 'Worker travels after all approvals are issued.' },
+    ],
+    documents: ['Valid passport', 'Work permit approval', 'Employment contract', 'Medical certificate', 'Police clearance', 'BMET Smart Card'],
+    salaryRange: 'Confirmed per job offer', notes: 'Employers generally pay a monthly workplace fee of twice the minimum wage for each foreign worker unless exempt. Confirm this before hiring.',
+  },
 ];
 
 export function getCountry(slug) {
   return COUNTRIES.find(c => c.slug === slug) || null;
 }
 
-export const COUNTRY_REGIONS = ['Gulf', 'Southeast Asia', 'South Asia', 'Indian Ocean', 'Middle East', 'Europe', 'Caucasus & Central Asia'];
+export const COUNTRY_REGIONS = ['Gulf', 'Southeast Asia', 'East Asia', 'Pacific', 'South Asia', 'Indian Ocean', 'Middle East', 'Europe', 'Caucasus & Central Asia'];
