@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { SERVICES } from '../data/services';
+import SearchSelect from './SearchSelect';
+import { JOB_GROUPS } from '../data/jobCategories';
 import { COUNTRIES } from '../data/countries';
 import { track } from '../lib/analytics.js';
 import { useLang } from '../i18n/LanguageContext';
 import { t } from '../i18n/translations';
-import { countryName, localizeService } from '../content';
+import { countryName } from '../content';
 
 // Structured "Request workers" enquiry for employers. It goes to the same Worker endpoint as the
 // general contact form (formType 'contact'), so the Worker needs no change: the structured answers
@@ -129,11 +130,9 @@ export default function EmployerRequestForm() {
 
       <div className="form-group">
         <label htmlFor="er-trade">{tr('er.trade')} <span className="required">*</span></label>
-        <select id="er-trade" name="trade" value={fields.trade} onChange={handleChange}>
-          {/* option values stay English: they go into the email you receive */}
-          <option value="">{tr('er.trade_ph')}</option>
-          {SERVICES.map((s) => <option key={s.slug} value={s.name}>{localizeService(s, urlLang).name}</option>)}
-        </select>
+        <SearchSelect id="er-trade" value={fields.trade} placeholder={tr('er.trade_ph')}
+          onChange={(trade) => handleChange({ target: { name: 'trade', value: trade } })}
+          groups={JOB_GROUPS.map(([group, , subs]) => ({ label: group, options: subs.map(([name]) => ({ value: name, label: name })) }))} />
         {errors.trade && <span className="field-error">{errors.trade}</span>}
       </div>
 

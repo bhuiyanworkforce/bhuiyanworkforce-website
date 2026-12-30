@@ -7,6 +7,8 @@ import { useLang } from '../i18n/LanguageContext';
 import { t } from '../i18n/translations';
 import Tx from '../i18n/Tx';
 import { tx } from '../i18n/extra.js';
+import SearchSelect from '../components/SearchSelect';
+import { JOB_GROUPS } from '../data/jobCategories';
 import { StaticPageLocalizer } from '../i18n/staticPageText.js';
 
 
@@ -23,7 +25,8 @@ const BN = {
   'Phone / WhatsApp *': 'ফোন / হোয়াটসঅ্যাপ নম্বর *',
   'Email Address': 'ইমেইল ঠিকানা',
   'Home Address (District/Division) *': 'বাড়ির ঠিকানা (জেলা/বিভাগ) *',
-  'Trade Category *': 'পেশার ধরন *',
+  'Trade Category *': 'পেশার ধরন *', 'Sub-category *': 'উপ-বিভাগ *', 'Current Location': 'বর্তমান অবস্থান',
+  'Use my current location': 'আমার বর্তমান অবস্থান ব্যবহার করুন',
   'Specific Role / Trade *': 'নির্দিষ্ট পেশা / কাজ *',
   'Years of Experience *': 'কত বছরের অভিজ্ঞতা *',
   'Preferred Countries *': 'পছন্দের দেশ *',
@@ -118,7 +121,7 @@ const EMPTY = {
   fullName: '', dateOfBirth: '', nationality: 'Bangladeshi',
   phone: '', email: '', address: '',
   passportNumber: '', passportExpiry: '',
-  tradeCategory: '', specificRole: '', experienceYears: '',
+  tradeCategory: '', subCategory: '', specificRole: '', currentLocation: '', experienceYears: '',
   preferredCountries: [], availableDate: '',
   education: '', languages: '',
   hasMedical: '', hasTradeTest: '', hasBMET: '',
@@ -150,18 +153,6 @@ function toBase64(file) {
     reader.readAsDataURL(file);
   });
 }
-
-const TRADE_CATEGORIES = [
-  'Construction & Engineering', 'Oil & Gas', 'Drivers & Transport',
-  'Chefs & Hospitality', 'Security Guards',
-  'Cleaning & Housekeeping', 'Farm & Garden', 'Warehouse & Logistics',
-  'Factory & Manufacturing', 'Retail & Supermarket Staff',
-  'Painting & Finishing', 'Steel Fixing & Reinforcement',
-  'Scaffolding & Formwork', 'Landscaping & Groundskeeping',
-  'Mason & Bricklaying', 'Electrical Helpers & Cable Pullers',
-  'Laundry & Linen Services', 'Food Processing & Packing',
-  'Fishery & Aquaculture', 'Caregiving & Elderly Support', 'Other',
-];
 
 const COUNTRIES = [
   'Saudi Arabia', 'UAE', 'Qatar', 'Kuwait', 'Oman', 'Bahrain', 'Jordan',
@@ -224,7 +215,24 @@ export default function WorkerApplicationPage() {
   });
 
   const step1Done = Boolean(fields.fullName && fields.dateOfBirth && hasPhone(fields.phone) && fields.address);
-  const step2Done = Boolean(fields.tradeCategory && fields.specificRole && fields.experienceYears && fields.preferredCountries.length);
+  const group = JOB_GROUPS.find(([name]) => name === fields.tradeCategory);
+  const isOther = fields.tradeCategory === 'Other';
+  const jobLabel = (en, bn) => (lang === 'en' ? `${en} / ${bn}` : tx(lang, en));
+  const [locating, setLocating] = useState('');
+  const useMyLocation = () => {
+    if (!navigator.geolocation) { setLocating('failed'); return; }
+    setLocating('busy');
+    navigator.geolocation.getCurrentPosition(async ({ coords }) => {
+      let place = `${coords.latitude.toFixed(4)}, ${coords.longitude.toFixed(4)}`;
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=12&accept-language=en&lat=${coords.latitude}&lon=${coords.longitude}`);
+        place = (await res.json()).display_name || place;
+      } catch { /* keep the coordinates */ }
+      setFields(p => ({ ...p, currentLocation: place.slice(0, 200) }));
+      setLocating('');
+    }, () => setLocating('failed'), { timeout: 10000 });
+  };
+  const step2Done = Boolean(fields.tradeCategory && fields.subCategory && (!isOther || fields.specificRole) && fields.experienceYears && fields.preferredCountries.length);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -250,6 +258,7 @@ Nationality: ${fields.nationality}
 Phone: ${fields.phone}
 Email: ${fields.email || 'Not provided'}
 Address: ${fields.address}
+Current Location: ${fields.currentLocation || 'Not provided'}
 
 PASSPORT
 Passport Number: ${fields.passportNumber || 'Not provided'}
@@ -257,7 +266,7 @@ Passport Expiry: ${fields.passportExpiry || 'Not provided'}
 
 PROFESSIONAL DETAILS
 Trade Category: ${fields.tradeCategory}
-Specific Role: ${fields.specificRole}
+Sub-category: ${fields.subCategory}${isOther ? `\nSpecific Role: ${fields.specificRole}` : ''}
 Years of Experience: ${fields.experienceYears}
 Preferred Countries: ${fields.preferredCountries.join(', ')}
 Available From: ${fields.availableDate}
@@ -319,7 +328,9 @@ The applicant accepted the Privacy Policy and consented to processing of their d
           passportNumber: fields.passportNumber,
           passportExpiry: fields.passportExpiry,
           tradeCategory: fields.tradeCategory,
-          specificRole: fields.specificRole,
+          subCategory: fields.subCategory,
+          currentLocation: fields.currentLocation,
+          specificRole: isOther ? fields.specificRole : fields.subCategory,
           experienceYears: fields.experienceYears,
           preferredCountries: fields.preferredCountries,
           availableDate: fields.availableDate,
@@ -460,6 +471,13 @@ The applicant accepted the Privacy Policy and consented to processing of their d
                       <label htmlFor="wa-address" style={labelStyle}><Bi block>Home Address (District/Division) *</Bi></label>
                       <input id="wa-address" style={inputStyle} name="address" value={fields.address} onChange={handleChange} required placeholder={bi(lang, "e.g. Brahmanbaria, Chittagong Division")} />
                     </div>
+                    <div style={{ ...groupStyle, gridColumn: '1 / -1' }}>
+                      <label htmlFor="wa-currentLocation" style={labelStyle}><Bi block>Current Location</Bi></label>
+                      <input id="wa-currentLocation" style={inputStyle} name="currentLocation" maxLength={200} value={fields.currentLocation} onChange={handleChange} placeholder={bi(lang, "optional")} />
+                      <button type="button" className="btn btn-outline" onClick={useMyLocation} disabled={locating === 'busy'}><Bi>{locating === 'busy' ? 'Finding…' : 'Use my current location'}</Bi></button>
+                      {locating === 'failed' && <span role="alert" style={{ fontSize: '0.82rem', color: '#e53e3e' }}><Bi>Could not get your location. Please type it.</Bi></span>}
+                      <span style={{ fontSize: '0.75rem', color: 'var(--gray-500)' }}><Bi>Location search by OpenStreetMap.</Bi></span>
+                    </div>
                   </div>
                   <div style={{ marginTop: 32, display: 'flex', justifyContent: 'flex-end' }}>
                     <button type="button" className="btn btn-primary" onClick={() => setStep(2)}
@@ -477,15 +495,24 @@ The applicant accepted the Privacy Policy and consented to processing of their d
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 20 }}>
                     <div style={groupStyle}>
                       <label htmlFor="wa-tradeCategory" style={labelStyle}><Bi block>Trade Category *</Bi></label>
-                      <select id="wa-tradeCategory" style={inputStyle} name="tradeCategory" value={fields.tradeCategory} onChange={handleChange} required>
-                        <option value="">{bi(lang, "Select category…")}</option>
-                        {TRADE_CATEGORIES.map(t => <option key={t} value={t}>{bi(lang, t)}</option>)}
-                      </select>
+                      <SearchSelect id="wa-tradeCategory" value={fields.tradeCategory} placeholder={bi(lang, "Select category…")}
+                        onChange={(name) => { const g = JOB_GROUPS.find(x => x[0] === name); setFields(p => ({ ...p, tradeCategory: name, subCategory: g[2].length === 1 ? g[2][0][0] : '', specificRole: '' })); }}
+                        groups={[{ label: '', options: JOB_GROUPS.map(([en, bn, subs]) => ({ value: en, label: jobLabel(en, bn), keywords: subs.flat().join(' ') })) }]} />
                     </div>
-                    <div style={groupStyle}>
-                      <label htmlFor="wa-specificRole" style={labelStyle}><Bi block>Specific Role / Trade *</Bi></label>
-                      <input id="wa-specificRole" style={inputStyle} name="specificRole" value={fields.specificRole} onChange={handleChange} required placeholder={bi(lang, "e.g. Mason, Welder, Chef de Partie")} />
-                    </div>
+                    {group && group[2].length > 1 && (
+                      <div style={groupStyle}>
+                        <label htmlFor="wa-subCategory" style={labelStyle}><Bi block>Sub-category *</Bi></label>
+                        <SearchSelect key={group[0]} id="wa-subCategory" value={fields.subCategory} placeholder={bi(lang, "Select…")}
+                          onChange={(subCategory) => setFields(p => ({ ...p, subCategory }))}
+                          groups={[{ label: '', options: group[2].map(([en, bn]) => ({ value: en, label: jobLabel(en, bn) })) }]} />
+                      </div>
+                    )}
+                    {isOther && (
+                      <div style={groupStyle}>
+                        <label htmlFor="wa-specificRole" style={labelStyle}><Bi block>Specific Role / Trade *</Bi></label>
+                        <input id="wa-specificRole" style={inputStyle} name="specificRole" value={fields.specificRole} onChange={handleChange} required placeholder={bi(lang, "e.g. Mason, Welder, Chef de Partie")} />
+                      </div>
+                    )}
                     <div style={groupStyle}>
                       <label htmlFor="wa-experienceYears" style={labelStyle}><Bi block>Years of Experience *</Bi></label>
                       <select id="wa-experienceYears" style={inputStyle} name="experienceYears" value={fields.experienceYears} onChange={handleChange} required>
