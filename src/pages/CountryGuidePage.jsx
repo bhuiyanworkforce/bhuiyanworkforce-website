@@ -134,7 +134,7 @@ export default function CountryGuidePage() {
 
       <section className="section">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 48, alignItems: 'start' }}>
+          <div className="split-layout" style={{ '--split': 'minmax(0, 2fr) minmax(0, 1fr)', gap: 48 }}>
 
             {/* Guide Content */}
             <div>

@@ -87,7 +87,7 @@ export default function FAQPage() {
             <p style={{ color: 'rgba(255,255,255,0.6)', marginBottom: 24, fontSize: '0.9rem' }}>
               {ui.stillDesc}
             </p>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginBottom: 24, textAlign: 'start' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 20, marginBottom: 24, textAlign: 'start' }}>
               <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: 'var(--radius)', padding: '20px 24px' }}>
                 <p style={{ color: 'var(--gold)', fontSize: '0.75rem', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: 12 }}>{ui.forEmployers}</p>
                 <a href="mailto:partnerships@bhuiyanworkforce.com" style={{ display: 'block', color: 'rgba(255,255,255,0.75)', fontSize: '0.875rem', marginBottom: 6 }}>✉️ <bdi dir="ltr">partnerships@bhuiyanworkforce.com</bdi></a>

@@ -1,5 +1,5 @@
 import { isPausedName } from '../data/routeStatus.js';
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Link } from '../i18n/router';
 import { track } from '../lib/analytics.js';
 import { getAttribution } from '../attribution.js';
@@ -8,6 +8,7 @@ import { t } from '../i18n/translations';
 import Tx from '../i18n/Tx';
 import { tx } from '../i18n/extra.js';
 import SearchSelect from '../components/SearchSelect';
+import Turnstile, { TURNSTILE_SITE_KEY } from '../components/Turnstile';
 import { JOB_GROUPS } from '../data/jobCategories';
 import { StaticPageLocalizer } from '../i18n/staticPageText.js';
 
@@ -172,6 +173,9 @@ export default function WorkerApplicationPage() {
   const [consent,    setConsent]    = useState(false);
   const [consentError, setConsentError] = useState(false);
   const [fileError, setFileError] = useState('');
+  const [botToken, setBotToken] = useState('');
+  const [botRound, setBotRound] = useState(0); // a token works once, so a retry needs a new one
+  const botFailed = useCallback(() => setError(true), []);
   const { lang }                    = useLang();
   const tk = (key) => (lang === 'en' ? `${t(key, 'en')} / ${BN_T[key]}` : t(key, lang));
 
@@ -242,6 +246,7 @@ export default function WorkerApplicationPage() {
     if (!consent) { setConsentError(true); return; }
     const consentAt = new Date().toISOString();
     setSubmitting(true);
+    if (TURNSTILE_SITE_KEY && !botToken) return;
     setError(false);
 
     try {
@@ -318,6 +323,7 @@ The applicant accepted the Privacy Policy and consented to processing of their d
         consent: true,
         consentAt,
         hp: fields.hp,
+        turnstileToken: botToken,
         candidate: {
           fullName: fields.fullName,
           dateOfBirth: fields.dateOfBirth,
@@ -355,7 +361,7 @@ The applicant accepted the Privacy Policy and consented to processing of their d
       if (res.ok && data.success !== false) { track('worker_application_sent'); setSubmitted(true); }
       else { track('form_failed', { form: 'worker_application' }); setError(true); }
     } catch { track('form_failed', { form: 'worker_application' }); setError(true); }
-    finally { setSubmitting(false); }
+    finally { setSubmitting(false); setBotRound((n) => n + 1); }
   };
 
   if (submitted) return (
@@ -414,7 +420,7 @@ The applicant accepted the Privacy Policy and consented to processing of their d
         <div className="container">
           <div style={{ display: 'flex', gap: 0 }}>
             {steps.map((label, i) => (
-              <button key={label} type="button" style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', background: 'none', border: 'none', fontFamily: 'inherit', padding: 0 }}
+              <button key={label} type="button" style={{ flex: 1, minWidth: 0, textAlign: 'start', display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', background: 'none', border: 'none', fontFamily: 'inherit', padding: 0 }}
                 onClick={() => setStep(i + 1)}>
                 <div style={{
                   width: 28, height: 28, borderRadius: '50%', flexShrink: 0,
@@ -687,6 +693,8 @@ The applicant accepted the Privacy Policy and consented to processing of their d
                       )}
                     </div>
 
+                    {TURNSTILE_SITE_KEY && <Turnstile key={botRound} onToken={setBotToken} onError={botFailed} />}
+
                     {error && (
                       <div style={{ color: '#e53e3e', background: '#fff5f5', padding: '12px 16px', borderRadius: 8, border: '1px solid #fed7d7', fontSize: '0.875rem' }}>
                         <Tx>Something went wrong. Please call us on</Tx> <a href="tel:+8801978356710" style={{ color: '#e53e3e', fontWeight: 600 }}>+880 1978 356710</a> <Tx>or email</Tx> <a href="mailto:careers@bhuiyanworkforce.com" style={{ color: '#e53e3e', fontWeight: 600 }}>careers@bhuiyanworkforce.com</a>.
@@ -697,7 +705,7 @@ The applicant accepted the Privacy Policy and consented to processing of their d
 
                   <div style={{ marginTop: 32, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <button type="button" className="btn btn-outline" onClick={() => setStep(2)}>{tk('common_back')}</button>
-                    <button type="submit" className="btn btn-primary" disabled={submitting} style={{ minWidth: 180 }}>
+                    <button type="submit" className="btn btn-primary" disabled={submitting || (!!TURNSTILE_SITE_KEY && !botToken)} style={{ minWidth: 180 }}>
                       {submitting ? tk('apply_submitting') : tk('apply_submit')}
                     </button>
                   </div>

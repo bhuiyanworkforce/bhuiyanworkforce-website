@@ -628,3 +628,11 @@ h1, h2 { text-wrap: balance; }
   html { scroll-padding-bottom: 80px; }
 }
 @media print { .contact-float { display: none !important; } }
+
+/* Article and guide pages: content beside a sidebar on wide screens, one column on phones. */
+.split-layout { display: grid; grid-template-columns: var(--split); align-items: start; }
+@media (max-width: 900px) {
+  .split-layout { grid-template-columns: minmax(0, 1fr); }
+  .split-layout > * { min-width: 0; }
+  .split-layout aside, .split-layout > [style*="sticky"] { position: static !important; }
+}

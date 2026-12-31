@@ -558,7 +558,7 @@ export default function HomePage() {
         id="founding"
       >
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64, alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 64, alignItems: 'center' }}>
             <div>
               <div className="label-tag" style={{ marginBottom: 12 }}>{t('founding_tag', lang)}</div>
               <h2 className="section-title" style={{ marginBottom: 20 }}>{t('founding_title', lang)}</h2>

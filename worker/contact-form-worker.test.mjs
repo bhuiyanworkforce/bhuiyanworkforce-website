@@ -43,6 +43,16 @@ const fail = async (r, status, msg) => {
   if (msg) assert.match(out.error, msg);
 };
 
+await test('turnstile: needed for registrations, not for other forms', async () => {
+  const env = { TURNSTILE_SECRET: 'x' };
+  assert.equal((await v(req({ ...good, formType: 'contact' }), env)).ok, true);
+  for (const extra of [{ formType: 'worker_application' }, { company: 'Worker Application — Mason' }]) {
+    const out = await v(req({ ...good, ...extra, consent: true }), env);
+    assert.equal(out.status, 403);
+  }
+  const passing = load(async () => ({ json: async () => ({ success: true }) })).validateSubmission;
+  assert.equal((await passing(req({ ...good, formType: 'worker_application', consent: true, turnstileToken: 't' }), env)).ok, true);
+});
 await test('valid contact submission passes and is normalised', async () => {
   const out = await v(req({ ...good, formType: 'contact' }), {});
   assert.equal(out.ok, true);
@@ -159,9 +169,10 @@ await test('Turnstile: required only when a secret is configured', async () => {
   let called = 0;
   const vt = load(async () => { called++; return { json: async () => ({ success: called === 1 }) }; }).validateSubmission;
   const env = { TURNSTILE_SECRET: 's' };
-  assert.equal((await vt(req(good), env)).status, 403, 'missing token');
-  assert.equal((await vt(req({ ...good, turnstileToken: 'tok' }), env)).ok, true, 'verified');
-  assert.equal((await vt(req({ ...good, turnstileToken: 'tok' }), env)).status, 403, 'rejected by Cloudflare');
+  const app = { ...good, formType: 'worker_application', consent: true };
+  assert.equal((await vt(req(app), env)).status, 403, 'missing token');
+  assert.equal((await vt(req({ ...app, turnstileToken: 'tok' }), env)).ok, true, 'verified');
+  assert.equal((await vt(req({ ...app, turnstileToken: 'tok' }), env)).status, 403, 'rejected by Cloudflare');
   assert.equal((await v(req(good), {})).ok, true, 'no secret, no check');
 });
 

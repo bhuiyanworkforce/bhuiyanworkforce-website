@@ -72,7 +72,7 @@ export default function AboutPage() {
             <h2 className="section-title">{t('about_team_h2', lang)}</h2>
             <p className="section-subtitle">{c.teamIntro}</p>
           </div>
-          <div className="team-grid" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+          <div className="team-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))' }}>
             {c.team.map(m => (
               <div className="team-card" key={m.name}>
                 <div className={`team-avatar${m.photo ? '' : ' team-avatar-initials'}`}>

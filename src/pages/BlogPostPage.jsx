@@ -131,7 +131,7 @@ export default function BlogPostPage() {
 
       <section className="section">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: 64, alignItems: 'start' }}>
+          <div className="split-layout" style={{ '--split': 'minmax(0, 1fr) 320px', gap: 64 }}>
 
             <article>
               <p style={{ fontSize: '1.1rem', color: 'var(--gray-500)', lineHeight: 1.8, marginBottom: 40, paddingBottom: 40, borderBottom: '1px solid var(--gray-100)', fontStyle: 'italic' }}>

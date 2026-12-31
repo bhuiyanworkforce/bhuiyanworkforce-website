@@ -73,7 +73,7 @@ export default function CountriesPage() {
       {/* Countries Grid */}
       <section className="section">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 24 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: 24 }}>
             {filtered.map(country => (
               <Link
                 key={country.slug}

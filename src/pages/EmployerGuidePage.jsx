@@ -66,7 +66,7 @@ export default function EmployerGuidePage() {
 
       <section className="section">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64, alignItems: 'start' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 64, alignItems: 'start' }}>
 
             {/* Left — What's inside */}
             <div>

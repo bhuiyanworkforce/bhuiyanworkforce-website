@@ -274,6 +274,12 @@ export default function CapabilitiesPage() {
         .intro-band { background: var(--off-white); border-top: 4px solid var(--gold); border-bottom: 1px solid var(--gray-100); padding: 32px 0; }
         .intro-text { font-size: 1.1rem; color: var(--navy); font-weight: 500; text-align: center; max-width: 780px; margin: 0 auto; line-height: 1.7; }
 
+        @media screen and (max-width: 800px) {
+          .about-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+          .services-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+          .process-grid, .why-grid { grid-template-columns: minmax(0, 1fr); }
+        }
+
         /* ── PRINT ONLY ELEMENTS ── */
         .print-only { display: none; }
 

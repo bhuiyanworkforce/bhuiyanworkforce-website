@@ -204,8 +204,11 @@ async function validateSubmission(request, env) {
     return { ok: true, drop: true };
   }
 
-  // 6. Turnstile (only when a secret is configured)
-  if (env && env.TURNSTILE_SECRET) {
+  // 6. Turnstile, for candidate registrations only (the other forms have no widget).
+  //    Only used when a secret is configured.
+  const isRegistration = body.formType === 'worker_application'
+    || (typeof body.company === 'string' && body.company.trim().startsWith('Worker Application'));
+  if (env && env.TURNSTILE_SECRET && isRegistration) {
     if (!(await guardTurnstileOk(body.turnstileToken, request, env))) return guardFail(403, 'Verification failed');
   }
 

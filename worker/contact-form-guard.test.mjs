@@ -151,9 +151,10 @@ await test('Turnstile: required only when a secret is configured', async () => {
   let called = 0;
   const vt = load(async () => { called++; return { json: async () => ({ success: called === 1 }) }; });
   const env = { TURNSTILE_SECRET: 's' };
-  assert.equal((await vt(req(good), env)).status, 403, 'missing token');
-  assert.equal((await vt(req({ ...good, turnstileToken: 'tok' }), env)).ok, true, 'verified');
-  assert.equal((await vt(req({ ...good, turnstileToken: 'tok' }), env)).status, 403, 'rejected by Cloudflare');
+  const app = { ...good, formType: 'worker_application', consent: true };
+  assert.equal((await vt(req(app), env)).status, 403, 'missing token');
+  assert.equal((await vt(req({ ...app, turnstileToken: 'tok' }), env)).ok, true, 'verified');
+  assert.equal((await vt(req({ ...app, turnstileToken: 'tok' }), env)).status, 403, 'rejected by Cloudflare');
   assert.equal((await v(req(good), {})).ok, true, 'no secret, no check');
 });
 

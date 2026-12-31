@@ -85,7 +85,7 @@ export default function CountryPage() {
       {/* Quick Stats */}
       <section style={{ background: 'var(--navy)', padding: '40px 0' }}>
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 24 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: 24 }}>
             {[
               { label: tr('c.capital'), value: country.capital },
               { label: tr('c.currency'), value: country.currency },
@@ -119,7 +119,7 @@ export default function CountryPage() {
 
       <section className="section">
         <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48, alignItems: 'start' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 48, alignItems: 'start' }}>
 
             {/* Left Column */}
             <div>
