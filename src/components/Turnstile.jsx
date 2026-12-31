@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 // Cloudflare Turnstile bot check. Paste the widget's SITE key between the quotes.
 // (The SECRET key goes only into the contact-form worker, never into this file.)
 // While this is empty the form works as before, without the check.
-export const TURNSTILE_SITE_KEY = '';
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAHKwVfpWcBqkFo8F';
 
 const SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
